@@ -88,12 +88,17 @@ function vols(i){const m=new Map();for(const v of D.own[i]?.extra||[])m.set(v.n,
 
 /* La collection vit dans le navigateur. Le catalogue commun vient du site : un index, puis les tomes par paquets, à la demande. */
 const read=c=>{try{return JSON.parse(localStorage.getItem('mesbd.'+c))||{}}catch{return{}}},getJson=async u=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw Error(u);return r.json()}
+/* Reporte sur la bonne série les tomes cochés dans une fiche qui a été regroupée depuis. */
+function regroup(mine,moved,base){let hit=false;for(const[old,to]of Object.entries(moved)){const o=mine.own[old];if(!o||base[old])continue;hit=true
+  for(const n in to){const[id,m]=to[n],x=mine.own[id]||={has:[],read:[],extra:[]};for(const k of['has','read'])if((o[k]||[]).includes(+n)&&!(x[k]||=[]).includes(m))x[k].push(m)}
+  const first=Object.values(to)[0][0];for(const x of Object.values(mine.out))if(x.s==old)x.s=first;delete mine.own[old]}return hit}
 async function openStore(base,date){const mine={series:read('series'),own:read('own'),out:read('out')},keep=c=>localStorage.setItem('mesbd.'+c,JSON.stringify(mine[c]))
+ if(regroup(mine,moved,base)){keep('own');keep('out')}
  D.series={};for(const i in base)D.series[i]={...base[i],synced:date};for(const[i,x]of Object.entries(mine.series))if(!base[i])D.series[i]={...x,vols:x.vols||[]}
  D.own=mine.own;D.out=mine.out
  db={mine,base,date,doc:p=>{const[c,i]=p.split('/');return{set:async d=>{mine[c][i]=d;keep(c)},delete:async()=>{delete mine[c][i];keep(c)}}},replace:d=>{for(const c of['series','own','out']){mine[c]=d[c]||{};keep(c)}}}
  await Promise.all(followed().map(load))}
-const packs={}
+const packs={};let moved={}
 async function load(i){const s=D.series[i];if(!s||s.vols||!db.base[i])return;const k=BNF.pack(i)
  try{const all=await(packs[k]||=getJson('data/tomes/'+k+'.json'));if(D.series[i])D.series[i].vols=BNF.merge(db.mine.series[i]?.vols,all[i]?.vols||[],today())}
  catch{delete packs[k];warn("Des tomes n'ont pas pu être chargés. Vérifie ta connexion, puis recharge la page.")}}
@@ -193,7 +198,7 @@ function go(){const h=location.hash.slice(1),v=h.startsWith('s-')?'serie':views.
  document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));draw();scrollTo(0,0);if(cur&&db)load(cur).then(draw)}
 addEventListener('hashchange',go);go()
 ;(async()=>{const slow=setTimeout(()=>warn('Le catalogue met du temps à arriver. Vérifie ta connexion.'),10000);let base={},date=today()
- try{const x=await getJson('data/catalogue.json');date=x.date;for(const[i,name,hint,t,n,c]of x.series)base[i]={name,hint,kind:t&1?'comics':'bd',one:!!(t&2),n,c};warn('')}
+ try{const x=await getJson('data/catalogue.json');date=x.date;moved=x.moved||{};for(const[i,name,hint,t,n,c]of x.series)base[i]={name,hint,kind:t&1?'comics':'bd',one:!!(t&2),n,c};warn('')}
  catch{warn("Le catalogue n'a pas pu être chargé. Vérifie ta connexion, puis recharge la page.")}
  clearTimeout(slow);await openStore(base,date);$('save').hidden=false;navigator.storage?.persist?.().catch(()=>{})
  addEventListener('storage',e=>{const c=e.key?.slice(6);if(e.key?.startsWith('mesbd.')&&(c=='own'||c=='out')){D[c]=db.mine[c]=read(c);Promise.all(followed().map(load)).then(draw)}})

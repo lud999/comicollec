@@ -13,7 +13,7 @@ const EDITEURS = ['dargaud', 'dupuis', 'lombard', 'glénat', 'delcourt', 'soleil
 
 const day = n => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10).replaceAll('-', '')
 const today = new Date().toISOString().slice(0, 10)
-const { date, series } = await lire()
+const { date, series, moved } = await lire()
 // On relit depuis la dernière mise à jour, avec une semaine de marge.
 const back = +process.argv[2] || Math.min(60, Math.round((Date.parse(today) - Date.parse(date)) / 864e5) + 7)
 
@@ -36,7 +36,7 @@ const changed = upsert(series, [...notices.values()].sort((a, b) => a.created < 
 const fresh = [...changed].filter(id => !before[id]), more = [...changed].filter(id => before[id] && series[id].vols.length > before[id].size)
 const list = ids => ids.slice(0, 200).map(id => `- ${series[id].name}${series[id].one ? '' : ` : tome ${series[id].vols.map(v => v.n).filter(n => !before[id]?.has(n)).join(', ')}`}`).join('\n') || '- aucun'
 // Sans réponse complète, la date reste la même : la nuit suivante relira les jours manqués.
-await ecrire(series, failed.length ? date : today)
+await ecrire(series, failed.length ? date : today, moved)
 const report = `${notices.size} fiches lues sur ${back} jours, ${failed.length} recherches en échec sur ${total}\n\nNouveaux tomes\n${list(more)}\n\nNouvelles entrées\n${list(fresh)}\n`
 console.log(report)
 if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, report)

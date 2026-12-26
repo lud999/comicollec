@@ -10,6 +10,7 @@ Une appli pour suivre sa collection de BD franco-belges et de comics en version 
 - `bnf.js` cherche les tomes parus dans le catalogue de la BnF.
 - `data/catalogue.json` est la liste des séries et des histoires complètes. Les tomes sont dans `data/tomes/`, en 256 paquets que l'appli charge au besoin.
 - `outils/series.mjs` range les fiches de la BnF en séries. Il écarte les mangas, les intégrales et les coffrets.
+- `outils/grandes-series.mjs` donne l'ordre des albums d'Astérix et de Tintin, souvent sans numéro à la BnF.
 - Chaque nuit, `.github/workflows/maj.yml` lit les nouvelles fiches des éditeurs de BD et de comics, complète le catalogue et remet l'appli en ligne.
 - Une série absente du catalogue peut être ajoutée dans l'appli. Elle est cherchée aussitôt, depuis le navigateur.
 
