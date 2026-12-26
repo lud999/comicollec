@@ -6,6 +6,8 @@ const { norm, key, number } = BNF
 const MANGA = /\b(manga|mangas|shonen|shojo|shoujo|seinen|josei|manhwa|webtoon|kana|kurokawa|tonkam|pika|kaze|nobi nobi|ki oon|doki doki|mangetsu|vega|crunchyroll|kbooks|panini manga|soleil manga|glenat manga)\b/
 const COMICS = /urban comics|panini|hi comics|bliss|semic|komics initiative|delirium|404 comics|vestron|huginn|black river|lug\b/
 const COLLECTION = /^collection\b|\bcollections?$|\bcomics$|deluxe|^dc |^marvel (deluxe|omnibus|now|icons|select|dark|france|100|classic|best|kids|gold|monster|top|heroes|graphic|events|must)|omnibus|^100 marvel|^best comics|^les? (chefs? d oeuvres?|grands?)|^bd |^bandes? dessinees?|^albums?$|^one shot|^hors collection|^integrales?$/
+const KIOSQUE = /hachette collections|altaya|eaglemoss/
+const HORS = /hachette education|\bbelin\b|magnard|elvifrance/
 const SKIP = /integrale?s?\b|coffret|tomes? \d+ (a|et) |\brecueil\b|art ?book|calendrier|agenda|coloriage|catalogue|cahier d|ex libris|poster|\btirage de tete/
 
 const sur = r => r.names.map(n => norm(n)).filter(Boolean)
@@ -17,14 +19,17 @@ const tidy = s => String(s).replace(/^\[|\]$/g, '').replace(/\s+/g, ' ').replace
 
 /** Une notice utilisable, ou null. mark : la BnF la classe clairement en bande dessinée. */
 export function read(r) {
-  if (!r.lang.includes('fre') || !r.isbn[0] || r.type[1] !== 'a' || !r.a[0]) return null
+  if (!r.lang.includes('fre') || r.type[1] !== 'a' || !r.a[0]) return null
   if (r.orig.some(l => /jpn|kor|chi/.test(l))) return null
+  // Manuels scolaires et livres sur la BD.
+  if (HORS.test(norm(r.pub.join(' ')))) return null
+  if (/\bmangas?\b|(?<!\ben (\w+ )?)\bbandes? dessinees?\b/.test(norm(r.a[0]))) return null
   // Albums en breton, que la BnF note comme français.
   if (/bannou heol/.test(norm(r.pub.join(' ')))) return null
   if (MANGA.test(norm([...r.pub, ...r.col, ...r.genre].join(' ')))) return null
   if (SKIP.test(norm([...r.a, ...r.h, ...r.i, ...r.e, ...r.colv].join(' ')))) return null
   const mark = r.rang.some(x => /^805$|^741\.5/.test(x)) || r.genre.some(g => /bandes? dessin|comics|romans? graphique/i.test(g)) || /scenari|dessin/.test(norm(r.resp.join(' ')))
-  const base = { r, mark, isbn: r.isbn[0], who: sur(r), pub: maison(r.pub[0]), comics: COMICS.test(norm(r.pub.join(' '))) || r.genre.some(g => /^comics/i.test(g)) }
+  const base = { r, mark, isbn: KIOSQUE.test(norm(r.pub.join(' '))) ? '' : r.isbn.find(x => x.length === 10 || /^97[89]/.test(x)) || '', who: sur(r), pub: maison(r.pub[0]), comics: COMICS.test(norm(r.pub.join(' '))) || r.genre.some(g => /^comics/i.test(g)) }
   const grande = mark && reconnue(r)
   if (grande) return { ...base, ...grande, sure: true }
   const k = r.st.findIndex(t => t && !/^\[/.test(t)), n461 = r.sv[0] ? number(r.sv[0]) : null
@@ -46,7 +51,7 @@ const vol = x => ({ n: x.n || 1, t: tidy(x.title), isbn: x.isbn, y: x.r.year, c:
 /** Ajoute des notices au catalogue { id: { name, hint, kind, one?, vols } } et rend les identifiants modifiés. */
 export function upsert(series, notices, today) {
   const byKey = new Map(), changed = new Set(), isbns = new Map(), titles = new Map()
-  const note = (id, v) => { isbns.set(v.isbn, id); if (v.t) { const t = key(v.t); titles.has(t) ? titles.get(t).add(id) : titles.set(t, new Set([id])) } }
+  const note = (id, v) => { if (v.isbn) isbns.set(v.isbn, id); if (v.t) { const t = key(v.t); titles.has(t) ? titles.get(t).add(id) : titles.set(t, new Set([id])) } }
   for (const [id, s] of Object.entries(series)) {
     for (const k of new Set([s.name, ...(s.alias || [])].map(key))) byKey.has(k) ? byKey.get(k).push(id) : byKey.set(k, [id])
     for (const v of s.vols || []) note(id, v)
@@ -64,8 +69,8 @@ export function upsert(series, notices, today) {
   const fits = (id, who, pub) => { const s = series[id], p = people(s); return !p.size || who.some(w => w.split(' ').some(x => p.has(x))) || pub.some(x => x && maison(s.pub || '') === x) || pub.some(x => p.has(x.split(' ')[0])) }
 
   // 1. Les tomes numérotés, regroupés par nom puis par auteur ou éditeur commun.
-  const groups = new Map(), rest = []
-  for (const r of notices) { const x = read(r); if (!x) continue; if (!x.n) { rest.push(x); continue } const k = key(x.name); if (k) groups.has(k) ? groups.get(k).push(x) : groups.set(k, [x]) }
+  const groups = new Map(), rest = [], anciens = []
+  for (const r of notices) { const x = read(r); if (!x) continue; if (!x.isbn) { if (x.n) anciens.push(x); continue } if (!x.n) { rest.push(x); continue } const k = key(x.name); if (k) groups.has(k) ? groups.get(k).push(x) : groups.set(k, [x]) }
   for (const [k, list] of groups) {
     const clusters = []
     for (const x of list.sort((a, b) => (b.sure ? 1 : 0) - (a.sure ? 1 : 0))) {
@@ -98,6 +103,14 @@ export function upsert(series, notices, today) {
     }
   }
 
+  // Les albums sans ISBN, anciens ou vendus en kiosque, ne servent qu'à combler les trous d'une série déjà connue.
+  for (const x of anciens) {
+    const t = key(x.title), k = key(x.name.replace(/^collection /i, ''))
+    const id = (byKey.get(k) || []).find(i => !series[i].one && fits(i, x.who, [x.pub])), vols = series[id]?.vols
+    if (!vols || !t || x.n >= vols.at(-1).n || vols.some(v => v.n === x.n || key(v.t || '') === t)) continue
+    add(id, vol(x))
+  }
+
   // 2. Les albums sans numéro : déjà connus, tome d'une série, ou histoires complètes.
   for (const x of rest) {
     if (isbns.has(x.isbn)) continue
@@ -116,7 +129,7 @@ export function upsert(series, notices, today) {
   return changed
 }
 
-const court = s => norm(s).replace(/^((toutes )?les |une |un |l )?((grandes |nouvelles )?(aventures?|exploits|enquetes?|album) )(de la |de l |du |des |de |d )(lieutenant |grand vizir )?/, '').replace(/^(le |la |les |l |lieutenant )/, '').replace(/ electronicienne$/, '').replace(/ /g, '')
+const court = s => norm(s.replace(/&/g, ' et ')).replace(/ et /g, ' ').replace(/^((toutes )?les |une |un |l )?((grandes |nouvelles )?(aventures?|exploits|enquetes?|album) )(de la |de l |du |des |de |d )(lieutenant |grand vizir )?/, '').replace(/^(le |la |les |l |lieutenant )/, '').replace(/ electronicienne$/, '').replace(/ /g, '')
 
 /** Réunit les séries d'un même auteur dont le nom ne diffère que par « Les aventures de… », si aucun numéro ne se contredit. */
 export function reunir(series) {
@@ -127,12 +140,13 @@ export function reunir(series) {
     ids.sort((a, b) => series[b].vols.length - series[a].vols.length)
     for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) {
       const a = series[ids[i]], b = series[ids[j]]
-      if (!a || !b || ![...mots(b)].some(w => mots(a).has(w))) continue
+      if (!a || !b) continue
+      if (![...mots(b)].some(w => mots(a).has(w)) && !(a.pub && maison(a.pub) === maison(b.pub || ''))) continue
       const by = new Map(a.vols.map(v => [v.n, v]))
-      const same = (v, w) => v.isbn === w.isbn || (v.t && w.t && key(v.t) === key(w.t))
+      const same = (v, w) => v.isbn === w.isbn || (!v.t !== !w.t) || (v.t && key(v.t) === key(w.t))
       const titres = new Set(a.vols.map(v => v.t && key(v.t)).filter(Boolean))
       if (b.vols.some(v => by.has(v.n) ? !same(v, by.get(v.n)) : v.t && titres.has(key(v.t)))) continue
-      for (const v of b.vols) if (!by.has(v.n)) a.vols.push(v)
+      for (const v of b.vols) if (!by.has(v.n)) a.vols.push(v); else if (!by.get(v.n).t) Object.assign(by.get(v.n), v)
       a.vols.sort((x, y) => x.n - y.n)
       a.alias = [...new Set([...(a.alias || []), b.name, ...(b.alias || [])])].filter(n => key(n) !== key(a.name))
       if (!a.alias.length) delete a.alias
