@@ -34,10 +34,11 @@ jobs:
       - name: Enregistrer les changements
         if: github.event_name != 'push'
         run: |
-          git diff --quiet data/series.json && exit 0
+          git add data
+          git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Mise à jour des tomes" data/series.json
+          git commit -m "Mise à jour des tomes"
           git push
       - name: Préparer la page
         run: |

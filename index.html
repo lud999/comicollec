@@ -29,7 +29,8 @@ input,select{border:1px solid var(--line);background:var(--field);padding:6px 12
 form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;align-items:end;background:var(--card);border:1px solid var(--line);padding:16px;border-radius:10px;margin-bottom:24px}
 label{display:grid;gap:4px;font-size:14px;font-weight:600}.find{max-width:420px;margin-bottom:20px}.find input{background:var(--card)}
 details{margin-bottom:20px}summary{cursor:pointer;display:inline-block;background:var(--main);color:var(--onmain);font-weight:600;border-radius:8px;padding:10px 16px;list-style:none;margin-bottom:12px}summary::-webkit-details-marker{display:none}
-.board{--g:#4b3fd1;margin-bottom:32px}.board.comics{--g:#e0447c}.board>h2{color:light-dark(var(--g),color-mix(in srgb,var(--g),#fff 55%));margin-top:0}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}.filters label:first-child{grid-column:1/-1}.filters input,.filters select{background:var(--card)}.more{width:100%;margin-bottom:20px}
+.board{--g:#4b3fd1;margin-bottom:32px}.board.comics{--g:#e0447c}.board.one{--g:#0b8a8f}.board>h2{color:light-dark(var(--g),color-mix(in srgb,var(--g),#fff 55%));margin-top:0}
 .board>ul,.board>div{background:var(--card);border:1px solid var(--line);border-left:7px solid var(--g);border-radius:8px;overflow:hidden}
 .serie{border-top:1px solid var(--line);padding:12px 0 0 14px}.serie:first-child{border:0}
 .line{display:grid;grid-template-columns:minmax(0,1fr) 116px;gap:4px 14px;align-items:center;padding-right:14px}
@@ -40,6 +41,7 @@ details{margin-bottom:20px}summary{cursor:pointer;display:inline-block;backgroun
 .books{display:flex;gap:4px;overflow-x:auto;padding:12px 14px 12px 3px}
 .books button{flex:none;width:44px;min-height:104px;padding:9px 0 7px;border:0;border-radius:4px;font-size:17px;font-weight:800;display:flex;flex-direction:column;justify-content:space-between;align-items:center;background:linear-gradient(90deg,#0003,#0000 16% 86%,#0002) var(--c);color:#fff}
 .books button i{font:600 11px/1 Figtree,sans-serif;writing-mode:vertical-rl;max-height:62px;overflow:hidden;white-space:nowrap}
+.books button .solo{max-height:92px}.books button[aria-pressed=false] .solo{visibility:visible!important}
 .books button[aria-pressed=false]{background:var(--field);color:var(--soft);border:1.5px dashed light-dark(#a9acc2,#5d6189)}.books button[aria-pressed=false] i{visibility:hidden}
 ul{list-style:none;margin:0;padding:0}.row{padding:12px 14px;border-top:1px solid var(--line);display:flex;gap:10px 14px;align-items:center;justify-content:space-between;flex-wrap:wrap}.row:first-child{border:0}.row>div:first-child{flex:1 1 200px}
 .row.out>div:nth-child(2){flex:1 1 150px}.acts{display:flex;gap:8px;flex-wrap:wrap}.num{display:inline-block;min-width:32px;font-weight:800;font-size:18px}
@@ -59,8 +61,8 @@ ul{list-style:none;margin:0;padding:0}.row{padding:12px 14px;border-top:1px soli
 <section id="v-sorties" hidden><h2>Prochaines sorties</h2>
 <details id="dout"><summary>Noter une sortie</summary><form id="fout"><label>Série<select id="os" required></select></label><label>Tome<input id="on" type="number" min="1" max="999" required></label><label>Date de sortie<input id="od" type="date" required></label><label>Titre (facultatif)<input id="ot" maxlength="120"></label><label>ISBN (facultatif)<input id="oi" inputmode="numeric" maxlength="20"></label><button class="go" id="ob">Ajouter la sortie</button></form></details>
 <div id="outs"></div><h2>Arrivés récemment à la BnF</h2><div id="news"></div></section>
-<section id="v-catalogue" hidden><label class="find">Chercher dans le catalogue<input id="qcat" type="search"></label><div id="cat"></div>
-<h2>Ajouter une autre série</h2><p class="soft"><span id="when">Ses tomes sont cherchés aussitôt à la BnF.</span> L'auteur ou l'éditeur évite de confondre deux séries du même nom.</p>
+<section id="v-catalogue" hidden><div class="filters"><label>Chercher une série, un auteur<input id="qcat" type="search"></label><label>Type<select id="fk"><option value="">BD et comics</option><option value="bd">BD franco-belge</option><option value="comics">Comics en VF</option></select></label><label>Format<select id="fo"><option value="s">Séries</option><option value="o">Histoires complètes</option><option value="">Tout</option></select></label><label>Ordre<select id="fs"><option value="c">Parutions récentes</option><option value="a">De A à Z</option><option value="n">Plus longues séries</option></select></label></div><p id="catn" class="soft" role="status"></p><div id="cat"></div>
+<h2>Une série manque au catalogue ?</h2><p class="soft">Ajoute-la : ses tomes sont cherchés aussitôt à la BnF. L'auteur ou l'éditeur évite de confondre deux séries du même nom.</p>
 <form id="fser"><label>Nom de la série<input id="sn" required maxlength="100"></label><label>Auteur ou éditeur<input id="sh" maxlength="60"></label><label>Type<select id="sk"><option value="bd">BD franco-belge</option><option value="comics">Comics en VF</option></select></label><button class="go" id="sb">Ajouter la série</button></form></section>
 <section id="v-serie" hidden><div id="one"></div>
 <form id="fvol"><label>Numéro du tome<input id="vn" type="number" min="1" max="999" required></label><label>Titre<input id="vt" maxlength="120"></label><button id="vb">Ajouter un tome absent</button></form><div id="oneend"></div></section>
@@ -73,28 +75,30 @@ const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=
 const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
 const C=['#d3221a','#0b63c5','#0c7a5b','#b3410c','#6a35b0','#a81559','#17627a','#8a5a00','#33415f']
 const color=s=>C[[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7)%C.length]
-const D={series:{},own:{},out:{}},ok={};let db=null,cur='',live=false
+const D={series:{},own:{},out:{}};let db=null,cur='',view='',shown=60
 const busy=new Set()
 const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),today=()=>iso(new Date())
 const day=s=>new Date(s+'T12:00'),fr=(s,o)=>day(s).toLocaleDateString('fr-FR',o)
 const plural=(n,a,b=a+'s')=>n+' '+(n>1?b:a)
-const ready=()=>db&&ok.series&&ok.own&&ok.out
+const ready=()=>!!db
 const byName=(a,b)=>D.series[a].name.localeCompare(D.series[b].name,'fr')
 const followed=()=>Object.keys(D.own).filter(i=>D.series[i]).sort(byName)
 const has=(i,n,f='has')=>(D.own[i]?.[f]||[]).includes(n)
 function vols(i){const m=new Map();for(const v of D.own[i]?.extra||[])m.set(v.n,{...v,extra:1});for(const v of D.series[i]?.vols||[])m.set(v.n,{...m.get(v.n),...v,t:v.t||m.get(v.n)?.t,extra:0});return[...m.values()].sort((a,b)=>a.n-b.n)}
 
-/* Hors de claude.ai, la collection vit dans le navigateur et le catalogue vient de data/series.json. */
-async function localStore(){const read=c=>{try{return JSON.parse(localStorage.getItem('mesbd.'+c))||{}}catch{return{}}},mine={series:read('series'),own:read('own'),out:read('out')}
- const keep=c=>localStorage.setItem('mesbd.'+c,JSON.stringify(mine[c]))
- let base={};try{const r=await fetch('data/series.json',{cache:'no-cache'});if(!r.ok)throw 0;base=await r.json()}catch{warn("Le catalogue n'a pas pu être chargé. Vérifie ta connexion, puis recharge la page.")}
- D.series={...base};for(const[i,x]of Object.entries(mine.series))D.series[i]=base[i]?{...base[i],vols:BNF.merge(x.vols,base[i].vols||[],today())}:x
- D.own=mine.own;D.out=mine.out;ok.series=ok.own=ok.out=1;live=true
- navigator.storage?.persist?.().catch(()=>{})
- addEventListener('storage',e=>{const c=e.key?.slice(6);if(e.key?.startsWith('mesbd.')&&(c=='own'||c=='out')){D[c]=mine[c]=read(c);draw()}})
- return{mine,base,doc:p=>{const[c,i]=p.split('/');return{set:async d=>{mine[c][i]=d;keep(c)},delete:async()=>{delete mine[c][i];keep(c)}}},replace:d=>{for(const c of['series','own','out']){mine[c]=d[c]||{};keep(c)}}}}
+/* La collection vit dans le navigateur. Le catalogue commun vient du site : un index, puis les tomes par paquets, à la demande. */
+const read=c=>{try{return JSON.parse(localStorage.getItem('mesbd.'+c))||{}}catch{return{}}},getJson=async u=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw Error(u);return r.json()}
+async function openStore(base,date){const mine={series:read('series'),own:read('own'),out:read('out')},keep=c=>localStorage.setItem('mesbd.'+c,JSON.stringify(mine[c]))
+ D.series={};for(const i in base)D.series[i]={...base[i],synced:date};for(const[i,x]of Object.entries(mine.series))if(!base[i])D.series[i]={...x,vols:x.vols||[]}
+ D.own=mine.own;D.out=mine.out
+ db={mine,base,date,doc:p=>{const[c,i]=p.split('/');return{set:async d=>{mine[c][i]=d;keep(c)},delete:async()=>{delete mine[c][i];keep(c)}}},replace:d=>{for(const c of['series','own','out']){mine[c]=d[c]||{};keep(c)}}}
+ await Promise.all(followed().map(load))}
+const packs={}
+async function load(i){const s=D.series[i];if(!s||s.vols||!db.base[i])return;const k=BNF.pack(i)
+ try{const all=await(packs[k]||=getJson('data/tomes/'+k+'.json'));if(D.series[i])D.series[i].vols=BNF.merge(db.mine.series[i]?.vols,all[i]?.vols||[],today())}
+ catch{delete packs[k];warn("Des tomes n'ont pas pu être chargés. Vérifie ta connexion, puis recharge la page.")}}
 /* Cherche à la BnF les tomes d'une série absente du catalogue commun. */
-async function lookup(i){if(!live||busy.has(i)||db.base[i])return;busy.add(i);draw()
+async function lookup(i){if(!db||busy.has(i)||db.base[i])return;busy.add(i);draw()
  try{const s=D.series[i],v=await BNF.collect(s);if(D.series[i])put('series/'+i,{...s,vols:BNF.merge(s.vols,v,today()),synced:today()});if(!v.length)say(`La BnF n'a rien trouvé pour ${s.name}. Vérifie le nom ou retire l'auteur.`);else if(!s.synced)say(`${s.name} : ${plural(v.length,'tome trouvé','tomes trouvés')}`)}
  catch{say('La BnF ne répond pas. Nouvel essai à la prochaine ouverture.')}busy.delete(i);draw()}
 
@@ -108,12 +112,14 @@ let timer;function say(t,undo){const b=$('toast');b.hidden=false;b.firstChild.te
 
 function toggle(i,n,f){const o=D.own[i]||{has:[],read:[],extra:[]},on=!has(i,n,f),s=new Set(o[f]||[]);on?s.add(n):s.delete(n)
  const next={...o,[f]:[...s].sort((a,b)=>a-b)}
- change('own/'+i,next,`${D.series[i].name} ${n} : ${f=='has'?(on?'ajouté':'retiré'):(on?'lu':'non lu')}`)}
+ if(D.series[i].one&&!on&&f=='has'&&view=='catalogue')return change('own/'+i,null,D.series[i].name+' : retiré')
+ change('own/'+i,next,`${D.series[i].name}${D.series[i].one?'':' '+n} : ${f=='has'?(on?'ajouté':'retiré'):(on?'lu':'non lu')}`);if(!D.series[i].vols)load(i).then(draw)}
 const btn=(a,k,t,x='')=>`<button data-a="${a}" data-k="${esc(k)}" ${x}>${t}</button>`
 const link=i=>`<h3><a href="#s-${esc(i)}">${esc(D.series[i].name)}</a></h3>`
-const wait=i=>busy.has(i)?'Recherche à la BnF…':live?'Tomes pas encore trouvés':'Tomes attendus cette nuit'
+const wait=i=>busy.has(i)?'Recherche à la BnF…':'Tomes pas encore trouvés'
 const boards=(ids,row,tag='ul')=>[['bd','BD franco-belge'],['comics','Comics en VF']].map(([k,t])=>{const l=ids.filter(i=>(D.series[i].kind||'bd')==k);return l.length?`<div class="board ${k}"><h2>${t}</h2><${tag}>${l.map(row).join('')}</${tag}></div>`:''}).join('')
 const soon=i=>Object.values(D.out).filter(o=>o.s==i&&!has(i,o.n)).sort((a,b)=>String(a.d).localeCompare(b.d))[0]
+const shelfAll=ids=>{const one=ids.filter(i=>D.series[i].one);return boards(ids.filter(i=>!D.series[i].one),shelfRow,'div')+(one.length?`<div class="board one"><h2>Histoires complètes</h2><div><article class="serie"><div class="books" data-i="*">${one.map(i=>`<button data-a="has" data-k="${esc(i)}|1" style="--c:${color(i)}" aria-pressed="${has(i,1)}" aria-label="${esc(D.series[i].name)}"><i class="solo">${esc(D.series[i].name)}</i></button>`).join('')}</div></article></div></div>`:'')}
 function shelfRow(i){const v=vols(i),h=v.filter(x=>has(i,x.n)).length,m=v.length-h,o=soon(i)
  return`<article class="serie" style="--c:${color(i)}"><div class="line">${link(i)}<span class="pill ${!v.length?'':m?'mid':'ok'}">${!v.length?busy.has(i)?'Recherche…':'En attente':m?plural(m,'manquant'):'À jour'}</span><div class="prog"><span class="bar"><b style="width:${v.length?h/v.length*100:0}%"></b></span>${h} sur ${v.length}</div><span class="next">${o?`Tome ${esc(o.n)} le ${esc(fr(o.d,{day:'numeric',month:'short'}))}`:''}</span></div><div class="books" data-i="${esc(i)}">${v.map(x=>btn('has',i+'|'+x.n,`<i>${esc(x.t||D.series[i].name)}</i>${x.n}`,`aria-pressed="${has(i,x.n)}" aria-label="Tome ${x.n}${x.t?', '+esc(x.t):''}"`)).join('')}</div></article>`}
 
@@ -124,29 +130,36 @@ function draw(){const f=document.activeElement,fa=f?.dataset?.a,fk=f?.dataset?.k
  const q=norm($('qshelf').value)
  $('qshelf').parentElement.hidden=ids.length<6&&!q
  $('shelf').innerHTML=!ready()?'':!ids.length?`<div class="empty"><h2>Ton étagère est vide</h2><p>Choisis tes séries dans le catalogue, puis touche les tomes que tu as déjà.</p><a href="#catalogue">Ouvrir le catalogue</a></div>`:
-  boards(ids.filter(i=>norm(D.series[i].name).includes(q)),shelfRow,'div')||'<p>Aucune série suivie ne porte ce nom.</p>'
+  shelfAll(ids.filter(i=>norm(D.series[i].name).includes(q)))||'<p>Aucune série suivie ne porte ce nom.</p>'
  document.querySelectorAll('#shelf .books').forEach(b=>b.scrollLeft=keep[b.dataset.i]||0)
- const miss=ids.map(i=>[i,vols(i).filter(v=>!has(i,v.n))]).filter(x=>x[1].length)
- $('buy').innerHTML=!ids.length?'<p class="soft">Suis une série pour voir ici les tomes qui te manquent.</p>':miss.map(([i,v])=>`<div class="board ${D.series[i].kind=='comics'?'comics':''}"><h2>${esc(D.series[i].name)} <small>${plural(v.length,'tome')}</small></h2><ul>${v.map(x=>`<li class="row"><div><span class="num">${x.n}</span> ${esc(x.t||'')} ${x.y?`<small>${esc(x.y)}</small>`:''}</div><div class="acts">${btn('has',i+'|'+x.n,'Je l\'ai')}</div></li>`).join('')}</ul></div>`).join('')||'<p>Tu as tous les tomes parus de tes séries.</p>'
+ const wish=ids.filter(i=>D.series[i].one&&!has(i,1))
+ const miss=ids.filter(i=>!D.series[i].one).map(i=>[i,vols(i).filter(v=>!has(i,v.n))]).filter(x=>x[1].length)
+ $('buy').innerHTML=!ids.length?'<p class="soft">Suis une série pour voir ici les tomes qui te manquent.</p>':(miss.map(([i,v])=>`<div class="board ${D.series[i].kind=='comics'?'comics':''}"><h2>${esc(D.series[i].name)} <small>${plural(v.length,'tome')}</small></h2><ul>${v.map(x=>`<li class="row"><div><span class="num">${x.n}</span> ${esc(x.t||'')} ${x.y?`<small>${esc(x.y)}</small>`:''}</div><div class="acts">${btn('has',i+'|'+x.n,'Je l\'ai')}</div></li>`).join('')}</ul></div>`).join('')+(wish.length?`<div class="board one"><h2>Histoires complètes</h2><ul>${wish.map(i=>`<li class="row"><div>${link(i)}<small>${esc(D.series[i].hint)}</small></div><div class="acts">${btn('has',i+'|1','Je l\'ai')}</div></li>`).join('')}</ul></div>`:''))||'<p>Tu as tous les tomes parus de tes séries.</p>'
  const outs=Object.entries(D.out).filter(([,o])=>D.series[o.s]).sort((a,b)=>String(a[1].d).localeCompare(b[1].d))
  $('outs').innerHTML=outs.length?'<div class="board"><ul>'+outs.map(([k,o])=>{const past=o.d<=today()
   return`<li class="row out"><div class="date">${esc(fr(o.d,{day:'numeric',month:'short'}))}<br><small>${esc(o.d.slice(0,4))}</small></div><div>${link(o.s)}Tome ${esc(o.n)}${o.t?', '+esc(o.t):''}</div><span class="pill ${past?'ok':'mid'}">${past?'Paru':`Dans ${plural(Math.round((day(o.d)-day(today()))/864e5),'jour')}`}</span><div class="acts">${past?btn('got',k,'Je l\'ai','class="go"'):''}${btn('mod',k,'Modifier')}${btn('rmout',k,'Supprimer','class="plain"')}</div></li>`}).join('')+'</ul></div>':'<p class="soft">Aucune sortie notée.</p>'
  const lim=iso(new Date(Date.now()-120*864e5)),news=ids.flatMap(i=>(D.series[i].vols||[]).filter(v=>recent(v)>=lim).map(v=>[i,v])).sort((a,b)=>recent(b[1]).localeCompare(recent(a[1])))
  $('news').innerHTML=news.length?'<div class="board comics"><ul>'+news.map(([i,v])=>`<li class="row"><div>${link(i)}Tome ${v.n}${v.t?', '+esc(v.t):''}<br><small>Fiche du ${esc(fr(recent(v),{day:'numeric',month:'long',year:'numeric'}))}</small></div><div class="acts">${btn('has',i+'|'+v.n,has(i,v.n)?'Dans ma collection':'Je l\'ai',`aria-pressed="${has(i,v.n)}"`)}</div></li>`).join('')+'</ul></div>':'<p class="soft">Rien de nouveau dans tes séries depuis quatre mois.</p>'
- const qc=norm($('qcat').value),cat=Object.keys(D.series).filter(i=>norm(D.series[i].name+' '+D.series[i].hint).includes(qc)).sort(byName)
- $('cat').innerHTML=boards(cat,i=>`<li class="row"><div>${link(i)}<small>${D.series[i].synced?plural(vols(i).length,'tome paru','tomes parus'):wait(i)}${D.series[i].hint?', '+esc(D.series[i].hint):''}</small></div><div class="acts">${D.own[i]?btn('unfollow',i,'Suivie','aria-pressed="true"'):btn('follow',i,'Suivre')}</div></li>`)||(ready()?'<p>Aucune série à ce nom. Tu peux l\'ajouter ci-dessous.</p>':'')
+ if(view=='catalogue'&&ready())drawCat()
  const sel=$('os'),was=sel.value,opts='<option value="">Choisir</option>'+ids.map(i=>`<option value="${esc(i)}">${esc(D.series[i].name)}</option>`).join('');if(sel.dataset.h!==opts){sel.innerHTML=opts;sel.dataset.h=opts;sel.value=was}
  if(cur&&D.series[cur]){const s=D.series[cur],v=vols(cur),fol=!!D.own[cur]
-  $('one').innerHTML=`<h2>${esc(s.name)}</h2><p class="soft">${s.synced?`${plural(v.length,'tome paru','tomes parus')}, vérifié le ${esc(fr(s.synced,{day:'numeric',month:'long'}))}`:wait(cur)}</p><p class="acts">${fol?btn('all',cur,v.length&&v.every(x=>has(cur,x.n))?'Tout décocher':'J\'ai tous les tomes'):btn('follow',cur,'Suivre cette série','class="go"')}</p><div class="board ${s.kind=='comics'?'comics':''}"><ul>${v.map(x=>`<li class="row"><div><span class="num">${x.n}</span> ${esc(x.t||'')} <small>${esc(x.y||'')}${/^ark:[\w/:.-]+$/.test(x.ark||'')?` <a href="https://catalogue.bnf.fr/${x.ark}">fiche BnF</a>`:''}${x.extra?' ajouté à la main':''}</small></div><div class="acts">${x.extra?btn('rmvol',cur+'|'+x.n,'Supprimer','class="plain"'):''}${btn('has',cur+'|'+x.n,'Je l\'ai',`aria-pressed="${has(cur,x.n)}"`)}${btn('read',cur+'|'+x.n,'Lu',`aria-pressed="${has(cur,x.n,'read')}"`)}</div></li>`).join('')}</ul></div><h2>Un tome manque dans la liste ?</h2>`
-  $('oneend').innerHTML=(fol?btn('unfollow',cur,'Ne plus suivre cette série','class="plain"'):'')+(live&&!db.base[cur]?btn('drop',cur,'Retirer du catalogue','class="plain"'):'')}
+  $('one').innerHTML=`<h2>${esc(s.name)}</h2><p class="soft">${!s.vols?'Chargement des tomes…':s.synced?`${s.hint?esc(s.hint)+', ':''}${s.one?'histoire complète':plural(v.length,'tome paru','tomes parus')}, catalogue du ${esc(fr(s.synced,{day:'numeric',month:'long'}))}`:wait(cur)}</p><p class="acts">${fol?btn('all',cur,v.length&&v.every(x=>has(cur,x.n))?'Tout décocher':s.one?'Je l\'ai':'J\'ai tous les tomes'):btn('follow',cur,s.one?'Ajouter à mes envies':'Suivre cette série','class="go"')}</p><div class="board ${s.kind=='comics'?'comics':''}"><ul>${v.map(x=>`<li class="row"><div><span class="num">${x.n}</span> ${esc(x.t||'')} <small>${esc(x.y||'')}${/^ark:[\w/:.-]+$/.test(x.ark||'')?` <a href="https://catalogue.bnf.fr/${x.ark}">fiche BnF</a>`:''}${x.extra?' ajouté à la main':''}</small></div><div class="acts">${x.extra?btn('rmvol',cur+'|'+x.n,'Supprimer','class="plain"'):''}${btn('has',cur+'|'+x.n,'Je l\'ai',`aria-pressed="${has(cur,x.n)}"`)}${btn('read',cur+'|'+x.n,'Lu',`aria-pressed="${has(cur,x.n,'read')}"`)}</div></li>`).join('')}</ul></div><h2>Un tome manque dans la liste ?</h2>`
+  $('oneend').innerHTML=(fol?btn('unfollow',cur,'Ne plus suivre cette série','class="plain"'):'')+(db&&!db.base[cur]?btn('drop',cur,'Retirer du catalogue','class="plain"'):'')}
  if(fa){const e=[...document.querySelectorAll(`[data-a="${fa}"]`)].find(e=>e.dataset.k==fk&&e.offsetParent);e?.focus({preventScroll:true})}}
+function drawCat(){const words=norm($('qcat').value).split(/\s+/).filter(Boolean),k=$('fk').value,o=$('fo').value,by=$('fs').value
+ const l=[];for(const i in D.series){const s=D.series[i];if(k&&(s.kind||'bd')!=k||o=='s'&&s.one||o=='o'&&!s.one)continue;s.key||=norm(s.name+' '+(s.hint||''));if(words.every(w=>s.key.includes(w)))l.push(i)}
+ const S=D.series,az=(a,b)=>S[a].key<S[b].key?-1:1,first=words.join(' '),lead=i=>first&&S[i].key.startsWith(first)?0:1,num=i=>S[i].vols?.length||S[i].n||0
+ l.sort((a,b)=>lead(a)-lead(b)||(by=='c'?String(S[b].c||'').localeCompare(S[a].c||''):by=='n'?num(b)-num(a):0)||az(a,b))
+ $('catn').textContent=l.length?l.length.toLocaleString('fr-FR')+(l.length>1?' résultats':' résultat'):'Rien à ce nom dans le catalogue. Tu peux ajouter la série ci-dessous.'
+ $('cat').innerHTML=(l.length?`<div class="board"><ul>${l.slice(0,shown).map(i=>{const s=S[i],n=num(i);return`<li class="row"><div>${link(i)}<small>${[s.one?'Histoire complète':busy.has(i)?wait(i):n?plural(n,'tome paru','tomes parus'):wait(i),s.kind=='comics'?'comics':'BD',s.hint&&esc(s.hint)].filter(Boolean).join(', ')}</small></div><div class="acts">${s.one?btn('has',i+'|1','Je l\'ai',`aria-pressed="${has(i,1)}"`):D.own[i]?btn('unfollow',i,'Suivie','aria-pressed="true"'):btn('follow',i,'Suivre')}</div></li>`}).join('')}</ul></div>`:'')+(l.length>shown?btn('more','','Afficher plus','class="more"'):'')}
 /* Au premier import, la date utile est celle de la fiche ; ensuite, celle où l'appli a vu le tome. */
 function recent(v){const c=String(v.c||'');const d=/^\d{8}$/.test(c)?c.slice(0,4)+'-'+c.slice(4,6)+'-'+c.slice(6):'';return d||String(v.seen||'')}
 
 let editing=null
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,k=b.dataset.k,[i,m]=k.split('|'),n=+m,o=D.own[i]
  if(a=='has'||a=='read')toggle(i,n,a)
- if(a=='follow')change('own/'+i,{has:[],read:[],extra:[]},D.series[i].name+' est sur ton étagère')
+ if(a=='more'){shown+=60;return drawCat()}
+ if(a=='follow')change('own/'+i,{has:[],read:[],extra:[]},D.series[i].name+' est sur ton étagère'),load(i).then(draw)
  if(a=='unfollow')change('own/'+i,null,D.series[i].name+' n\'est plus suivie')
  if(a=='all'){const v=vols(i).map(x=>x.n),full=v.every(x=>has(i,x));change('own/'+i,{...o,has:full?[]:v},full?'Tomes décochés':'Tous les tomes sont cochés')}
  if(a=='drop'){const s=D.series[i];location.hash='catalogue';put('series/'+i,null);if(o)put('own/'+i,null);say(s.name+' est retirée du catalogue',()=>{put('series/'+i,s);if(o)put('own/'+i,o)})}
@@ -161,7 +174,7 @@ $('fout').onsubmit=e=>{e.preventDefault();if(!ready())return say('Ta collection 
 $('fser').onsubmit=e=>{e.preventDefault();if(!ready())return say('Ta collection se charge encore.')
  const name=$('sn').value.trim(),id=norm(name).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60);if(!id)return
  if(D.series[id]){location.hash='s-'+id;return say('Cette série est déjà au catalogue')}
- put('series/'+id,{name,hint:$('sh').value.trim(),kind:$('sk').value});put('own/'+id,{has:[],read:[],extra:[]});say(live?'Recherche de '+name+' à la BnF…':name+' est ajoutée, ses tomes arrivent cette nuit');e.target.reset();lookup(id)}
+ put('series/'+id,{name,hint:$('sh').value.trim(),kind:$('sk').value});put('own/'+id,{has:[],read:[],extra:[]});say('Recherche de '+name+' à la BnF…');e.target.reset();lookup(id)}
 $('fvol').onsubmit=e=>{e.preventDefault();if(!ready())return say('Ta collection se charge encore.')
  const n=+$('vn').value,o=D.own[cur]||{has:[],read:[],extra:[]};if(vols(cur).some(v=>v.n==n))return say('Le tome '+n+' est déjà dans la liste')
  change('own/'+cur,{...o,extra:[...o.extra||[],{n,t:$('vt').value.trim()}],has:[...o.has,n].sort((a,b)=>a-b)},'Tome '+n+' ajouté à ta collection');e.target.reset()}
@@ -169,19 +182,22 @@ $('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjec
 $('imp').onclick=()=>$('file').click()
 $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return
  try{const d=JSON.parse(await f.text()),obj=x=>x&&typeof x=='object'&&!Array.isArray(x);if(d.appli!='mes-bd'||![d.series,d.own,d.out].every(obj)||!Object.values(d.own).every(o=>Array.isArray(o.has))||!Object.values(d.series).every(x=>typeof x.name=='string'))throw 0
-  const old={series:db.mine.series,own:D.own,out:D.out},use=async x=>{db.replace(x);db=await localStore();draw()};await use(d);say('Collection du '+(/^\d{4}-\d\d-\d\d$/.test(d.date)?fr(d.date,{day:'numeric',month:'long'}):'fichier')+' reprise',()=>use(old))}
+  const old={series:db.mine.series,own:D.own,out:D.out},use=async x=>{db.replace(x);await openStore(db.base,db.date);draw()};await use(d);say('Collection du '+(/^\d{4}-\d\d-\d\d$/.test(d.date)?fr(d.date,{day:'numeric',month:'long'}):'fichier')+' reprise',()=>use(old))}
  catch{say("Ce fichier n'est pas une sauvegarde de l'appli.")}}
-$('qshelf').oninput=$('qcat').oninput=draw
+$('qshelf').oninput=draw
+let typing;$('qcat').oninput=()=>{clearTimeout(typing);typing=setTimeout(()=>{shown=60;if(ready())drawCat()},120)}
+for(const x of['fk','fo','fs'])$(x).onchange=()=>{shown=60;if(ready())drawCat()}
 const views=['etagere','acheter','sorties','catalogue']
-function go(){const h=location.hash.slice(1),v=h.startsWith('s-')?'serie':views.includes(h)?h:'etagere';cur=v=='serie'?h.slice(2):''
+function go(){const h=location.hash.slice(1),v=h.startsWith('s-')?'serie':views.includes(h)?h:'etagere';cur=v=='serie'?h.slice(2):'';view=v;if(v!='catalogue')shown=60
  for(const x of[...views,'serie'])$('v-'+x).hidden=x!=v
- document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));draw();scrollTo(0,0)}
+ document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));draw();scrollTo(0,0);if(cur&&db)load(cur).then(draw)}
 addEventListener('hashchange',go);go()
-;(async()=>{const slow=setTimeout(()=>warn("Ta collection met du temps à répondre. Vérifie ta connexion."),10000)
- db=await(window.claude?.use?.('db')??null);if(!db){db=await localStore();clearTimeout(slow);$('save').hidden=false;draw()
-  for(const i of Object.keys(D.own))if(D.series[i]&&!db.base[i]&&D.series[i].synced!=today())await lookup(i);return}
- $('when').textContent='Ses tomes arrivent à la mise à jour de la nuit suivante.'
- for(const c of['series','own','out'])db.collection(c).limit(1000).onSnapshot(s=>{D[c]=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));if(!s.metadata.fromCache)ok[c]=1;if(ready()){clearTimeout(slow);if($('warn').textContent.startsWith('Ta collection met'))warn('')}draw()},()=>{clearTimeout(slow);warn('La connexion à ta collection est coupée. Recharge la page.')})})()
+;(async()=>{const slow=setTimeout(()=>warn('Le catalogue met du temps à arriver. Vérifie ta connexion.'),10000);let base={},date=today()
+ try{const x=await getJson('data/catalogue.json');date=x.date;for(const[i,name,hint,t,n,c]of x.series)base[i]={name,hint,kind:t&1?'comics':'bd',one:!!(t&2),n,c};warn('')}
+ catch{warn("Le catalogue n'a pas pu être chargé. Vérifie ta connexion, puis recharge la page.")}
+ clearTimeout(slow);await openStore(base,date);$('save').hidden=false;navigator.storage?.persist?.().catch(()=>{})
+ addEventListener('storage',e=>{const c=e.key?.slice(6);if(e.key?.startsWith('mesbd.')&&(c=='own'||c=='out')){D[c]=db.mine[c]=read(c);Promise.all(followed().map(load)).then(draw)}})
+ if(cur)await load(cur);draw()
+ if(Object.keys(base).length)for(const i of Object.keys(D.own))if(D.series[i]&&!base[i]&&D.series[i].synced!=today())await lookup(i)})()
 }</script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body></html>

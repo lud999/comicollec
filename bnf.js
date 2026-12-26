@@ -35,6 +35,8 @@ globalThis.BNF = (() => {
         lang: get(['101'], 'a'), a: get(['200'], 'a'), h: get(['200'], 'h'), i: get(['200'], 'i'), e: get(['200'], 'e'),
         col: get(['225'], 'a'), colv: get(['225'], 'v'), st: get(['461'], 't'), sv: get(['461'], 'v'),
         isbn, year: year ? +year : null,
+        orig: get(['101'], 'c'), genre: get(['608'], 'a'), rang: [...get(['686'], 'a'), ...get(['676'], 'a')],
+        pub: get(['210', '214'], 'c'), resp: get(['200'], 'f'), names: get(['700', '701', '702'], 'a'),
         who: [...get(['210', '214'], 'c'), ...get(['200'], 'f'), ...get(['200'], 'g'), ...get(['700', '701', '702'], 'a')],
         created: part.match(/name="CreationDate">(\d+)/)?.[1] || ''
       }
@@ -47,7 +49,7 @@ globalThis.BNF = (() => {
       try {
         const r = await fetch(url, { signal: AbortSignal.timeout(45000) })
         const xml = await r.text(), total = xml.match(/<srw:numberOfRecords>(\d+)/)
-        if (r.ok && total) return { total: +total[1], list: parse(xml) }
+        if (r.ok && total && !xml.includes('<sd:message>')) return { total: +total[1], list: parse(xml) }
       } catch { /* on réessaie */ }
       await new Promise(ok => setTimeout(ok, 2000 * attempt))
     }
@@ -101,5 +103,8 @@ globalThis.BNF = (() => {
     return [...m.values()].sort((a, b) => a.n - b.n)
   }
 
-  return { collect, merge, norm, number, key, volume }
+  /* Paquet de tomes (00 à ff) où ranger une série. */
+  const pack = id => { let h = 2166136261; for (const c of id) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; return ((h ^ h >>> 13) & 255).toString(16).padStart(2, '0') }
+
+  return { pack, collect, merge, norm, number, key, volume, records }
 })()

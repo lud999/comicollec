@@ -8,8 +8,10 @@ Une appli pour suivre sa collection de BD franco-belges et de comics en version 
 
 - `index.html` est toute l'appli. La collection est enregistrée dans le navigateur de chaque appareil et ne part nulle part. Le bouton « Sauvegarder ma collection » permet de la copier ailleurs.
 - `bnf.js` cherche les tomes parus dans le catalogue de la BnF.
-- `data/series.json` contient les séries du catalogue commun. Chaque nuit, `.github/workflows/maj.yml` relance la recherche et remet l'appli en ligne.
-- Une série ajoutée dans l'appli est cherchée aussitôt, depuis le navigateur.
+- `data/catalogue.json` est la liste des séries et des histoires complètes. Les tomes sont dans `data/tomes/`, en 256 paquets que l'appli charge au besoin.
+- `outils/series.mjs` range les fiches de la BnF en séries. Il écarte les mangas, les intégrales et les coffrets.
+- Chaque nuit, `.github/workflows/maj.yml` lit les nouvelles fiches des éditeurs de BD et de comics, complète le catalogue et remet l'appli en ligne.
+- Une série absente du catalogue peut être ajoutée dans l'appli. Elle est cherchée aussitôt, depuis le navigateur.
 
 Les prochaines sorties se notent à la main : la BnF ne connaît la plupart des tomes qu'autour de leur parution.
 
@@ -17,15 +19,9 @@ Les prochaines sorties se notent à la main : la BnF ne connaît la plupart des 
 
 Dans les réglages du dépôt, page « Pages », choisir « GitHub Actions » comme source. Avec un compte GitHub gratuit, le dépôt doit être public.
 
-## Ajouter une série au catalogue commun
+## Relancer la mise à jour à la main
 
-Ajouter une entrée dans `data/series.json`, puis lancer `node outils/maj.mjs identifiant-de-la-serie` (Node 22) :
-
-```json
-"blacksad": { "name": "Blacksad", "hint": "Guarnido", "kind": "bd" }
-```
-
-`hint` est un auteur ou un éditeur, `kind` vaut `bd` ou `comics`, et `alias` peut lister d'autres noms de la série.
+Avec Node 22, `node outils/maj.mjs 30` relit les fiches des 30 derniers jours. La liste des éditeurs suivis est au début de ce fichier. Les identifiants des séries ne doivent pas changer : les collections enregistrées dans les navigateurs s'en servent.
 
 ## Données
 
