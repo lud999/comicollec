@@ -1,0 +1,51 @@
+name: Mise à jour des tomes et mise en ligne
+
+on:
+  schedule:
+    - cron: '17 2 * * *' # chaque nuit, 3 h 17 ou 4 h 17 à Paris
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: mise-a-jour
+  cancel-in-progress: false
+
+jobs:
+  appli:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Chercher les tomes parus à la BnF
+        if: github.event_name != 'push'
+        run: node outils/maj.mjs
+      - name: Enregistrer les changements
+        if: github.event_name != 'push'
+        run: |
+          git diff --quiet data/series.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Mise à jour des tomes" data/series.json
+          git push
+      - name: Préparer la page
+        run: |
+          mkdir site
+          cp -r index.html bnf.js manifest.webmanifest data icones site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: pages
+        uses: actions/deploy-pages@v4
