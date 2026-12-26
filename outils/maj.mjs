@@ -22,6 +22,8 @@ for (let i = 0; i < EDITEURS.length; i += 8) {
   const who = EDITEURS.slice(i, i + 8).map(e => `bib.publisher all "${e}"`).join(' or ')
   jobs.push(`bib.creationdate>="${day(back)}" and (${who})`, `bib.lastmodificationdate>="${day(Math.min(back, 9))}" and (${who})`)
 }
+// Les BD des autres éditeurs, reconnues à la mention « bande dessinée ».
+jobs.push(`bib.creationdate>="${day(back)}" and bib.anywhere all "bande dessinée"`)
 const total = jobs.length
 // Trois recherches à la fois, pour ménager le service de la BnF.
 await Promise.all([0, 1, 2].map(async () => {

@@ -19,6 +19,8 @@ const tidy = s => String(s).replace(/^\[|\]$/g, '').replace(/\s+/g, ' ').replace
 export function read(r) {
   if (!r.lang.includes('fre') || !r.isbn[0] || r.type[1] !== 'a' || !r.a[0]) return null
   if (r.orig.some(l => /jpn|kor|chi/.test(l))) return null
+  // Albums en breton, que la BnF note comme français.
+  if (/bannou heol/.test(norm(r.pub.join(' ')))) return null
   if (MANGA.test(norm([...r.pub, ...r.col, ...r.genre].join(' ')))) return null
   if (SKIP.test(norm([...r.a, ...r.h, ...r.i, ...r.e, ...r.colv].join(' ')))) return null
   const mark = r.rang.some(x => /^805$|^741\.5/.test(x)) || r.genre.some(g => /bandes? dessin|comics|romans? graphique/i.test(g)) || /scenari|dessin/.test(norm(r.resp.join(' ')))
