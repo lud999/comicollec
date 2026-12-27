@@ -6,6 +6,8 @@ const { norm, key, number } = BNF
 const MANGA = /\b(manga|mangas|shonen|shojo|shoujo|seinen|josei|manhwa|webtoon|kana|kurokawa|tonkam|pika|kaze|nobi nobi|ki oon|doki doki|mangetsu|vega|crunchyroll|kbooks|panini manga|soleil manga|glenat manga)\b/
 const COMICS = /urban comics|panini|hi comics|bliss|semic|komics initiative|delirium|404 comics|vestron|huginn|black river|lug\b/
 const COLLECTION = /^collection\b|\bcollections?$|\bcomics$|deluxe|^dc |^marvel (deluxe|omnibus|now|icons|select|dark|france|100|classic|best|kids|gold|monster|top|heroes|graphic|events|must)|omnibus|^100 marvel|^best comics|^les? (chefs? d oeuvres?|grands?)|^bd |^bandes? dessinees?|^albums?$|^one shot|^hors collection|(^| )integrales?$|^j ai lu|(^| )16 22$|^seize vingt deux$|^gf\b|^points\b|^folio|^bibliocollege|^petits classiques|^classiques|^bibliotheque|^la bibliotheque|^j aime lire$|^lecons inaugurales|^les essentiels$|^bibliomango/
+// Des collections qui mêlent plusieurs séries : leur numéro n'est pas celui du tome. Ailleurs (« Max et Lili » dans « Ainsi va la vie »), il l'est souvent.
+const MELANGE = /^(j ai lu|bibliomango|kid comics|dargaud 16 22|16 22|telerama bd|tresors de la bande dessinee|tirage de tete|l illustre|idioties|bulles dingues|l harmattan bd|les petits carnets|banco|ciboulette|ma premiere bd|en prise|thriller|les ondines)\b|^$|^collection (delphine|mimolette|karma|espolette|borsalino|bederisoire|lepidoptere)$/
 const KIOSQUE = /hachette collections|altaya|eaglemoss/
 const HORS = /hachette education|\bbelin\b|magnard|elvifrance/
 const SKIP = /integrale?s?\b|coffret|tomes? \d+ (a|et) |\brecueil\b|art ?book|calendrier|agenda|coloriage|catalogue|cahier d|ex libris|poster|\btirage de tete/
@@ -28,6 +30,10 @@ export function read(r) {
   if (/bannou heol/.test(norm(r.pub.join(' ')))) return null
   if (MANGA.test(norm([...r.pub, ...r.col, ...r.genre].join(' ')))) return null
   if (SKIP.test(norm([...r.a, ...r.h, ...r.i, ...r.e, ...r.colv].join(' ')))) return null
+  // Les poches J'ai lu et BiblioMango reprennent des séries avec leur propre numérotation.
+  if (/^(j ai lu( bd)?|bibliomango)$/m.test(r.col.map(norm).join('\n'))) return null
+  // Les intégrales Dupuis portent le nom de la série, avec leur propre numérotation.
+  if (/\bles integrales dupuis\b/.test(norm(r.col.join(' ')))) return null
   const mark = r.rang.some(x => /^805$|^741\.5/.test(x)) || r.genre.some(g => /bandes? dessin|comics|romans? graphique/i.test(g)) || /scenari|dessin/.test(norm(r.resp.join(' ')))
   const base = { r, mark, isbn: KIOSQUE.test(norm(r.pub.join(' '))) ? '' : r.isbn.find(x => x.length === 10 || /^97[89]/.test(x)) || '', who: sur(r), pub: maison(r.pub[0]), comics: COMICS.test(norm(r.pub.join(' '))) || r.genre.some(g => /^comics/i.test(g)) }
   const grande = mark && reconnue(r)
@@ -35,7 +41,7 @@ export function read(r) {
   const k = r.st.findIndex(t => t && !/^\[/.test(t)), n461 = k >= 0 && r.sv[k] ? number(r.sv[k]) : null
   if (k >= 0) {
     const name = tidy(r.st[k]), own = key(r.a[0]) === key(name)
-    const n = n461 ?? (own && r.h[0] ? number(r.h[0]) : null) ?? r.col.reduce((a, c, i) => a ?? (r.colv[i] && key(c) === key(name) ? number(r.colv[i]) : null), null)
+    const n = n461 ?? (own && r.h[0] ? number(r.h[0]) : null) ?? r.col.reduce((a, c, i) => a ?? (r.colv[i] && (key(c) === key(name) || !MELANGE.test(norm(c))) ? number(r.colv[i]) : null), null)
     if (n && n < 400) return { ...base, name, n, sure: true, title: own ? r.i[0] || r.e[0] || '' : r.a[0] }
     if (!own) return { ...base, name, n: null, title: r.a[0] }
   }
@@ -71,7 +77,7 @@ export function upsert(series, notices, today) {
   // 1. Les tomes numérotés, regroupés par nom puis par auteur ou éditeur commun.
   const groups = new Map(), rest = [], anciens = []
   // Un album d'une collection d'éditeur : gardé seul, sous son propre titre, si la BnF le classe bien en bande dessinée.
-  const seul = x => { if (x.r.rang.some(c => /^805$|^741\.5/.test(c)) || x.r.genre.some(g => /bandes? dessin|comics|romans? graphique/i.test(g))) rest.push({ ...x, name: tidy(x.r.a[0]), n: null, alone: true, title: '' }) }
+  const seul = x => { if (x.r.rang.some(c => /^805$|^741\.5$/.test(c)) || x.r.genre.some(g => /bandes? dessin|comics|romans? graphique/i.test(g))) rest.push({ ...x, name: tidy(x.r.a[0]), n: null, alone: true, title: '' }) }
   for (const r of notices) { const x = read(r); if (!x) continue; if (!x.isbn) { if (x.n) anciens.push(x); continue } if (!x.n) { rest.push(x); continue } const k = key(x.name); if (k) groups.has(k) ? groups.get(k).push(x) : groups.set(k, [x]) }
   for (const [k, list] of groups) {
     const clusters = []

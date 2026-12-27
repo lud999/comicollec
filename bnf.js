@@ -69,7 +69,8 @@ globalThis.BNF = (() => {
   function volume(r, names, hint) {
     if (!r.lang.includes('fre') || !r.isbn[0] || r.type[1] !== 'a') return null
     if (hint && !hint.split(' ').every(w => norm(r.who.join(' ')).includes(w))) return null
-    if (/integrale|coffret|tomes? \d+ (a|et) /.test(norm([...r.a, ...r.h, ...r.i, ...r.e, ...r.colv].join(' ')))) return null
+    if (/integrale|coffret|tomes? \d+ (a|et) /.test(norm([...r.a, ...r.h, ...r.i, ...r.e, ...r.colv, ...r.col.filter(c => /les int[ée]grales dupuis/i.test(c))].join(' ')))) return null
+    if (/^(j ai lu( bd)?|bibliomango)$/m.test(r.col.map(norm).join('\n'))) return null
     const own = !!r.a[0] && names.has(key(r.a[0]))
     let n = own && r.h[0] ? number(r.h[0]) : null
     if (n === null) { const k = r.st.findIndex((t, i) => r.sv[i] && names.has(key(t))); if (k >= 0) n = number(r.sv[k]) }
