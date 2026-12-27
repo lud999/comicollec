@@ -1,9 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import '../collection.js'
-import '../compte.js'
+import * as C from '../app/collection.js'
+import * as COMPTE from '../app/compte.js'
 
-const C = COLLECTION
 const magasin = (init = {}) => { const m = new Map(Object.entries(init)); return { getItem: k => m.has(k) ? m.get(k) : null, setItem: (k, v) => m.set(k, String(v)), removeItem: k => m.delete(k) } }
 const own = (has, read = [], extra = []) => ({ has, read, extra })
 const col = (o, out = {}, series = {}) => ({ series, own: o, out })
