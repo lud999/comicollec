@@ -13,8 +13,23 @@ export async function lire() {
   return { date: index.date, series, moved: index.moved || {} }
 }
 
+/** Remet les tomes vérifiés à la main (data/corrections.json), quoi que la BnF ait donné entre-temps. */
+export function corriger(series, corrections, today) {
+  for (const [id, list] of Object.entries(corrections)) {
+    const s = series[id]
+    if (!s) continue
+    for (const [n, fixed] of Object.entries(list)) {
+      const old = s.vols.find(v => v.n === +n)
+      s.vols = s.vols.filter(v => v !== old)
+      if (fixed) { const [t, isbn, y, c, ark] = fixed; s.vols.push({ n: +n, t, isbn, y, c, ark, seen: old?.seen || today }) }
+    }
+    s.vols.sort((a, b) => a.n - b.n)
+  }
+}
+
 /** moved : { ancien id: { n° de tome: [id actuel, n°] } }, pour les collections qui suivent encore l'ancien id. */
 export async function ecrire(series, date, moved = {}) {
+  corriger(series, await json('corrections.json'), date)
   await mkdir(new URL('tomes/', dir), { recursive: true })
   const packs = Object.fromEntries(names.map(n => [n, {}])), ids = Object.keys(series).sort()
   const index = ids.map(id => {

@@ -1,0 +1,21 @@
+{
+"_": "Tomes vérifiés à la main, que la mise à jour de nuit ne remplace pas. Série, puis numéro, puis [titre, ISBN, année, date de la fiche, fiche BnF]. null retire un tome.",
+"spirou-et-fantasio": {
+"1": ["Quatre aventures de Spirou et Fantasio", "9782800100036", 1950, "20180928", "ark:/12148/cb455892263"],
+"2": ["Il y a un sorcier à Champignac", "9782800100043", 1951, "20210331", "ark:/12148/cb467428094"],
+"3": ["Les chapeaux noirs", "9782800100050", 1952, "20180928", "ark:/12148/cb45589237r"],
+"4": ["Spirou et les héritiers", "9782800100067", 1952, "20180928", "ark:/12148/cb45589261m"],
+"5": ["Les voleurs du Marsupilami", "9782800100074", 1954, "20180928", "ark:/12148/cb45589264n"],
+"6": ["La corne de rhinocéros", "2800100087", 1964, "20140819", "ark:/12148/cb43416409f"],
+"7": ["Le dictateur et le champignon", "9782800100098", 1956, "20180928", "ark:/12148/cb45589276n"],
+"8": ["La mauvaise tête", "9782800100104", 1956, "20180928", "ark:/12148/cb455893011"],
+"11": ["Le gorille a bonne mine", "2800100133", 1990, "20140820", "ark:/12148/cb43450369d"],
+"13": ["Le voyageur du Mésozoïque", "", 1960, "20000211", "ark:/12148/cb403513781"]
+},
+"johan-et-pirlouit": {
+"1": ["Le châtiment de Basenhau", "", 1954, "20000211", "ark:/12148/cb403514429"],
+"2": ["Le maître de Roucybeuf", "", 1954, "20000211", "ark:/12148/cb40351443n"],
+"4": ["La pierre de lune", "2800100982", 1990, "19900822", "ark:/12148/cb37158000g"],
+"5": ["Le serment des Vikings", "", 1957, "20000211", "ark:/12148/cb40351445b"]
+}
+}

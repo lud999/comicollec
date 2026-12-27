@@ -18,6 +18,11 @@ for (const [id, name, , , count] of index.series) {
   if (vols.length !== count) errors.push(`${id} : ${count} tomes annoncés, ${vols.length} trouvés`)
   if (vols.some((v, i) => !Number.isInteger(v.n) || v.n < 1 || (i && v.n <= vols[i - 1].n))) errors.push(`${id} : numéros de tomes en désordre`)
 }
+const { _, ...corrections } = await lire('corrections.json')
+for (const [id, list] of Object.entries(corrections)) for (const [n, fixed] of Object.entries(list)) {
+  const v = packs[BNF.pack(id)][id]?.vols.find(v => v.n === +n)
+  if (fixed ? v?.ark !== fixed[4] : v) errors.push(`${id} ${n} : correction absente`)
+}
 const stored = Object.values(packs).reduce((a, p) => a + Object.keys(p).length, 0)
 if (stored !== ids.size) errors.push(`${ids.size} séries annoncées, ${stored} rangées`)
 
