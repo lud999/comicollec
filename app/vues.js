@@ -1,0 +1,186 @@
+/* Ce que montre chaque écran. Seul l'écran affiché est dessiné, et seules les parties qui changent sont remplacées. */
+import { $, color, day, esc, fr, iso, norm, plural, today } from './base.js'
+import { D, S, followed, has, ready, vols } from './etat.js'
+
+const btn = (a, k, t, x = '') => `<button data-a="${a}" data-k="${esc(k)}" ${x}>${t}</button>`
+const link = i => `<h3><a href="#s-${esc(i)}">${esc(D.series[i].name)}</a></h3>`
+const board = (kind, title, tag, inside) => `<div class="board ${kind}">${title ? `<h2>${title}</h2>` : ''}<${tag}>${inside}</${tag}></div>`
+
+/* Remplace le contenu d'un élément s'il a changé. */
+const dernier = new Map()
+function rendre(id, html) {
+  if (dernier.get(id) === html) return
+  dernier.set(id, html)
+  $(id).innerHTML = html
+}
+
+/* Même chose pour une longue liste : parts associe une clé au HTML d'un seul élément, cadre les assemble.
+   Tant que les clés ne changent pas, seuls les éléments modifiés sont remplacés. */
+const listes = new Map()
+function rendreListe(id, parts, cadre) {
+  const signe = cadre(k => k + '\n'), old = listes.get(id)
+  if (old?.signe === signe) {
+    for (const [k, html] of parts) {
+      if (old.parts.get(k) === html) continue
+      const t = document.createElement('template')
+      t.innerHTML = html
+      const node = t.content.firstElementChild, was = old.nodes.get(k), x = was.querySelector('.books')?.scrollLeft
+      was.replaceWith(node)
+      if (x) node.querySelector('.books').scrollLeft = x
+      old.nodes.set(k, node)
+    }
+    old.parts = parts
+    return
+  }
+  $(id).innerHTML = cadre(k => `<template data-place="${esc(k)}"></template>`)
+  const nodes = new Map()
+  for (const place of $(id).querySelectorAll('template[data-place]')) {
+    const t = document.createElement('template')
+    t.innerHTML = parts.get(place.dataset.place)
+    nodes.set(place.dataset.place, t.content.firstElementChild)
+    place.replaceWith(t.content.firstElementChild)
+  }
+  listes.set(id, { signe, parts, nodes })
+}
+
+/* ---------- Étagère ---------- */
+
+const prochaine = i => Object.values(D.out).filter(o => o.s === i && !has(i, o.n)).sort((a, b) => String(a.d).localeCompare(b.d))[0]
+
+function ligneSerie(i) {
+  const v = vols(i), got = v.filter(x => has(i, x.n)).length, missing = v.length - got, o = prochaine(i)
+  const state = !v.length ? (S.busy.has(i) ? 'Recherche…' : 'En attente') : missing ? plural(missing, 'manquant') : 'À jour'
+  const books = v.map(x => btn('has', i + '|' + x.n, `<i>${esc(x.t || D.series[i].name)}</i>${x.n}`, `aria-pressed="${has(i, x.n)}" aria-label="Tome ${x.n}${x.t ? ', ' + esc(x.t) : ''}"`)).join('')
+  return `<article class="serie" style="--c:${color(i)}"><div class="line">${link(i)}
+    <span class="pill ${!v.length ? '' : missing ? 'mid' : 'ok'}">${state}</span>
+    <div class="prog"><span class="bar"><b style="width:${v.length ? got / v.length * 100 : 0}%"></b></span>${got} sur ${v.length}</div>
+    <span class="next">${o ? `Tome ${esc(o.n)} le ${esc(fr(o.d, { day: 'numeric', month: 'short' }))}` : ''}</span></div>
+    <div class="books">${books}</div></article>`
+}
+
+const dos = i => `<button data-a="has" data-k="${esc(i)}|1" style="--c:${color(i)}" aria-pressed="${has(i, 1)}" aria-label="${esc(D.series[i].name)}"><i class="solo">${esc(D.series[i].name)}</i></button>`
+
+function etagere(ids) {
+  const q = norm($('qshelf').value)
+  $('qshelf').parentElement.hidden = ids.length < 6 && !q
+  const seen = ids.filter(i => norm(D.series[i].name).includes(q)), one = seen.filter(i => D.series[i].one), many = seen.filter(i => !D.series[i].one)
+  const vide = !ready() ? '' : !ids.length
+    ? '<div class="empty"><h2>Ton étagère est vide</h2><p>Choisis tes séries dans le catalogue, puis touche les tomes que tu as déjà.</p><a href="#catalogue">Ouvrir le catalogue</a></div>'
+    : '<p>Aucune série suivie ne porte ce nom.</p>'
+  const parts = new Map(many.map(i => [i, ligneSerie(i)]))
+  for (const i of one) parts.set(i, dos(i))
+  rendreListe('shelf', parts, place => {
+    const kinds = [['bd', 'BD franco-belge'], ['comics', 'Comics en VF']].map(([k, title]) => {
+      const l = many.filter(i => (D.series[i].kind || 'bd') === k)
+      return l.length ? board(k, title, 'div', l.map(place).join('')) : ''
+    }).join('')
+    const solo = one.length ? board('one', 'Histoires complètes', 'div', `<article class="serie"><div class="books">${one.map(place).join('')}</div></article>`) : ''
+    return kinds + solo || vide
+  })
+}
+
+/* ---------- À acheter ---------- */
+
+function acheter(ids) {
+  const parts = new Map()
+  for (const i of ids.filter(i => !D.series[i].one)) {
+    const v = vols(i).filter(x => !has(i, x.n)), s = D.series[i]
+    if (v.length) parts.set(i, board(s.kind === 'comics' ? 'comics' : '', `${esc(s.name)} <small>${plural(v.length, 'tome')}</small>`, 'ul',
+      v.map(x => `<li class="row"><div><span class="num">${x.n}</span> ${esc(x.t || '')} ${x.y ? `<small>${esc(x.y)}</small>` : ''}</div><div class="acts">${btn('has', i + '|' + x.n, "Je l'ai")}</div></li>`).join('')))
+  }
+  const wish = ids.filter(i => D.series[i].one && !has(i, 1))
+  if (wish.length) parts.set('*', board('one', 'Histoires complètes', 'ul', wish.map(i => `<li class="row"><div>${link(i)}<small>${esc(D.series[i].hint)}</small></div><div class="acts">${btn('has', i + '|1', "Je l'ai")}</div></li>`).join('')))
+  const vide = ids.length ? '<p>Tu as tous les tomes parus de tes séries.</p>' : '<p class="soft">Suis une série pour voir ici les tomes qui te manquent.</p>'
+  rendreListe('buy', parts, place => [...parts.keys()].map(place).join('') || vide)
+}
+
+/* ---------- Sorties ---------- */
+
+function sorties(ids) {
+  const outs = Object.entries(D.out).filter(([, o]) => D.series[o.s]).sort((a, b) => String(a[1].d).localeCompare(b[1].d))
+  rendre('outs', outs.length ? board('', '', 'ul', outs.map(([k, o]) => {
+    const past = o.d <= today()
+    return `<li class="row out"><div class="date">${esc(fr(o.d, { day: 'numeric', month: 'short' }))}<br><small>${esc(o.d.slice(0, 4))}</small></div>
+      <div>${link(o.s)}Tome ${esc(o.n)}${o.t ? ', ' + esc(o.t) : ''}</div>
+      <span class="pill ${past ? 'ok' : 'mid'}">${past ? 'Paru' : `Dans ${plural(Math.round((day(o.d) - day(today())) / 864e5), 'jour')}`}</span>
+      <div class="acts">${past ? btn('got', k, "Je l'ai", 'class="go"') : ''}${btn('mod', k, 'Modifier')}${btn('rmout', k, 'Supprimer', 'class="plain"')}</div></li>`
+  }).join('')) : '<p class="soft">Aucune sortie notée.</p>')
+
+  const since = iso(new Date(Date.now() - 120 * 864e5))
+  const news = ids.flatMap(i => (D.series[i].vols || []).filter(v => recent(v) >= since).map(v => [i, v])).sort((a, b) => recent(b[1]).localeCompare(recent(a[1])))
+  rendre('news', news.length ? board('comics', '', 'ul', news.map(([i, v]) => `<li class="row"><div>${link(i)}Tome ${v.n}${v.t ? ', ' + esc(v.t) : ''}<br><small>Fiche du ${esc(fr(recent(v), { day: 'numeric', month: 'long', year: 'numeric' }))}</small></div><div class="acts">${btn('has', i + '|' + v.n, has(i, v.n) ? 'Dans ma collection' : "Je l'ai", `aria-pressed="${has(i, v.n)}"`)}</div></li>`).join(''))
+    : '<p class="soft">Rien de nouveau dans tes séries depuis quatre mois.</p>')
+
+  const sel = $('os'), was = sel.value
+  rendre('os', '<option value="">Choisir</option>' + ids.map(i => `<option value="${esc(i)}">${esc(D.series[i].name)}</option>`).join(''))
+  sel.value = was
+}
+
+/* Au premier import, la date utile est celle de la fiche ; ensuite, celle où l'appli a vu le tome. */
+function recent(v) {
+  const c = String(v.c || '')
+  return /^\d{8}$/.test(c) ? c.slice(0, 4) + '-' + c.slice(4, 6) + '-' + c.slice(6) : String(v.seen || '')
+}
+
+/* ---------- Catalogue ---------- */
+
+const attente = i => S.busy.has(i) ? 'Recherche à la BnF…' : 'Tomes pas encore trouvés'
+
+export function catalogue() {
+  if (!ready()) return
+  const words = norm($('qcat').value).split(/\s+/).filter(Boolean), kind = $('fk').value, format = $('fo').value, order = $('fs').value, all = D.series, l = []
+  for (const i in all) {
+    const s = all[i]
+    if ((kind && (s.kind || 'bd') !== kind) || (format === 's' && s.one) || (format === 'o' && !s.one)) continue
+    s.key ||= norm(s.name + ' ' + (s.hint || ''))
+    if (words.every(w => s.key.includes(w))) l.push(i)
+  }
+  const first = words.join(' '), lead = i => first && all[i].key.startsWith(first) ? 0 : 1, num = i => all[i].vols?.length || all[i].n || 0
+  const by = order === 'c' ? (a, b) => String(all[b].c || '').localeCompare(all[a].c || '') : order === 'n' ? (a, b) => num(b) - num(a) : () => 0
+  l.sort((a, b) => lead(a) - lead(b) || by(a, b) || (all[a].key < all[b].key ? -1 : 1))
+  $('catn').textContent = l.length ? l.length.toLocaleString('fr-FR') + (l.length > 1 ? ' résultats' : ' résultat') : 'Rien à ce nom dans le catalogue. Tu peux ajouter la série ci-dessous.'
+  const row = i => {
+    const s = all[i], n = num(i)
+    const about = [s.one ? 'Histoire complète' : S.busy.has(i) ? attente(i) : n ? plural(n, 'tome paru', 'tomes parus') : attente(i), s.kind === 'comics' ? 'comics' : 'BD', s.hint && esc(s.hint)].filter(Boolean).join(', ')
+    const act = s.one ? btn('has', i + '|1', "Je l'ai", `aria-pressed="${has(i, 1)}"`) : D.own[i] ? btn('unfollow', i, 'Suivie', 'aria-pressed="true"') : btn('follow', i, 'Suivre')
+    return `<li class="row"><div>${link(i)}<small>${about}</small></div><div class="acts">${act}</div></li>`
+  }
+  rendre('cat', (l.length ? board('', '', 'ul', l.slice(0, S.shown).map(row).join('')) : '') + (l.length > S.shown ? btn('more', '', 'Afficher plus', 'class="more"') : ''))
+}
+
+/* ---------- Fiche d'une série ---------- */
+
+function ficheSerie(i) {
+  const s = D.series[i], v = vols(i), mine = !!D.own[i]
+  const about = !s.vols ? 'Chargement des tomes…' : !s.synced ? attente(i)
+    : `${s.hint ? esc(s.hint) + ', ' : ''}${s.one ? 'histoire complète' : plural(v.length, 'tome paru', 'tomes parus')}, catalogue du ${esc(fr(s.synced, { day: 'numeric', month: 'long' }))}`
+  const act = mine
+    ? btn('all', i, v.length && v.every(x => has(i, x.n)) ? 'Tout décocher' : s.one ? "Je l'ai" : "J'ai tous les tomes")
+    : btn('follow', i, s.one ? 'Ajouter à mes envies' : 'Suivre cette série', 'class="go"')
+  const row = x => `<li class="row"><div><span class="num">${x.n}</span> ${esc(x.t || '')}
+    <small>${esc(x.y || '')}${/^ark:[\w/:.-]+$/.test(x.ark || '') ? ` <a href="https://catalogue.bnf.fr/${x.ark}">fiche BnF</a>` : ''}${x.extra ? ' ajouté à la main' : ''}</small></div>
+    <div class="acts">${x.extra ? btn('rmvol', i + '|' + x.n, 'Supprimer', 'class="plain"') : ''}${btn('has', i + '|' + x.n, "Je l'ai", `aria-pressed="${has(i, x.n)}"`)}${btn('read', i + '|' + x.n, 'Lu', `aria-pressed="${has(i, x.n, 'read')}"`)}</div></li>`
+  return `<h2>${esc(s.name)}</h2><p class="soft">${about}</p><p class="acts">${act}</p>${board(s.kind === 'comics' ? 'comics' : '', '', 'ul', v.map(row).join(''))}<h2>Un tome manque dans la liste ?</h2>`
+}
+
+function serie() {
+  const i = S.cur
+  if (!D.series[i]) return
+  rendre('one', ficheSerie(i))
+  rendre('oneend', (D.own[i] ? btn('unfollow', i, 'Ne plus suivre cette série', 'class="plain"') : '') + (S.db && !S.db.base[i] ? btn('drop', i, 'Retirer du catalogue', 'class="plain"') : ''))
+}
+
+const VUES = { etagere, acheter, sorties, catalogue, serie }
+export const ECRANS = ['etagere', 'acheter', 'sorties', 'catalogue']
+
+export function draw() {
+  const f = document.activeElement, a = f?.dataset?.a, k = f?.dataset?.k, ids = followed()
+  if (ready()) {
+    let own = 0, all = 0
+    for (const i of ids) for (const v of vols(i)) { all++; if (has(i, v.n)) own++ }
+    $('sum').textContent = ids.length ? `${plural(own, 'tome')} sur ${all} dans ${plural(ids.length, 'série suivie', 'séries suivies')}` : 'Aucune série suivie pour le moment'
+  }
+  VUES[S.view]?.(ids)
+  // Un bouton remplacé garde le focus du clavier.
+  if (a && !f.isConnected) [...document.querySelectorAll(`[data-a="${a}"]`)].find(e => e.dataset.k === k && e.offsetParent)?.focus({ preventScroll: true })
+}

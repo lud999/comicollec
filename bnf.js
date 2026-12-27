@@ -27,13 +27,16 @@ globalThis.BNF = (() => {
       const fields = [...part.matchAll(/<mxc:datafield tag="(\d+)"[^>]*>([\s\S]*?)<\/mxc:datafield>/g)].map(f =>
         [f[1], [...f[2].matchAll(/<mxc:subfield code="(.)"[^>]*>([\s\S]*?)<\/mxc:subfield>/g)].map(x => [x[1], text(x[2])])])
       const get = (tags, code) => fields.filter(f => tags.includes(f[0])).flatMap(f => f[1].filter(x => x[0] === code).map(x => x[1]))
+      // Le numéro d'une collection reste avec sa collection : « Spirou » puis « J'ai lu, 245 » n'est pas un tome 245 de Spirou.
+      const pairs = (tag, code) => fields.filter(f => f[0] === tag).flatMap(f => f[1].filter(x => x[0] === code).map(x => [x[1], f[1].find(y => y[0] === 'v')?.[1] || '']))
+      const col = pairs('225', 'a'), st = pairs('461', 't')
       const isbn = get(['010', '073'], 'a').map(x => x.toUpperCase().replace(/[^0-9X]/g, '')).sort((a, b) => (b.length === 13) - (a.length === 13))
       const year = get(['210', '214'], 'd').join(' ').match(/(19|20)\d\d/)?.[0] ?? get(['100'], 'a')[0]?.match(/^\d{8}.((19|20)\d\d)/)?.[1]
       return {
         ark: part.match(/<mxc:record[^>]* id="([^"]+)"/)?.[1] || '',
         type: part.match(/<mxc:leader>\s*(\w+)/)?.[1] || '',
         lang: get(['101'], 'a'), a: get(['200'], 'a'), h: get(['200'], 'h'), i: get(['200'], 'i'), e: get(['200'], 'e'),
-        col: get(['225'], 'a'), colv: get(['225'], 'v'), st: get(['461'], 't'), sv: get(['461'], 'v'),
+        col: col.map(x => x[0]), colv: col.map(x => x[1]), st: st.map(x => x[0]), sv: st.map(x => x[1]),
         isbn, year: year ? +year : null,
         orig: get(['101'], 'c'), genre: get(['608'], 'a'), rang: [...get(['686'], 'a'), ...get(['676'], 'a')],
         pub: get(['210', '214'], 'c'), resp: get(['200'], 'f'), names: get(['700', '701', '702'], 'a'),
@@ -66,11 +69,12 @@ globalThis.BNF = (() => {
   function volume(r, names, hint) {
     if (!r.lang.includes('fre') || !r.isbn[0] || r.type[1] !== 'a') return null
     if (hint && !hint.split(' ').every(w => norm(r.who.join(' ')).includes(w))) return null
-    if (/integrale|coffret|tomes? \d+ (a|et) /.test(norm([...r.a, ...r.h, ...r.i, ...r.e, ...r.colv].join(' ')))) return null
+    if (/integrale|coffret|tomes? \d+ (a|et) /.test(norm([...r.a, ...r.h, ...r.i, ...r.e, ...r.colv, ...r.col.filter(c => /les int[ée]grales dupuis/i.test(c))].join(' ')))) return null
+    if (/^(j ai lu( bd)?|bibliomango)$/m.test(r.col.map(norm).join('\n'))) return null
     const own = !!r.a[0] && names.has(key(r.a[0]))
     let n = own && r.h[0] ? number(r.h[0]) : null
-    if (n === null && r.sv[0] && r.st.some(t => names.has(key(t)))) n = number(r.sv[0])
-    if (n === null) { const k = r.col.findIndex(c => names.has(key(c))); if (k >= 0 && r.colv[k]) n = number(r.colv[k]) }
+    if (n === null) { const k = r.st.findIndex((t, i) => r.sv[i] && names.has(key(t))); if (k >= 0) n = number(r.sv[k]) }
+    if (n === null) { const k = r.col.findIndex((c, i) => r.colv[i] && names.has(key(c))); if (k >= 0) n = number(r.colv[k]) }
     if (!n || n > 400) return null
     const title = own ? r.i[0] || r.e[0] || '' : r.a[0]
     return { n, t: title.replace(/^[ .]+|[ .]+$/g, ''), isbn: r.isbn[0], y: r.year, c: r.created, ark: r.ark }
