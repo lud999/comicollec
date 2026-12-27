@@ -1,5 +1,6 @@
 {
 "5":{"pub":"L. Horgnies","vols":[{"n":1,"t":"","isbn":"9782952719247","y":2014,"c":"20140403","ark":"ark:/12148/cb43796211m","seen":"2026-12-26"}]},
+"absolute-superman-le-fils-du-demon":{"pub":"Urban comics","vols":[{"n":1,"t":"","isbn":"9791026824091","y":2026,"c":"20261118","ark":"ark:/12148/cb48866863r"}]},
 "anne-bonny":{"pub":"la Boîte à bulles","vols":[{"n":1,"t":"","isbn":"9782849534410","y":2023,"c":"20230419","ark":"ark:/12148/cb472302499","seen":"2026-12-26"}]},
 "aristote-ou-presque":{"pub":"Presque lune","vols":[{"n":1,"t":"","isbn":"9782491727680","y":2025,"c":"20251222","ark":"ark:/12148/cb486710140","seen":"2026-12-26"}]},
 "au-coeur-des-terres-ensorcelees":{"pub":"les Aventuriers de l'étrange","vols":[{"n":1,"t":"","isbn":"9782490195060","y":2019,"c":"20190401","ark":"ark:/12148/cb45700746m","seen":"2026-12-26"}]},
@@ -11,6 +12,7 @@
 "bienvenue-dans-votre-nouvelle-vie":{"pub":"Buchet-Chastel","vols":[{"n":1,"t":"","isbn":"9782283035917","y":2022,"c":"20220316","ark":"ark:/12148/cb46988724c","seen":"2026-12-26"}]},
 "boule-bill-au-fil-de-l-eau":{"pub":"Dargaud Bénélux","vols":[{"n":1,"t":"","isbn":"2871297363","y":2004,"c":"20060315","ark":"ark:/12148/cb40127797w","seen":"2026-12-26"}]},
 "bronco-bill-et-son-fidele-romy":{"pub":"Y. Raspilaire","vols":[{"n":1,"t":"Péchés de jeunesse","isbn":"9782953220209","y":2009,"c":"20090219","ark":"ark:/12148/cb41431581c","seen":"2026-12-26"}]},
+"buffy-contre-les-vampires-saison-8-l-integrale-tome-1":{"pub":"Panini comics","vols":[{"n":1,"t":"","isbn":"9782809450712","y":2015,"c":"20151016","ark":"ark:/12148/cb44433835x"}]},
 "call-of-duty":{"pub":"Soleil","vols":[{"n":1,"t":"","isbn":"9782302054332","y":2016,"c":"20161213","ark":"ark:/12148/cb45175257h","seen":"2026-12-26"}]},
 "capucin":{"pub":"Gallimard","vols":[{"n":1,"t":"La mauvaise pente","isbn":"9782070573127","y":2006,"c":"20060410","ark":"ark:/12148/cb401412248","seen":"2026-12-26"},{"n":2,"t":"Pour quelques coups de baguette","isbn":"9782070610136","y":2007,"c":"20070525","ark":"ark:/12148/cb410364134","seen":"2026-12-26"},{"n":3,"t":"L'inconséquent","isbn":"9782070618231","y":2008,"c":"20080604","ark":"ark:/12148/cb412717597","seen":"2026-12-26"}]},
 "chere-scarlet":{"pub":"Dunod","vols":[{"n":1,"t":"","isbn":"9782100810833","y":2020,"c":"20200626","ark":"ark:/12148/cb46560924w","seen":"2026-12-26"}]},
@@ -110,6 +112,8 @@
 "sam-shang":{"pub":"Dargaud","vols":[{"n":1,"t":"Après l'homme","isbn":"9782205067385","y":2011,"c":"20110418","ark":"ark:/12148/cb424143818","seen":"2026-12-26"},{"n":2,"t":"Chasseurs de robot","isbn":"9782205067392","y":2013,"c":"20130612","ark":"ark:/12148/cb43611529g","seen":"2026-12-26"},{"n":3,"t":"Un million d'hivers","isbn":"9782205068610","y":2015,"c":"20151222","ark":"ark:/12148/cb444770612","seen":"2026-12-26"},{"n":4,"t":"Nous ne t'oublierons jamais","isbn":"9782205068627","y":2020,"c":"20200312","ark":"ark:/12148/cb465388378","seen":"2026-12-26"}]},
 "schtroumpferies":{"pub":"le Lombard","vols":[{"n":1,"t":"","isbn":"9782803611683","y":2005,"c":"20051103","ark":"ark:/12148/cb40063569s","seen":"2026-12-26"},{"n":2,"t":"","isbn":"9782803611911","y":2005,"c":"20051103","ark":"ark:/12148/cb400635673","seen":"2026-12-26"},{"n":3,"t":"","isbn":"2803620219","y":2004,"c":"20050428","ark":"ark:/12148/cb39961923s","seen":"2026-12-26"},{"n":4,"t":"","isbn":"9782803619467","y":2003,"c":"20040503","ark":"ark:/12148/cb39169332n","seen":"2026-12-26"},{"n":5,"t":"","isbn":"9782803616459","y":2005,"c":"20051103","ark":"ark:/12148/cb40063566r","seen":"2026-12-26"}]},
 "souvenirs-d-aigrettes-eparpillees-vert-e":{"pub":"Éditions Lézard des mots","vols":[{"n":1,"t":"","isbn":"9782492658358","y":2024,"c":"20241206","ark":"ark:/12148/cb47612871w","seen":"2026-12-26"}]},
+"spider-man-1988-1989":{"pub":"Panini comics","vols":[{"n":1,"t":"","isbn":"9791039114417","y":2023,"c":"20230426","ark":"ark:/12148/cb47235006p"}]},
+"spider-man-1990-1991":{"pub":"Panini comics","vols":[{"n":1,"t":"","isbn":"9791039134859","y":2025,"c":"20250805","ark":"ark:/12148/cb48572723z"}]},
 "stalingrad":{"pub":"Dargaud","vols":[{"n":1,"t":"","isbn":"9782205024166","y":1983,"c":"19860720","ark":"ark:/12148/cb347805783","seen":"2026-12-26"}]},
 "stanley-greene":{"pub":"Delcourt","vols":[{"n":1,"t":"","isbn":"9782413017387","y":2020,"c":"20200615","ark":"ark:/12148/cb465538035","seen":"2026-12-26"}]},
 "star-wars-vador-et-sa-petite-princesse":{"pub":"Huginn & Muninn","vols":[{"n":1,"t":"","isbn":"9782364801059","y":2013,"c":"20140820","ark":"ark:/12148/cb43485467t","seen":"2026-12-26"}]},

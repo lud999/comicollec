@@ -35,7 +35,7 @@ globalThis.BNF = (() => {
       return {
         ark: part.match(/<mxc:record[^>]* id="([^"]+)"/)?.[1] || '',
         type: part.match(/<mxc:leader>\s*(\w+)/)?.[1] || '',
-        lang: get(['101'], 'a'), a: get(['200'], 'a'), h: get(['200'], 'h'), i: get(['200'], 'i'), e: get(['200'], 'e'),
+        lang: get(['101'], 'a'), a: get(['200'], 'a'), h: get(['200'], 'h'), i: get(['200'], 'i'), e: get(['200'], 'e'), ed: get(['205'], 'a'),
         col: col.map(x => x[0]), colv: col.map(x => x[1]), st: st.map(x => x[0]), sv: st.map(x => x[1]),
         isbn, year: year ? +year : null,
         orig: get(['101'], 'c'), genre: get(['608'], 'a'), rang: [...get(['686'], 'a'), ...get(['676'], 'a')],
@@ -46,13 +46,20 @@ globalThis.BNF = (() => {
     })
   }
 
-  async function page(query, start) {
-    const url = SRU + '?' + new URLSearchParams({ version: '1.2', operation: 'searchRetrieve', recordSchema: 'unimarcXchange', maximumRecords: PAGE, startRecord: start, query })
+  /* Une seule fiche illisible fait échouer toute sa page (« erreur de traitement ») : on relit alors par dix, puis une à une. */
+  async function page(query, start, count = PAGE) {
+    const url = SRU + '?' + new URLSearchParams({ version: '1.2', operation: 'searchRetrieve', recordSchema: 'unimarcXchange', maximumRecords: count, startRecord: start, query })
     for (let attempt = 1; attempt <= 3; attempt++) {
       try {
         const r = await fetch(url, { signal: AbortSignal.timeout(45000) })
         const xml = await r.text(), total = xml.match(/<srw:numberOfRecords>(\d+)/)
         if (r.ok && total && !xml.includes('<sd:message>')) return { total: +total[1], list: parse(xml) }
+        if (/<sd:message>erreur de traitement/i.test(xml)) {
+          if (count === 1) return { total: 0, list: [] }
+          const out = { total: 0, list: [] }, size = count / 10
+          for (let k = 0; k < 10; k++) { const part = await page(query, start + k * size, size); out.total ||= part.total; out.list.push(...part.list) }
+          return out
+        }
       } catch { /* on réessaie */ }
       await new Promise(ok => setTimeout(ok, 2000 * attempt))
     }

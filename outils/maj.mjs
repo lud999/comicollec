@@ -3,6 +3,7 @@
 import { appendFile } from 'node:fs/promises'
 import { lire, ecrire } from './fichiers.mjs'
 import { upsert } from './series.mjs'
+import { alleger, completer, ecrireEditions, lireEditions, ranger, relier } from './editions.mjs'
 
 const EDITEURS = ['dargaud', 'dupuis', 'lombard', 'glénat', 'delcourt', 'soleil', 'casterman', 'bamboo', "vents d'ouest", 'humanoïdes associés',
   'ankama', 'albert rené', 'blake et mortimer', 'lucky comics', 'fluide glacial', 'futuropolis', 'cornélius', 'kennes', 'jungle', 'paquet',
@@ -35,11 +36,15 @@ await Promise.all([0, 1, 2].map(async () => {
 
 const before = Object.fromEntries(Object.entries(series).map(([id, s]) => [id, new Set(s.vols.map(v => v.n))]))
 const changed = upsert(series, [...notices.values()].sort((a, b) => a.created < b.created ? -1 : 1), today)
+const editions = await lireEditions(), nouvelles = ranger(notices.values(), series, editions)
+for (const id of completer([...notices.values()], series, editions)) changed.add(id)
+relier(series, editions)
 const fresh = [...changed].filter(id => !before[id]), more = [...changed].filter(id => before[id] && series[id].vols.length > before[id].size)
 const list = ids => ids.slice(0, 200).map(id => `- ${series[id].name}${series[id].one ? '' : ` : tome ${series[id].vols.map(v => v.n).filter(n => !before[id]?.has(n)).join(', ')}`}`).join('\n') || '- aucun'
 // Sans réponse complète, la date reste la même : la nuit suivante relira les jours manqués.
 await ecrire(series, failed.length ? date : today, moved)
-const report = `${notices.size} fiches lues sur ${back} jours, ${failed.length} recherches en échec sur ${total}\n\nNouveaux tomes\n${list(more)}\n\nNouvelles entrées\n${list(fresh)}\n`
+await ecrireEditions(alleger(editions, series))
+const report = `${notices.size} fiches lues sur ${back} jours, ${failed.length} recherches en échec sur ${total}, ${nouvelles} éditions ajoutées ou complétées\n\nNouveaux tomes\n${list(more)}\n\nNouvelles entrées\n${list(fresh)}\n`
 console.log(report)
 if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, report)
 if (failed.length > total / 2) process.exitCode = 1

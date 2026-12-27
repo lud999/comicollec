@@ -90,3 +90,14 @@ ul{list-style:none;margin:0;padding:0}
 /* Les séries hors de l'écran ne sont pas dessinées. */
 #shelf .serie{content-visibility:auto;contain-intrinsic-size:auto 200px}
 #buy .board{content-visibility:auto;contain-intrinsic-size:auto 400px}
+/* Éditions et chapitres d'un tome. */
+.row small{display:inline-block}
+.row small~small{display:block}
+.double{margin:6px 0 0;padding:6px 10px;border-left:4px solid var(--mid);background:var(--field);border-radius:4px;font-size:14px}
+.plus{margin:4px 0 0 -14px}
+.plus button{font-size:14px;text-decoration:underline}
+.eds{display:flex;flex-wrap:wrap;gap:8px}
+.eds button{text-align:left}
+.eds button[aria-pressed=true] small{color:inherit}
+.row form{margin:8px 0 0;padding:12px;grid-template-columns:1fr auto}
+@media(max-width:560px){.row form{grid-template-columns:1fr}}
