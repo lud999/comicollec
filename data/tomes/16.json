@@ -37,6 +37,7 @@
 "edmond-et-crustave":{"pub":"Futuropolis","vols":[{"n":1,"t":"","isbn":"2737655994","y":1987,"c":"19871004","ark":"ark:/12148/cb34903609z","seen":"2026-12-26"}]},
 "etat-de-siege":{"pub":"Marvel France-Panini France","vols":[{"n":1,"t":"","isbn":"9782809423532","y":2012,"c":"20120525","ark":"ark:/12148/cb42674185p"}]},
 "faust-le-remords-de-dieu":{"pub":"Vents d'Ouest","vols":[{"n":1,"t":"","isbn":"2869673671","y":1995,"c":"20140819","ark":"ark:/12148/cb434167214","seen":"2026-12-26"}]},
+"freebooters":{"pub":"Komics Initiative","vols":[{"n":1,"t":"","isbn":"9782491374754","y":2023,"c":"20231117","ark":"ark:/12148/cb47366030k"}]},
 "front":{"pub":"les Requins marteaux","vols":[{"n":1,"t":"","isbn":"9782849611265","y":2012,"c":"20121002","ark":"ark:/12148/cb427586744","seen":"2026-12-26"}]},
 "g-eiffel":{"pub":"21g","vols":[{"n":1,"t":"","isbn":"9791093111049","y":2015,"c":"20150702","ark":"ark:/12148/cb44368683w","seen":"2026-12-26"}]},
 "geoff-johns-presente-superman":{"pub":"Urban comics","vols":[{"n":1,"t":"Le dernier fils","isbn":"9782365771924","y":2013,"c":"20130318","ark":"ark:/12148/cb435548766","seen":"2026-12-26"},{"n":2,"t":"La grande évasion du Bizzaro-monde","isbn":"9782365772389","y":2013,"c":"20130606","ark":"ark:/12148/cb436072543","seen":"2026-12-26"},{"n":3,"t":"Retour au XXXIe siècle","isbn":"9782365773188","y":2013,"c":"20131016","ark":"ark:/12148/cb43693626v","seen":"2026-12-26"},{"n":4,"t":"La légion des trois mondes","isbn":"9782365773669","y":2014,"c":"20140804","ark":"ark:/12148/cb43872614j","seen":"2026-12-26"},{"n":5,"t":"Brainiac","isbn":"9782365774031","y":2014,"c":"20140820","ark":"ark:/12148/cb43499710v","seen":"2026-12-26"},{"n":6,"t":"Origines secrètes","isbn":"9782365776738","y":2015,"c":"20150723","ark":"ark:/12148/cb443837016","seen":"2026-12-26"}]},
@@ -79,6 +80,7 @@
 "le-monde-des-nombreux-noms":{"pub":"A. Michel","vols":[{"n":1,"t":"Hyter de Flok","isbn":"2226121080","y":2001,"c":"20010308","ark":"ark:/12148/cb376791577","seen":"2026-12-26"},{"n":2,"t":"Aileen","isbn":"2226122036","y":2001,"c":"20010515","ark":"ark:/12148/cb376806538","seen":"2026-12-26"}]},
 "le-retour-de-l-elephant":{"pub":"Actes Sud","vols":[{"n":1,"t":"","isbn":"9782742758302","y":2005,"c":"20060203","ark":"ark:/12148/cb40107331f","seen":"2026-12-26"}]},
 "le-roi-spolie":{"pub":"Varou","vols":[{"n":1,"t":"","isbn":"9791094059135","y":2018,"c":"20181002","ark":"ark:/12148/cb455911561","seen":"2026-12-26"}]},
+"legendes-par-ostrander":{"pub":"Panini comics","vols":[{"n":1,"t":"","isbn":"9782809402964","y":2008,"c":"20080526","ark":"ark:/12148/cb41263484w"}]},
 "les-amours-des-peanuts":{"pub":"Éd. Payot & Rivages","vols":[{"n":1,"t":"","isbn":"9782743614225","y":2005,"c":"20050511","ark":"ark:/12148/cb399672370","seen":"2026-12-26"}]},
 "les-annees-fioles":{"pub":"Calmann-Lévy","vols":[{"n":1,"t":"","isbn":"9782702183298","y":2021,"c":"20211102","ark":"ark:/12148/cb46904343x","seen":"2026-12-26"}]},
 "les-aventures-metalliques-d-alfred-von-bierstub":{"pub":"Objectif Mars éd","vols":[{"n":1,"t":"","isbn":"9782953897654","y":2012,"c":"20121112","ark":"ark:/12148/cb42788213f","seen":"2026-12-26"}]},
@@ -148,6 +150,7 @@
 "war-of-kings":{"pub":"Panini comics","vols":[{"n":1,"t":"","isbn":"9782809436723","y":2014,"c":"20140326","ark":"ark:/12148/cb43790930c","seen":"2026-12-26"}]},
 "warlock":{"pub":"Panini France","vols":[{"n":1,"t":"1969-1974","isbn":"9782809477665","y":2019,"c":"20190619","ark":"ark:/12148/cb45751096h","seen":"2026-12-26"}]},
 "whitehorse":{"pub":"Pow Pow","vols":[{"n":1,"t":"première partie","isbn":"9782924049235","y":2015,"c":"20171013","ark":"ark:/12148/cb453701770","seen":"2026-12-26"}]},
+"x-men-croisements":{"pub":"Panini France","vols":[{"n":1,"t":"","isbn":"9791039146326","y":2026,"c":"20260513","ark":"ark:/12148/cb48765842c"}]},
 "yougo":{"pub":"la Boîte à bulles","vols":[{"n":1,"t":"","isbn":"9782849533734","y":2024,"c":"20240104","ark":"ark:/12148/cb47391504t","seen":"2026-12-26"}]},
 "zozoland":{"pub":"Éd. Sandawe","vols":[{"n":1,"t":"Parc Paniiiiiique !","isbn":"9782930623085","y":2013,"c":"20130528","ark":"ark:/12148/cb43599495d","seen":"2026-12-26"}]}
 }

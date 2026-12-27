@@ -23,6 +23,7 @@
 "comic-book-holocaust":{"pub":"Humeurs","vols":[{"n":1,"t":"","isbn":"9782916338071","y":2009,"c":"20100414","ark":"ark:/12148/cb42179103v","seen":"2026-12-26"}]},
 "dark-souls-redemption":{"pub":"Mana books","vols":[{"n":1,"t":"Humanity lost","isbn":"9791035504304","y":2024,"c":"20240709","ark":"ark:/12148/cb47510009m","seen":"2026-12-26"},{"n":2,"t":"Bonfire","isbn":"9791035505806","y":2025,"c":"20250807","ark":"ark:/12148/cb48574501k","seen":"2026-12-26"}]},
 "daumier":{"pub":"Le Cadratin","vols":[{"n":1,"t":"","isbn":"2865490068","y":1985,"c":"19930429","ark":"ark:/12148/cb373961442","seen":"2026-12-26"}]},
+"deadpool-l-integrale-1998-1999":{"pub":"Panini France","vols":[{"n":1,"t":"","isbn":"9791039144452","y":2026,"c":"20260609","ark":"ark:/12148/cb48784196j"}]},
 "dickie-a-hollywood":{"pub":"Glénat","vols":[{"n":1,"t":"","isbn":"9782723482080","y":2011,"c":"20111010","ark":"ark:/12148/cb42524980z","seen":"2026-12-26"}]},
 "dico-des-maux":{"pub":"Glénat","vols":[{"n":1,"t":"traitements et remèdes","isbn":"2723424847","y":1997,"c":"19980724","ark":"ark:/12148/cb36986841n","seen":"2026-12-26"}]},
 "dream-data":{"pub":"Presque lune","vols":[{"n":1,"t":"","isbn":"9782917897867","y":2022,"c":"20220511","ark":"ark:/12148/cb470231972","seen":"2026-12-26"}]},
@@ -141,5 +142,6 @@
 "visions":{"pub":"Komics initiative","vols":[{"n":1,"t":"","isbn":"9782491374297","y":2020,"c":"20200928","ark":"ark:/12148/cb466238836","seen":"2026-12-26"}]},
 "vraiment-miss-annie":{"pub":"Dupuis","vols":[{"n":1,"t":"","isbn":"9782800150710","y":2013,"c":"20130625","ark":"ark:/12148/cb43619547b","seen":"2026-12-26"}]},
 "vue-d-artiste":{"pub":"Glénat","vols":[{"n":1,"t":"","isbn":"9782723477666","y":2011,"c":"20120228","ark":"ark:/12148/cb42612284w","seen":"2026-12-26"}]},
-"warh":{"pub":"Clair de lune","vols":[{"n":1,"t":"Des nains, de la bière et des morts-vivants","isbn":"9782353251872","y":2010,"c":"20110111","ark":"ark:/12148/cb42348516s","seen":"2026-12-26"},{"n":2,"t":"Le king","isbn":"9782353252961","y":2011,"c":"20110908","ark":"ark:/12148/cb42501132r","seen":"2026-12-26"}]}
+"warh":{"pub":"Clair de lune","vols":[{"n":1,"t":"Des nains, de la bière et des morts-vivants","isbn":"9782353251872","y":2010,"c":"20110111","ark":"ark:/12148/cb42348516s","seen":"2026-12-26"},{"n":2,"t":"Le king","isbn":"9782353252961","y":2011,"c":"20110908","ark":"ark:/12148/cb42501132r","seen":"2026-12-26"}]},
+"west-coast-avengers-l-evangile-selon-ultron":{"pub":"Panini France","vols":[{"n":1,"t":"","isbn":"9791039144780","y":2026,"c":"20260720","ark":"ark:/12148/cb48810251m"}]}
 }

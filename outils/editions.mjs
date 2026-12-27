@@ -4,7 +4,8 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import '../bnf.js'
 import { read } from './series.mjs'
-const { norm, key, pack } = BNF
+import { comics, nettoyer } from './notices.mjs'
+const { norm, key, number, pack } = BNF
 
 const dir = new URL('../data/editions/', import.meta.url)
 const noms = Array.from({ length: 256 }, (_, i) => i.toString(16).padStart(2, '0'))
@@ -45,6 +46,39 @@ function lot(r) {
   return { nums: Array.from({ length: m[3] - m[1] + 1 }, (_, k) => +m[1] + k), noms: [...r.st, r.a[0], debut[0]].filter(Boolean), nom: `${quoi} tomes ${m[1]} à ${m[3]}` }
 }
 
+/* Ce qui sert à rapprocher une notice d'une série, et à la noter comme édition d'un tome. */
+function outillage(series, editions) {
+  const auteurs = r => new Set(r.names.flatMap(n => [...mots(n)]))
+  const proche = (id, r) => {
+    const s = series[id], h = mots(s.hint), a = auteurs(r)
+    if ([...h].some(w => a.has(w))) return 2
+    const p = maison(r.pub[0] || '')
+    return p && (maison(s.pub || '') === p || (h.size && [...mots(p)].some(w => h.has(w)))) || !h.size ? 1 : 0
+  }
+  const choisir = (ids, r, min = 1) => (ids || []).map(id => [id, proche(id, r)]).filter(x => x[1] >= min).sort((a, b) => b[1] - a[1] || series[b[0]].vols.length - series[a[0]].vols.length)[0]?.[0]
+  const bilan = { changes: 0 }
+
+  const poser = (id, n, r, nom, titre) => {
+    const s = series[id], tome = s.vols.find(v => v.n === n)
+    if (!tome) return
+    const isbn = r.isbn.find(x => x.length === 13) || r.isbn[0] || '', p = net(r.pub[0]).replace(/^(?:les )?[ée]d(?:itions?|\.)\s+/i, ''), t = titre && key(titre) !== key(tome.t || '') && tome.t ? majuscule(net(titre)) : ''
+    const liste = ((editions[id] ||= {}).ed ||= {})[n] ||= [], y = r.year ? [r.year] : []
+    // La fiche du catalogue compte aussi, même si elle n'est pas parmi les notices lues.
+    if (!liste.length && tome.ark && tome.ark !== r.ark) liste.push({ k: tome.ark, l: '', p: '', y: tome.y ? [tome.y] : [], i: tome.isbn ? [tome.isbn] : [] })
+    const old = liste.find(e => e.k === r.ark || (norm(e.l) === norm(nom) && maison(e.p) === maison(p) && key(e.t || '') === key(t)))
+    if (!old) { liste.push({ k: r.ark, l: nom, p: majuscule(p), y, i: isbn ? [isbn] : [], ...(t ? { t } : {}) }); bilan.changes++ }
+    else {
+      const avant = JSON.stringify(old)
+      if (old.k === r.ark) Object.assign(old, { l: nom || old.l, p: majuscule(p) || old.p })
+      if (isbn && !old.i.includes(isbn)) old.i.push(isbn)
+      if (y[0] && !old.y.includes(y[0])) old.y = [...old.y, y[0]].sort()
+      if (JSON.stringify(old) !== avant) bilan.changes++
+    }
+    liste.sort((a, b) => (a.y[0] || 9999) - (b.y[0] || 9999))
+  }
+  return { proche, choisir, poser, bilan }
+}
+
 /** Range des notices dans editions, sans jamais en effacer. Rend le nombre de tomes modifiés. */
 export function ranger(notices, series, editions) {
   const parNom = new Map(), parIsbn = new Map(), parTitre = new Map()
@@ -55,36 +89,9 @@ export function ranger(notices, series, editions) {
     // Un titre propre à une édition compte aussi, s'il ne désigne qu'un tome.
     for (const [n, l] of Object.entries(editions[id]?.ed || {})) for (const e of l) if (e.t && !parTitre.get(key(e.t))?.some(x => x[0] === id)) mettre(parTitre, key(e.t), [id, +n])
   }
-  const auteurs = r => new Set(r.names.flatMap(n => [...mots(n)]))
-  const proche = (id, r) => {
-    const s = series[id], h = mots(s.hint), a = auteurs(r)
-    if ([...h].some(w => a.has(w))) return 2
-    const p = maison(r.pub[0] || '')
-    return p && (maison(s.pub || '') === p || (h.size && [...mots(p)].some(w => h.has(w)))) || !h.size ? 1 : 0
-  }
-  const choisir = (ids, r, min = 1) => (ids || []).map(id => [id, proche(id, r)]).filter(x => x[1] >= min).sort((a, b) => b[1] - a[1] || series[b[0]].vols.length - series[a[0]].vols.length)[0]?.[0]
-  let changes = 0
+  const { proche, choisir, poser, bilan } = outillage(series, editions)
 
-  const poser = (id, n, r, nom, titre) => {
-    const s = series[id], tome = s.vols.find(v => v.n === n)
-    if (!tome) return
-    const isbn = r.isbn.find(x => x.length === 13) || r.isbn[0] || '', p = net(r.pub[0]).replace(/^(?:les )?[ée]d(?:itions?|\.)\s+/i, ''), t = titre && key(titre) !== key(tome.t || '') && tome.t ? majuscule(net(titre)) : ''
-    const liste = ((editions[id] ||= {}).ed ||= {})[n] ||= [], y = r.year ? [r.year] : []
-    // La fiche du catalogue compte aussi, même si elle n'est pas parmi les notices lues.
-    if (!liste.length && tome.ark && tome.ark !== r.ark) liste.push({ k: tome.ark, l: '', p: '', y: tome.y ? [tome.y] : [], i: tome.isbn ? [tome.isbn] : [] })
-    const old = liste.find(e => e.k === r.ark || (norm(e.l) === norm(nom) && maison(e.p) === maison(p) && key(e.t || '') === key(t)))
-    if (!old) { liste.push({ k: r.ark, l: nom, p: majuscule(p), y, i: isbn ? [isbn] : [], ...(t ? { t } : {}) }); changes++ }
-    else {
-      const avant = JSON.stringify(old)
-      if (old.k === r.ark) Object.assign(old, { l: nom || old.l, p: majuscule(p) || old.p })
-      if (isbn && !old.i.includes(isbn)) old.i.push(isbn)
-      if (y[0] && !old.y.includes(y[0])) old.y = [...old.y, y[0]].sort()
-      if (JSON.stringify(old) !== avant) changes++
-    }
-    liste.sort((a, b) => (a.y[0] || 9999) - (b.y[0] || 9999))
-  }
-
-  for (const r of [...notices].sort((a, b) => a.created < b.created ? -1 : 1)) {
+  for (const r of [...notices].map(nettoyer).sort((a, b) => a.created < b.created ? -1 : 1)) {
     const l = lot(r)
     if (l) {
       const id = choisir(l.noms.flatMap(n => parNom.get(key(n)) || []).filter(i => !series[i].one), r, 2)
@@ -107,7 +114,7 @@ export function ranger(notices, series, editions) {
     }
     if (but) poser(but[0], but[1], r, nommer(r, series[but[0]]), titre)
   }
-  return changes
+  return bilan.changes
 }
 
 /** Relie les albums de deux entrées du catalogue qui racontent la même histoire : même titre et même auteur. */
@@ -144,40 +151,95 @@ export function alleger(editions, series) {
 }
 
 const COMICS = /urban comics|panini|marvel france|hi comics|bliss|semic|komics initiative|delirium|404 comics|vestron|huginn|black river|\blug\b/
-const MANGA = /\bmangas?\b|shonen|shojo|seinen|panini kids/
+const MANGA = /\bmangas?\b|all of us are dead|shonen|shojo|seinen|panini kids/
 const AUTRE = /art ?book|calendrier|agenda|coloriage|catalogue|cahier d|ex libris|poster|\bguide\b|encyclopedie|\bromans?\b|\bjeux?\b|stickers|autocollant|activites|magazine|\bcoffret\b|tomes? \d+ (a|et) \d/
 
+// Des collections qui ne nomment pas une série.
+const marques = /^(marvel|dc|disney|hi ?comics|star wars|ki graphik|les bd de l ete)$/
+
+/* La même collection s'écrit de plusieurs façons : « 100 % Marvel » et « 100% MARVEL », « Omnibus » et « Marvel omnibus » chez Panini. */
+const cleCollection = (nom, p) => { const k = norm(nom).replace(/ /g, '').replace('mavel', 'marvel').replace('mervel', 'marvel'); return k === 'omnibus' && /panini/i.test(p) ? 'marvelomnibus' : k }
+
+/** Donne un seul nom à chaque collection : l'écriture la plus fréquente, sans les titres tout en capitales. */
+export function harmoniser(editions) {
+  const toutes = Object.values(editions).flatMap(e => Object.values(e.ed || {}).flat()).filter(e => e.l), compte = new Map()
+  const couper = e => { const k = e.l.indexOf(', '); return k < 0 ? [e.l, ''] : [e.l.slice(0, k), e.l.slice(k)] }
+  for (const e of toutes) {
+    const [nom] = couper(e), k = cleCollection(nom, e.p), m = compte.get(k) || compte.set(k, new Map()).get(k)
+    m.set(nom, (m.get(nom) || 0) + (nom === nom.toUpperCase() && /[A-Z]{4}/.test(nom) ? 0.001 : 1))
+  }
+  const choix = new Map([...compte].map(([k, m]) => [k, [...m].filter(([n]) => k !== 'marvelomnibus' || norm(n) === 'marvel omnibus').sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0]?.[0]]))
+  for (const e of toutes) { const [nom, suite] = couper(e); e.l = (choix.get(cleCollection(nom, e.p)) || nom) + suite }
+}
+
 /** Ajoute les comics que le rangement par séries laisse de côté : intégrales (« Iron Man, l'intégrale 1982-1983 »)
-    et histoires dont le titre reprend le nom d'une série (« X-Men, Inferno »). Chacun devient une histoire complète.
+    et histoires dont le titre reprend le nom d'une série (« X-Men, Inferno »). Chacun devient une histoire complète,
+    ou un tome si la BnF lui donne un numéro.
     connus : ISBN dont on sait déjà que ce sont des comics. Rend les identifiants ajoutés. */
 export function completer(notices, series, editions, connus = new Set()) {
-  const pris = new Set(), noms = new Set(), ajoutes = [], titres = new Set()
+  const pris = new Set(), ajoutes = [], titres = new Map()
   for (const [id, s] of Object.entries(series)) {
-    if (s.one) noms.add(key(s.name))
-    for (const v of s.vols) { if (v.isbn) pris.add(v.isbn); if (v.t && s.kind === 'comics') titres.add(key(s.name) + '|' + key(v.t)) }
-    for (const l of Object.values(editions[id]?.ed || {})) for (const e of l) { e.i.forEach(i => pris.add(i)); if (e.t) titres.add(key(s.name) + '|' + key(e.t)) }
+    for (const v of s.vols) { if (v.isbn) pris.add(v.isbn); if (v.t && s.kind === 'comics') titres.set(key(s.name) + '|' + key(v.t), [id, v.n]) }
+    for (const [n, l] of Object.entries(editions[id]?.ed || {})) for (const e of l) { e.i.forEach(i => pris.add(i)); if (e.t) titres.set(key(s.name) + '|' + key(e.t), [id, +n]) }
   }
-  for (const r of [...notices].sort((a, b) => a.created < b.created ? -1 : 1)) {
+  const { choisir, poser } = outillage(series, editions), parNom = new Map(), slug = s => norm(s).replace(/ /g, '-').slice(0, 60).replace(/-$/, '')
+  const retenir = id => { const k = key(series[id].name); parNom.has(k) ? parNom.get(k).push(id) : parNom.set(k, [id]) }
+  for (const id of Object.keys(series)) if (series[id].kind === 'comics') retenir(id)
+  const suivies = new Set([...parNom].filter(([, ids]) => ids.some(i => !series[i].one)).map(([k]) => k))
+  for (const r of [...notices].map(nettoyer).sort((a, b) => a.created < b.created ? -1 : 1)) {
     const isbn = r.isbn.find(x => x.length === 13) || r.isbn[0]
     if (!isbn || r.isbn.some(i => pris.has(i)) || !r.lang.includes('fre') || r.type[1] !== 'a' || !r.a[0] || !COMICS.test(norm(r.pub.join(' ')))) continue
     const tout = norm([...r.a, ...r.h, ...r.i, ...r.e, ...r.colv, ...r.col, ...r.genre, ...r.pub].join(' '))
-    if (AUTRE.test(tout) || MANGA.test(tout) || r.orig.some(l => /jpn|kor|chi/.test(l))) continue
+    if (AUTRE.test(tout) || MANGA.test(tout) || r.names.includes('Buronson') || r.orig.some(l => /jpn|kor|chi/.test(l))) continue
     const bd = r.rang.some(x => /^805$|^741\.5/.test(x)) || r.genre.some(g => /comics|bandes? dessin/i.test(g)) || /scenari|dessin/.test(norm(r.resp.join(' ')))
-    if (!bd && !r.isbn.some(i => connus.has(i))) continue
-    const nom = net(r.a[0]), integrale = /integrale/.test(tout), num = r.h.map(net).filter(h => h && !/integrale/i.test(norm(h))).join(' ')
+    if (!bd && !r.isbn.some(i => connus.has(i)) && !comics(r, suivies)) continue
+    // « Le poing rouge » dans la collection « Daredevil » : on nomme la série d'abord.
+    const cadre = r.col.map(net).find(c => /^star wars, l[ée]gendes$/i.test(c) || (suivies.has(key(c)) && !marques.test(norm(c)))), propre = net(r.a[0])
+    const nom = cadre && !key(propre).includes(key(cadre)) && !(key(cadre).startsWith('star wars') && key(propre).startsWith('star wars')) ? `${cadre}, ${propre}` : propre
+    const integrale = /integrale/.test(tout), num = r.h.map(net).filter(h => h && !/integrale/i.test(norm(h))).join(' ')
     const suite = [...r.i, ...r.e].map(net).filter(x => x && !/^l?\W*int[ée]grale$/i.test(x) && key(x) !== key(nom))
-    // Un album numéroté d'une série ordinaire est l'affaire de series.mjs.
-    if (num && !integrale) continue
-    if (!suite.length && !integrale && noms.has(key(nom))) continue
-    const details = suite.map(x => x.replace(/^l['’]int[ée]grale[ ,:]*/i, '')).filter(Boolean), titre = [nom, integrale && !/int[ée]grale/i.test(nom) ? "l'intégrale" + (num ? ' ' + num.replace(/tome ?(?=\d)/i, 'tome ') : '') : '', ...details.slice(0, 1).map(majuscule)].filter(Boolean).join(', ')
-    if (noms.has(key(titre)) || details.some(d => titres.has(key(nom) + '|' + key(d)))) continue
-    const slug = s => norm(s).replace(/ /g, '-').slice(0, 60).replace(/-$/, '')
-    let id = slug(titre)
-    if (series[id]) id = slug(titre.slice(0, 45) + ' ' + (r.year || r.names[0] || ''))
-    if (!id || series[id]) continue
-    const compte = [...new Set(r.names.map(net))].slice(0, 2).join(', ')
-    series[id] = { name: titre, hint: compte, pub: net(r.pub[0]), kind: 'comics', one: true, vols: [{ n: 1, t: '', isbn, y: r.year, c: r.created, ark: r.ark }] }
-    noms.add(key(titre)); r.isbn.forEach(i => pris.add(i)); ajoutes.push(id)
+    const compte = [...new Set(r.names.map(net))].slice(0, 2).join(', '), vol = (n, t) => ({ n, t, isbn, y: r.year, c: r.created, ark: r.ark })
+    const creer = (nom, extra, v) => {
+      let id = slug(nom)
+      if (series[id]) id = slug(nom.slice(0, 45) + ' ' + (r.names[0] || r.year || ''))
+      if (series[id]) id = slug(nom.slice(0, 40) + ' ' + (r.names[0] || '') + ' ' + (r.year || ''))
+      if (!id || series[id]) return
+      series[id] = { name: nom, hint: compte, pub: net(r.pub[0]), kind: 'comics', ...extra, vols: [v] }
+      retenir(id); r.isbn.forEach(i => pris.add(i)); ajoutes.push(id)
+      return id
+    }
+    const joindre = (id, n, t) => { poser(id, n, r, nommer(r, series[id]), t); r.isbn.forEach(i => pris.add(i)) }
+    const connu = [[cadre, propre], ...suite.map(x => [nom, x])].map(([a, b]) => a && titres.get(key(a) + '|' + key(b))).find(Boolean)
+    if (connu && !integrale) { if (choisir([connu[0]], r, r.names.length ? 2 : 1)) joindre(...connu, ''); continue }
+    // Un album numéroté dont la série ou le tome manque : il complète la série du même auteur, ou en commence une.
+    if (num && !integrale) {
+      const n = number(num), t = majuscule(suite[0] || '')
+      if (!n || n > 400) continue
+      // Sans auteur, on ne rejoint une série que s'il n'y en a qu'une de ce nom.
+      const memes = (parNom.get(key(nom)) || []).filter(i => !series[i].one), sansAuteur = !r.names.length || (cadre && /^star wars/i.test(cadre))
+      if (sansAuteur && (memes.length > 1 || (!memes.length && !cadre))) continue
+      const id = choisir(memes, r, sansAuteur ? 1 : 2)
+      if (!id) { if (bd || comics(r)) creer(nom, {}, vol(n, t)) }
+      else if (series[id].vols.some(v => v.n === n)) joindre(id, n, t)
+      else { series[id].vols.push(vol(n, t)); series[id].vols.sort((a, b) => a.n - b.n); r.isbn.forEach(i => pris.add(i)); ajoutes.push(id) }
+      continue
+    }
+    const details = suite.map(x => x.replace(/^l['’]int[ée]grale[ ,:]*/i, '')).filter(Boolean)
+    let titre = [nom, integrale && !/int[ée]grale/i.test(nom) ? "l'intégrale" + (num ? ' ' + num.replace(/tome ?(?=\d)/i, 'tome ') : '') : '', ...details.slice(0, 1).map(majuscule)].filter(Boolean).join(', ')
+    if (details.some(d => titres.has(key(nom) + '|' + key(d)))) continue
+    const seul = t => (parNom.get(key(t)) || []).filter(i => series[i].one)
+    if (seul(titre).length || (!details.length && !integrale && parNom.has(key(titre)))) {
+      // Même titre et même auteur : une autre édition. Un titre sans détail (« Daredevil ») peut cacher un autre album : on le nomme par sa collection et son auteur.
+      const meme = choisir(seul(titre), r, r.names.length ? 2 : 1)
+      if (meme && (details.length || integrale)) { joindre(meme, 1, ''); continue }
+      if (details.length || integrale) continue
+      const omnibus = r.col.some(c => /omnibus/i.test(c)), auteur = r.names[0] && net(r.names[0])
+      if ((meme && !omnibus) || (!omnibus && !auteur)) continue
+      titre = [nom + (omnibus ? ', omnibus' : ''), auteur].filter(Boolean).join(' par ')
+      const autre = choisir(seul(titre), r, r.names.length ? 2 : 1)
+      if (autre) { joindre(autre, 1, ''); continue }
+    }
+    creer(titre, { one: true }, vol(1, ''))
   }
   return ajoutes
 }

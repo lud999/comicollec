@@ -12,6 +12,8 @@
 "coloc-party":{"pub":"Bamboo éd","vols":[{"n":1,"t":"Bienvenue chez toi !","isbn":"9782818922187","y":2013,"c":"20130530","ark":"ark:/12148/cb43601883w","seen":"2026-12-26"}]},
 "coup-double":{"pub":"Paquet","vols":[{"n":1,"t":"","isbn":"9782888909170","y":2010,"c":"20140820","ark":"ark:/12148/cb43476066d","seen":"2026-12-26"}]},
 "dans-la-gueule-du-loup":{"pub":"Marabout","vols":[{"n":1,"t":"","isbn":"9782501122382","y":2021,"c":"20210319","ark":"ark:/12148/cb46731359v","seen":"2026-12-26"}]},
+"daredevil-l-enfer-sur-terre":{"pub":"Panini France","vols":[{"n":1,"t":"","isbn":"9791039141857","y":2025,"c":"20260130","ark":"ark:/12148/cb48692931q"}]},
+"daredevil-omnibus-par-nocenti":{"pub":"Panini comics","vols":[{"n":1,"t":"","isbn":"9791039132114","y":2025,"c":"20250129","ark":"ark:/12148/cb476466681"}]},
 "decroche":{"pub":"Robert Laffont","vols":[{"n":1,"t":"","isbn":"9782221261194","y":2023,"c":"20240226","ark":"ark:/12148/cb474246303","seen":"2026-12-26"}]},
 "derriere-le-rideau":{"pub":"Dargaud","vols":[{"n":1,"t":"","isbn":"9782205200980","y":2022,"c":"20220420","ark":"ark:/12148/cb47010925g","seen":"2026-12-26"}]},
 "dessiner-hip-hop":{"pub":"Evergreen","vols":[{"n":1,"t":"","isbn":"9783822828465","y":2007,"c":"20070420","ark":"ark:/12148/cb41017207g","seen":"2026-12-26"}]},
@@ -21,6 +23,7 @@
 "du-shit-au-zen":{"pub":"ABDT-Graphic'Al éd","vols":[{"n":1,"t":"","isbn":"9782951069312","y":1999,"c":"19990827","ark":"ark:/12148/cb37046728x","seen":"2026-12-26"}]},
 "elektra-renait-a-la-vie":{"pub":"Panini France","vols":[{"n":1,"t":"","isbn":"9782809496253","y":2021,"c":"20210602","ark":"ark:/12148/cb468049395","seen":"2026-12-26"}]},
 "entre-monde":{"pub":"YIL éd","vols":[{"n":1,"t":"Le livre d'Ekko","isbn":"9782953839401","y":2010,"c":"20110127","ark":"ark:/12148/cb42358226g","seen":"2026-12-26"}]},
+"fantastic-four-sous-le-regne-de-fatalis":{"pub":"Panini France","vols":[{"n":1,"t":"","isbn":"9791039141574","y":2026,"c":"20260330","ark":"ark:/12148/cb487429775"}]},
 "fatale-cabanes":{"pub":"Dupuis","vols":[{"n":1,"t":"","isbn":"9782800152509","y":2014,"c":"20140820","ark":"ark:/12148/cb43497800b","seen":"2026-12-26"}]},
 "frapper-le-sol":{"pub":"Actes Sud","vols":[{"n":1,"t":"","isbn":"9782330060848","y":2016,"c":"20160525","ark":"ark:/12148/cb450456314","seen":"2026-12-26"}]},
 "freak-parade":{"pub":"Denoël graphic","vols":[{"n":1,"t":"","isbn":"9782207136386","y":2020,"c":"20210916","ark":"ark:/12148/cb46871134z","seen":"2026-12-26"}]},
@@ -129,5 +132,6 @@
 "vivre-est-dangereux-pour-la-sante":{"pub":"\"Fluide glacial\"","vols":[{"n":1,"t":"","isbn":"9791038206410","y":2024,"c":"20240416","ark":"ark:/12148/cb47457484t","seen":"2026-12-26"}]},
 "voyageur":{"pub":"Glénat","vols":[{"n":1,"t":"futur","isbn":"9782723452465","y":2007,"c":"20070420","ark":"ark:/12148/cb41017442j","seen":"2026-12-26"},{"n":2,"t":"futur","isbn":"9782723453356","y":2007,"c":"20071008","ark":"ark:/12148/cb41126126m","seen":"2026-12-26"},{"n":3,"t":"présent","isbn":"9782723461573","y":2009,"c":"20090928","ark":"ark:/12148/cb42061384x","seen":"2026-12-26"},{"n":4,"t":"futur","isbn":"9782723460002","y":2008,"c":"20081110","ark":"ark:/12148/cb41375420h","seen":"2026-12-26"}]},
 "wonder-woman-l-odyssee":{"pub":"Urban comics","vols":[{"n":1,"t":"","isbn":"9782365770002","y":2012,"c":"20120314","ark":"ark:/12148/cb42624384v","seen":"2026-12-26"}]},
+"x-men-shadows-of-tomorrow-kelly":{"pub":"Panini comics","vols":[{"n":5,"t":"","isbn":"9791039148931","y":2026,"c":"20260914","ark":"ark:/12148/cb488340921"}]},
 "zack-willie":{"pub":"12 bis","vols":[{"n":1,"t":"Les rois de la lose","isbn":"9782356481627","y":2010,"c":"20100318","ark":"ark:/12148/cb42163218h","seen":"2026-12-26"}]}
 }

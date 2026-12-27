@@ -19,8 +19,8 @@
 "futt-et-fil":{"ed":{"1":[{"k":"ark:/12148/cb348442986","l":"","p":"Aredit","y":[1984],"i":["2734603268"],"t":"Doucement les bosses !"},{"k":"ark:/12148/cb34954307q","l":"","p":"Arédit","y":[1985],"i":["2734603683"]}]}},
 "gotham-central":{"ed":{"1":[{"k":"ark:/12148/cb39937388j","l":"Semic books","p":"Semic","y":[2004],"i":["284857075X"]},{"k":"ark:/12148/cb43814154n","l":"DC classiques","p":"Urban comics","y":[2014],"i":["9782365775212"]},{"k":"ark:/12148/cb47567128w","l":"Urban comics nomad","p":"Urban comics","y":[2024],"i":["9791026827467"]},{"k":"ark:/12148/cb401659446","l":"DC heroes","p":"","y":[],"i":["9782845387140"]}],"2":[{"k":"ark:/12148/cb39980846b","l":"Semic books","p":"Semic","y":[2005],"i":["9782848571225"]},{"k":"ark:/12148/cb44231866c","l":"DC classiques","p":"Urban comics","y":[2014],"i":["9782365775571"]},{"k":"ark:/12148/cb48547720h","l":"Urban comics nomad","p":"Urban comics","y":[2025],"i":["9791026821984"]},{"k":"ark:/12148/cb41025277c","l":"DC heroes","p":"","y":[],"i":["9782845389243"]}],"3":[{"k":"ark:/12148/cb443165357","l":"DC classiques","p":"Urban comics","y":[2015],"i":["9782365776233"]},{"k":"ark:/12148/cb486819271","l":"Urban comics nomad","p":"Urban comics","y":[2025],"i":["9791026823568"]}],"4":[{"k":"ark:/12148/cb44384393t","l":"DC classiques","p":"Urban comics","y":[2015],"i":["9782365776882"]}]}},
 "groenland-manhattan":{"ed":{"1":[{"k":"ark:/12148/cb41226460s","l":"Mirages","p":"Delcourt","y":[2008],"i":["9782756009674"]}]}},
-"immortal-iron-fist":{"ed":{"1":[{"k":"ark:/12148/cb47508293m","l":"Omnibus","p":"Panini comics","y":[2024],"i":["9791039124645"]}]}},
-"l-homme-est-il-bon":{"ed":{"1":[{"k":"ark:/12148/cb34593166k","l":"","p":"Les Humanoïdes associés","y":[1977,2006,2016],"i":["2902123221","9782731617764","9782731631272"]},{"k":"ark:/12148/cb34653391p","l":"\"Métal hurlant\"","p":"Les Humanoïdes associés","y":[1979],"i":["2902123221"]}]}},
+"immortal-iron-fist":{"ed":{"1":[{"k":"ark:/12148/cb47508293m","l":"Marvel omnibus","p":"Panini comics","y":[2024],"i":["9791039124645"]}]}},
+"l-homme-est-il-bon":{"ed":{"1":[{"k":"ark:/12148/cb34593166k","l":"","p":"Les Humanoïdes associés","y":[1977,2006,2016],"i":["2902123221","9782731617764","9782731631272"]},{"k":"ark:/12148/cb34653391p","l":"Métal hurlant","p":"Les Humanoïdes associés","y":[1979],"i":["2902123221"]}]}},
 "la-neige":{"ed":{"1":[{"k":"ark:/12148/cb41386704j","l":"Îlot","p":"Clair de lune","y":[2008],"i":["9782353250783"]}]}},
 "la-semantique-c-est-elastique":{"ed":{"2":[{"k":"ark:/12148/cb485353243","l":"Pataquès","p":"Delcourt","y":[2025],"i":["9782413088349"]}]}},
 "la-statue-d-or-vivant":{"ed":{"1":[{"k":"ark:/12148/cb43414406x","l":"L'Envoyé","p":"Le Lombard","y":[1991],"i":["9782803608645"]}]}},
@@ -45,6 +45,7 @@
 "suicide-squad-blaze":{"ed":{"1":[{"k":"ark:/12148/cb471863298","l":"DC black label","p":"Urban comics","y":[2023],"i":["9791026822448"]}]}},
 "teen-titans-raven":{"ed":{"1":[{"k":"ark:/12148/cb465601836","l":"Urban link","p":"Urban comics","y":[2020],"i":["9782381330020"]}]}},
 "thanos-thanos-vs-silver-surfer":{"ed":{"1":[{"k":"ark:/12148/cb46840225d","l":"","p":"Panini France","y":[2021],"i":["9782809496697"]},{"k":"ark:/12148/cb46917788x","l":"","p":"Panini comics","y":[2021],"i":["9782809499896"]}]}},
-"tonton-marcel-le-genie-du-siecle":{"ed":{"1":[{"k":"ark:/12148/cb34874636c","l":"Les Romans \" À Suivre \"","p":"Casterman","y":[1986],"i":["9782203334304"]}]}},
+"tonton-marcel-le-genie-du-siecle":{"ed":{"1":[{"k":"ark:/12148/cb34874636c","l":"Les Romans \"À suivre\"","p":"Casterman","y":[1986],"i":["9782203334304"]}]}},
+"x-o-manowar-l-integrale-tome-3":{"ed":{"1":[{"k":"ark:/12148/cb45466913c","l":"","p":"","y":[2018],"i":["9782375781043"]},{"k":"ark:/12148/cb48692168v","l":"","p":"Bliss éditions","y":[2024],"i":["9782375783313"]}]}},
 "ze-jacky-touch":{"ed":{"1":[{"k":"ark:/12148/cb434859091","l":"Calandre","p":"Paquet","y":[2013],"i":["9782888905059"]}]}}
 }

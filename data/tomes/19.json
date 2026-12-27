@@ -1,6 +1,7 @@
 {
 "1984":{"pub":"Bernard Grasset","vols":[{"n":1,"t":"","isbn":"9782246825760","y":2020,"c":"20201125","ark":"ark:/12148/cb466564436","seen":"2026-12-26"}]},
 "80-jours":{"pub":"Casterman","vols":[{"n":1,"t":"","isbn":"9782203391543","y":2006,"c":"20060609","ark":"ark:/12148/cb40176141d","seen":"2026-12-26"}]},
+"a-la-recherche-du-vent-perdu":{"pub":"Komics initiative","vols":[{"n":1,"t":"","isbn":"9782386030376","y":2025,"c":"20260402","ark":"ark:/12148/cb48746014r"}]},
 "a-quoi-tu-revais":{"pub":"Frimousse","vols":[{"n":1,"t":"","isbn":"9782352414209","y":2020,"c":"20200221","ark":"ark:/12148/cb46524084d","seen":"2026-12-26"}]},
 "aicha-k":{"pub":"Les éditions Alberti","vols":[{"n":1,"t":"","isbn":"9789954916933","y":2013,"c":"20141205","ark":"ark:/12148/cb442369289","seen":"2026-12-26"}]},
 "aliens-absolution":{"pub":"Wetta","vols":[{"n":1,"t":"","isbn":"9782360740642","y":2016,"c":"20160419","ark":"ark:/12148/cb45022873g","seen":"2026-12-26"}]},
@@ -125,6 +126,8 @@
 "solo-lyra":{"pub":"Delcourt","vols":[{"n":1,"t":"","isbn":"9782413080145","y":2024,"c":"20240205","ark":"ark:/12148/cb47411358q","seen":"2026-12-26"}]},
 "spheres":{"pub":"Soleil","vols":[{"n":1,"t":"Leyla","isbn":"9782302000124","y":2008,"c":"20080212","ark":"ark:/12148/cb41200423q","seen":"2026-12-26"}]},
 "spider-man-family-business":{"pub":"Panini comics","vols":[{"n":1,"t":"","isbn":"9782809438581","y":2014,"c":"20140923","ark":"ark:/12148/cb438993302"}]},
+"spider-man-l-integrale-1990-1991":{"pub":"Panini France","vols":[{"n":1,"t":"","isbn":"9791039138505","y":2025,"c":"20260203","ark":"ark:/12148/cb48695339j"}]},
+"spider-man-par-bunn":{"pub":"Panini comics","vols":[{"n":1,"t":"","isbn":"9782809426632","y":2012,"c":"20120814","ark":"ark:/12148/cb42728842f"}]},
 "strange-fruit":{"pub":"Éditions Delcourt","vols":[{"n":1,"t":"","isbn":"9782756091853","y":2017,"c":"20170405","ark":"ark:/12148/cb45246144p","seen":"2026-12-26"}]},
 "stranger-trucs":{"pub":"Jungle","vols":[{"n":1,"t":"","isbn":"9782822244787","y":2024,"c":"20241028","ark":"ark:/12148/cb47588925q","seen":"2026-12-26"}]},
 "surprise-mur":{"pub":"Arbitraire","vols":[{"n":1,"t":"","isbn":"9782918553007","y":2009,"c":"20100209","ark":"ark:/12148/cb42141135x","seen":"2026-12-26"}]},
@@ -142,5 +145,6 @@
 "venom-chevalier-de-l-espace":{"pub":"Panini comics","vols":[{"n":1,"t":"","isbn":"9782809478587","y":2019,"c":"20190918","ark":"ark:/12148/cb45803073g"}]},
 "waow":{"pub":"Physalis","vols":[{"n":1,"t":"Les Crèvemines","isbn":"9782357080003","y":2008,"c":"20080904","ark":"ark:/12148/cb41327525z","seen":"2026-12-26"},{"n":2,"t":"La menace Grisrocs","isbn":"9782357080010","y":2010,"c":"20100325","ark":"ark:/12148/cb421682479","seen":"2026-12-26"},{"n":3,"t":"À mort les morts !","isbn":"9782357080034","y":2009,"c":"20100325","ark":"ark:/12148/cb42168252w","seen":"2026-12-26"},{"n":4,"t":"Où est Darkill ?","isbn":"9782357080058","y":2009,"c":"20100325","ark":"ark:/12148/cb42168246z","seen":"2026-12-26"},{"n":5,"t":"Par delà les océans","isbn":"9782357080089","y":2009,"c":"20100325","ark":"ark:/12148/cb42168240w","seen":"2026-12-26"},{"n":6,"t":"Trolls !","isbn":"9782357080140","y":2010,"c":"20100325","ark":"ark:/12148/cb421682250","seen":"2026-12-26"},{"n":7,"t":"Levelling !","isbn":"9782357080225","y":2010,"c":"20101129","ark":"ark:/12148/cb423269745","seen":"2026-12-26"},{"n":8,"t":"Qui connaît la strat ?","isbn":"9782366400151","y":2012,"c":"20121220","ark":"ark:/12148/cb435057466","seen":"2026-12-26"},{"n":9,"t":"La traîtresse aux dragons !","isbn":"9782366400007","y":2012,"c":"20120601","ark":"ark:/12148/cb426783349","seen":"2026-12-26"},{"n":10,"t":"First au Kikimètre","isbn":"9782366400182","y":2013,"c":"20131022","ark":"ark:/12148/cb43697266z","seen":"2026-12-26"}]},
 "wolff-byrd-avocats-du-macabre":{"pub":"SEEBD","vols":[{"n":1,"t":"","isbn":"2846250138","y":2002,"c":"20020926","ark":"ark:/12148/cb388834548","seen":"2026-12-26"}]},
-"x-men-espece-en-danger":{"pub":"Panini comics","vols":[{"n":1,"t":"","isbn":"9782809470536","y":2018,"c":"20180918","ark":"ark:/12148/cb455802398","seen":"2026-12-26"}]}
+"x-men-espece-en-danger":{"pub":"Panini comics","vols":[{"n":1,"t":"","isbn":"9782809470536","y":2018,"c":"20180918","ark":"ark:/12148/cb455802398","seen":"2026-12-26"}]},
+"xxxombies":{"pub":"Vestron","vols":[{"n":1,"t":"","isbn":"9782383730194","y":2023,"c":"20230601","ark":"ark:/12148/cb47257974j"}]}
 }

@@ -3,7 +3,7 @@
 "amour-cru":{"ed":{"1":[{"k":"ark:/12148/cb46973077m","l":"Porn'Pop","p":"Glénat","y":[2022],"i":["9782344044841"]}]}},
 "black-hand-iron-head":{"ed":{"1":[{"k":"ark:/12148/cb45834031d","l":"Urban strips","p":"Urban comics","y":[2019],"i":["9791026816737"]}]}},
 "boston-police":{"ed":{"1":[{"k":"ark:/12148/cb42290344d","l":"Édition limitée","p":"Clair de lune","y":[2010],"i":["9782353252459"]},{"k":"ark:/12148/cb422903165","l":"","p":"Clair de lune","y":[2010],"i":["9782353252442"]}]}},
-"charlie-and-boys":{"ed":{"1":[{"k":"ark:/12148/cb34725865j","l":"\"Pilote\"","p":"Dargaud","y":[1983],"i":["2205025279"]}]}},
+"charlie-and-boys":{"ed":{"1":[{"k":"ark:/12148/cb34725865j","l":"Pilote","p":"Dargaud","y":[1983],"i":["2205025279"]}]}},
 "charlie-chan-hock-chye":{"ed":{"1":[{"k":"ark:/12148/cb452175076","l":"Urban graphic","p":"Urban comics","y":[2017],"i":["9782365779753"]}]}},
 "comedie-sentimentale-pornographique":{"ed":{"1":[{"k":"ark:/12148/cb42346833q","l":"Shampooing","p":"Delcourt","y":[2010],"i":["9782756024615"]}]}},
 "concerto-pour-main-gauche":{"ed":{"1":[{"k":"ark:/12148/cb456938062","l":"","p":"La Boîte à bulles","y":[2019,2022],"i":["9782849533314","9782849534489"]}]}},
@@ -26,13 +26,13 @@
 "les-imposteurs":{"ed":{"1":[{"k":"ark:/12148/cb38977927p","l":"Un monde","p":"Casterman","y":[2003],"i":["2203391014"]}],"2":[{"k":"ark:/12148/cb39118768g","l":"Un monde","p":"Casterman","y":[2004],"i":["220339112X"]}],"3":[{"k":"ark:/12148/cb399273917","l":"Un monde","p":"Casterman","y":[2005],"i":["9782203391345"]}]}},
 "les-mondes-fantastiques-de-frazetta":{"ed":{"1":[{"k":"ark:/12148/cb42380883n","l":"Milady graphics","p":"Milady","y":[2010],"i":["9782811202491"]}]}},
 "louis-riel":{"ed":{"1":[{"k":"ark:/12148/cb39253941s","l":"Écritures","p":"Casterman","y":[2004],"i":["9782203396159"]},{"k":"ark:/12148/cb434104435","l":"","p":"Pastèque","y":[2012],"i":["9782922585964"]}]}},
-"matricule-45000":{"ed":{"1":[{"k":"ark:/12148/cb34847550r","l":"Science fiction","p":"Glénat","y":[1982],"i":["2723402762"]}]}},
+"matricule-45000":{"ed":{"1":[{"k":"ark:/12148/cb34847550r","l":"Science-fiction","p":"Glénat","y":[1982],"i":["2723402762"]}]}},
 "mila":{"ed":{"1":[{"k":"ark:/12148/cb45015602x","l":"Miss jungle !","p":"Jungle","y":[2016],"i":["9782822212960"]}]}},
 "omega-unit":{"ed":{"1":[{"k":"ark:/12148/cb45574664b","l":"Bulle","p":"NéoZ","y":[2018],"i":["9782956543206"]}]}},
 "opium-war":{"ed":{"1":[{"k":"ark:/12148/cb47374400g","l":"Les grandes batailles navales","p":"Glénat","y":[2023],"i":["9782344051559"]}]}},
 "partie-de-chasse":{"ed":{"1":[{"k":"ark:/12148/cb34724142q","l":"Histoires fantastiques","p":"Dargaud","y":[1983],"i":["2205024248"]},{"k":"ark:/12148/cb34725874h","l":"Histoires fantastiques, Édition originale","p":"Dargaud","y":[1983],"i":["2205024949"]},{"k":"ark:/12148/cb434503144","l":"","p":"Les Humanoïdes associés","y":[1990],"i":["2731607904"]},{"k":"ark:/12148/cb402378052","l":"","p":"Casterman","y":[2006,2014],"i":["9782203353374","9782203088429"]},{"k":"ark:/12148/cb43725175w","l":"Édition 30e anniversaire de l'éd. originale","p":"Casterman","y":[2013],"i":["9782203079434"]}]}},
 "portraits-de-persil":{"ed":{"1":[{"k":"ark:/12148/cb488446608","l":"Hors Collection","p":"Glénat","y":[2026],"i":["9782344059722"]}]}},
-"requiem-blanc":{"ed":{"1":[{"k":"ark:/12148/cb34968655k","l":"Les Romans \"A suivre\"","p":"Casterman","y":[1987],"i":["2203334363"]},{"k":"ark:/12148/cb434975235","l":"","p":"Casterman","y":[2014],"i":["9782203091702"]}]}},
+"requiem-blanc":{"ed":{"1":[{"k":"ark:/12148/cb34968655k","l":"Les Romans \"À suivre\"","p":"Casterman","y":[1987],"i":["2203334363"]},{"k":"ark:/12148/cb434975235","l":"","p":"Casterman","y":[2014],"i":["9782203091702"]}]}},
 "shiva-les-legendes-de-l-immortel":{"ed":{"2":[{"k":"ark:/12148/cb434922563","l":"Karma","p":"Virtual Graphics","y":[2014],"i":["9783906175171"]}]}},
 "solange-botes":{"ed":{"10":[{"k":"ark:/12148/cb39119151b","l":"","p":"Cornélius","y":[2003,2026],"i":["2909990737","9782360812431"]},{"k":"ark:/12148/cb487930429","l":"","p":"","y":[2026],"i":["9782360812431"]}]}},
 "special-branch":{"ed":{"4":[{"k":"ark:/12148/cb437560206","l":"","p":"Glénat","y":[2013],"i":["9782723497923"]},{"k":"ark:/12148/cb434922741","l":"Grafica","p":"Glénat","y":[2014],"i":["9782723497923"]}]}},
@@ -40,5 +40,6 @@
 "tous-nos-etes":{"ed":{"1":[{"k":"ark:/12148/cb47519432d","l":"Grand angle","p":"Bamboo édition","y":[2024],"i":["9791041108282"]}]}},
 "une-aventure-de-benjamin-jamet-hallecart":{"ed":{"3":[{"k":"ark:/12148/cb434680807","l":"Réservoir","p":"Carabas","y":[2007],"i":["9782351002612"]}]}},
 "van-helsing-contre-jack-l-eventreur":{"ed":{"1":[{"k":"ark:/12148/cb42713864b","l":"1800","p":"Soleil","y":[2012],"i":["9782302019829"]}],"2":[{"k":"ark:/12148/cb44261801d","l":"1800","p":"Soleil","y":[2015],"i":["9782302042353"]}]}},
-"william-lapoire":{"ed":{"1":[{"k":"ark:/12148/cb34842115x","l":"Phylactère","p":"Du Lombard","y":[1985],"i":["9782803605019"]}],"2":[{"k":"ark:/12148/cb350091653","l":"Phylactère","p":"Du Lombard","y":[1986],"i":["2803605805"]}],"3":[{"k":"ark:/12148/cb35038836t","l":"Phylactère","p":"Du Lombard","y":[1987],"i":["9782803606443"]}]}}
+"william-lapoire":{"ed":{"1":[{"k":"ark:/12148/cb34842115x","l":"Phylactère","p":"Du Lombard","y":[1985],"i":["9782803605019"]}],"2":[{"k":"ark:/12148/cb350091653","l":"Phylactère","p":"Du Lombard","y":[1986],"i":["2803605805"]}],"3":[{"k":"ark:/12148/cb35038836t","l":"Phylactère","p":"Du Lombard","y":[1987],"i":["9782803606443"]}]}},
+"x-men-age-of-revelation":{"ed":{"1":[{"k":"ark:/12148/cb48792169c","l":"X-Men","p":"Panini France","y":[2026],"i":["9791039146609"]}]}}
 }
