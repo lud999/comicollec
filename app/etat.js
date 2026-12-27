@@ -3,15 +3,20 @@ import * as COLLECTION from './collection.js'
 import { fr, plural, say, today, warn } from './base.js'
 import { draw } from './vues.js'
 import { CONTENUS, EDITIONS, choisies, filtrer, nomEdition } from './editions.js'
+import { VIDE, garder, lire, ranger } from './lecture.js'
 
 /* series : le catalogue et les séries ajoutées à la main ; own : tomes possédés et lus ; out : sorties notées. */
 export const D = { series: {}, own: {}, out: {} }
 /* db : null tant que rien n'est chargé ; cur : série ouverte ; view : écran affiché ; shown : résultats affichés ;
-   ouvert : ligne dépliée dans la fiche d'une série. */
-export const S = { db: null, cur: '', view: '', shown: 60, ouvert: '', busy: new Set(), alerte: '', apres: () => {} }
+   tome : tome ouvert dans la fiche d'une série ; ouvert : ce qui y est déplié ; seg : l'onglet choisi en haut de chaque écran. */
+export const S = { db: null, cur: '', view: '', shown: 60, tome: 0, ouvert: '', seg: {}, busy: new Set(), alerte: '', apres: () => {} }
 
 export const ready = () => !!S.db
-export const followed = () => Object.keys(D.own).filter(i => D.series[i]).sort((a, b) => D.series[a].name.localeCompare(D.series[b].name, 'fr'))
+const parNom = l => l.filter(i => D.series[i]).sort((a, b) => D.series[a].name.localeCompare(D.series[b].name, 'fr'))
+/* Une série dont on a seulement lu des tomes a une entrée dans own, sans être suivie. */
+export const suit = i => !!D.own[i] && !D.own[i].hors
+export const followed = () => parNom(Object.keys(D.own).filter(suit))
+export const lusAilleurs = () => parNom(Object.keys(D.own).filter(i => !suit(i)))
 export const has = (i, n, f = 'has') => (D.own[i]?.[f] || []).includes(n)
 
 /* Les tomes d'une série : ceux du catalogue, complétés par ceux ajoutés à la main. */
@@ -20,7 +25,7 @@ export function tous(i) {
   for (const v of D.own[i]?.extra || []) m.set(v.n, { ...v, extra: 1 })
   for (const v of D.series[i]?.vols || []) m.set(v.n, { ...m.get(v.n), ...v, t: v.t || m.get(v.n)?.t, extra: 0 })
   // Un tome coché que le catalogue ne connaît plus reste visible : rien ne disparaît sans être vu.
-  if (D.series[i]?.vols) for (const n of [...D.own[i]?.has || [], ...D.own[i]?.read || []]) if (!m.has(n)) m.set(n, { n, t: '', extra: 1 })
+  if (D.series[i]?.vols) for (const n of [...D.own[i]?.has || [], ...D.own[i]?.read || [], ...Object.keys(D.own[i]?.lus || {}).map(Number)]) if (!m.has(n)) m.set(n, { n, t: '', extra: 1 })
   return [...m.values()].sort((a, b) => a.n - b.n)
 }
 /* Les mêmes, réduits à l'édition que l'on suit. */
@@ -59,7 +64,7 @@ export async function openStore(base, date) {
   for (const [i, x] of Object.entries(mine.series)) if (!base[i]) D.series[i] = { ...x, vols: x.vols || [] }
   D.own = mine.own
   D.out = mine.out
-  await Promise.all([...followed().map(load), lireContenus()])
+  await Promise.all([...Object.keys(D.own).map(i => load(i)), lireContenus()])
 }
 
 /* Les chapitres des albums de comics, par fiche BnF. L'appli marche sans ce fichier. */
@@ -106,6 +111,7 @@ export async function lookup(i) {
 /* Enregistre une entrée (« own/xiii »), ou la supprime si data est vide. */
 export function put(path, data) {
   const [part, i] = path.split('/')
+  if (part === 'own') data = ranger(data)
   for (const d of [D[part], S.db.mine[part]]) if (data) d[i] = data; else delete d[i]
   draw()
   try { keep(part); S.apres() } catch { warn("Le dernier changement n'a pas pu être enregistré. Recharge la page et recommence.") }
@@ -120,17 +126,19 @@ export function change(path, data, msg) {
 }
 
 export function toggle(i, n, f) {
-  const o = D.own[i] || { has: [], read: [], extra: [] }, on = !has(i, n, f), set = new Set(o[f] || []), s = D.series[i]
-  if (on) set.add(n); else set.delete(n)
-  if (s.one && !on && f === 'has' && S.view === 'catalogue') return change('own/' + i, null, s.name + ' : retiré')
-  const what = f === 'has' ? (on ? 'ajouté' : 'retiré') : (on ? 'lu' : 'non lu')
-  const next = { ...o, [f]: [...set].sort((a, b) => a - b) }
-  // L'édition cochée est retenue avec le tome : elle ne changera pas si on suit ensuite une autre édition.
-  if (f === 'has') {
-    const ed = { ...o.ed }, e = on && !ed[n] && o.suit ? choisies(i, n) : []
-    if (e.length) ed[n] = e.map(x => ({ k: x.k, l: nomEdition(x) })); else if (!on) delete ed[n]
-    if (o.ed || e.length) next.ed = ed
+  const on = !has(i, n, f), s = D.series[i], o = D.own[i] || { ...VIDE(), ...f === 'read' && { hors: true } }, set = new Set(o[f] || [])
+  if (f === 'read') {
+    change('own/' + i, lire(o, n, on), `${s.name}${s.one ? '' : ' ' + n} : ${on ? 'lu' : 'non lu'}`)
+    if (!s.vols) load(i).then(draw)
+    return
   }
-  change('own/' + i, next, `${s.name}${s.one ? '' : ' ' + n} : ${what}`)
+  if (on) set.add(n); else set.delete(n)
+  if (s.one && !on && S.view === 'catalogue') return change('own/' + i, garder(o), s.name + ' : retiré')
+  const next = { ...o, has: [...set].sort((a, b) => a - b) }
+  // L'édition cochée est retenue avec le tome : elle ne changera pas si on suit ensuite une autre édition.
+  const ed = { ...o.ed }, e = on && !ed[n] && o.suit ? choisies(i, n) : []
+  if (e.length) ed[n] = e.map(x => ({ k: x.k, l: nomEdition(x) })); else if (!on) delete ed[n]
+  if (o.ed || e.length) next.ed = ed
+  change('own/' + i, next, `${s.name}${s.one ? '' : ' ' + n} : ${on ? 'ajouté' : 'retiré'}`)
   if (!s.vols) load(i).then(draw)
 }
