@@ -1,8 +1,8 @@
 /* Garde l'appli et les tomes déjà vus sur l'appareil, pour l'ouvrir vite et sans réseau.
    La mise en ligne remplace __VERSION__ : une nouvelle version de l'appli sert à l'ouverture suivante. */
-const VERSION = '__VERSION__', APPLI = 'appli-' + VERSION, DONNEES = 'donnees'
+const VERSION = '__VERSION__', APPLI = 'appli-' + VERSION, DONNEES = 'donnees', COUVERTURES = 'couvertures'
 const FICHIERS = ['./', 'bnf.js', 'manifest.webmanifest', 'icones/icone-192.png', 'app/style.css',
-  'app/main.js', 'app/base.js', 'app/etat.js', 'app/vues.js', 'app/synchro.js', 'app/editions.js', 'app/doublons.js', 'app/collection.js', 'app/compte.js', 'app/config.js',
+  'app/main.js', 'app/base.js', 'app/etat.js', 'app/vues.js', 'app/synchro.js', 'app/editions.js', 'app/doublons.js', 'app/couvertures.js', 'app/collection.js', 'app/compte.js', 'app/config.js',
   'app/polices/figtree-latin-wght-normal.woff2', 'app/polices/figtree-latin-ext-wght-normal.woff2']
 
 addEventListener('install', e => e.waitUntil((async () => {
@@ -11,7 +11,7 @@ addEventListener('install', e => e.waitUntil((async () => {
 })()))
 
 addEventListener('activate', e => e.waitUntil((async () => {
-  for (const k of await caches.keys()) if (k !== APPLI && k !== DONNEES) await caches.delete(k)
+  for (const k of await caches.keys()) if (k !== APPLI && k !== DONNEES && k !== COUVERTURES) await caches.delete(k)
   await clients.claim()
 })()))
 

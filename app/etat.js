@@ -74,7 +74,7 @@ export function replaceAll(d) {
 
 /* Charge les tomes d'une série du catalogue, rangés par paquets. */
 const packs = {}
-export async function load(i) {
+export async function load(i, muet) {
   const s = D.series[i]
   if (!s || s.vols || !S.db.base[i]) return
   const k = BNF.pack(i)
@@ -84,7 +84,7 @@ export async function load(i) {
     if (D.series[i]) D.series[i].vols = BNF.merge(S.db.mine.series[i]?.vols, all[i]?.vols || [], today())
   } catch {
     delete packs[k]
-    warn("Des tomes n'ont pas pu être chargés. Vérifie ta connexion, puis recharge la page.")
+    if (!muet) warn("Des tomes n'ont pas pu être chargés. Vérifie ta connexion, puis recharge la page.")
   }
 }
 
