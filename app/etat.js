@@ -17,6 +17,8 @@ export function vols(i) {
   const m = new Map()
   for (const v of D.own[i]?.extra || []) m.set(v.n, { ...v, extra: 1 })
   for (const v of D.series[i]?.vols || []) m.set(v.n, { ...m.get(v.n), ...v, t: v.t || m.get(v.n)?.t, extra: 0 })
+  // Un tome coché que le catalogue ne connaît plus reste visible : rien ne disparaît sans être vu.
+  if (D.series[i]?.vols) for (const n of [...D.own[i]?.has || [], ...D.own[i]?.read || []]) if (!m.has(n)) m.set(n, { n, t: '', extra: 1 })
   return [...m.values()].sort((a, b) => a.n - b.n)
 }
 
