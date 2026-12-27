@@ -29,6 +29,9 @@ test('la même série se reconnaît, deux séries du même nom se distinguent', 
   assert.equal(meme(un('Batman vol. 2 #1'), un('Batman (2011) #1')), 'peut-être')
   assert.equal(meme(un('Batman #1'), un('Batman (2011) #1')), 'peut-être')
   assert.equal(meme(un('Batman #1'), un('Batman #2')), false)
+  assert.equal(meme(un('Aquaman #1'), un('Aquaman #1')), 'peut-être')
+  assert.equal(meme(un('Aquaman (New 52) #1'), un('Aquaman (Rebirth) #1')), false)
+  assert.equal(meme(un('Aquaman (New 52) #1'), un('Aquaman (2011) #1')), 'peut-être')
 })
 
 test('les chapitres déjà possédés sont comptés une seule fois, sans l’album lui-même', () => {

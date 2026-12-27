@@ -4,11 +4,15 @@
 const simple = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
   .replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim().replace(/^the /, '')
 
+/* Époques de DC : chacune recommence ses séries au numéro 1. */
+const EPOQUE = /\(\s*(New 52|Rebirth|Infinite Frontier)\s*\)/
+
 /* « Batman (2011) » ou « Batman vol. 2 » : le nom d'un côté, l'année ou le volume de l'autre. */
 function serie(texte) {
   let nom = texte.trim(), an = '', vol = ''
   nom = nom.replace(/\(?\s*\b(?:vol(?:ume)?\b\.?|v)\s*(\d{1,2})\b\s*\)?/i, (_, v) => { vol = String(+v); return ' ' })
   nom = nom.replace(/\(\s*((?:19|20)\d\d)(?:\s*[-–]\s*(?:(?:19|20)\d\d)?)?\s*\)/, (_, a) => { an = a; return ' ' })
+  nom = nom.replace(EPOQUE, (_, e) => { an = e; return ' ' })
   nom = nom.replace(/\s+/g, ' ').replace(/^[\s,:;.+&-]+|[\s,:;.+&(-]+$/g, '').trim()
   return { nom, cle: simple(nom), an, vol }
 }
@@ -48,12 +52,13 @@ export function chapitres(texte) {
   return out
 }
 
-/* true : le même chapitre ; 'peut-être' : l'année ou le volume manque d'un côté ; false : un autre. */
+/* true : le même chapitre ; 'peut-être' : rien ne dit de quel volume de la série il s'agit ; false : un autre.
+   Beaucoup de séries américaines recommencent au numéro 1 : deux « Aquaman #1 » ne sont pas forcément le même. */
 export function meme(a, b) {
   if (a.cle !== b.cle || a.n !== b.n) return false
-  if (a.an && b.an) return a.an === b.an
+  if (a.an && b.an) return a.an === b.an || (/\D/.test(a.an) !== /\D/.test(b.an) && 'peut-être')
   if (a.vol && b.vol) return a.vol === b.vol
-  return a.an === b.an && a.vol === b.vol ? true : 'peut-être'
+  return 'peut-être'
 }
 
 /* Les chapitres de tous les albums possédés, rangés pour une recherche rapide. albums : [{ id, texte }] */
@@ -80,7 +85,7 @@ export function comparer(id, texte, index) {
       if (etat !== true) etat = m
       const a = autres.get(x.id) || { id: x.id, sur: true, liste: [] }
       if (m !== true) a.sur = false
-      if (!a.liste.some(y => meme(y, c) === true)) a.liste.push(c)
+      if (!a.liste.includes(c)) a.liste.push(c)
       autres.set(x.id, a)
     }
     if (etat) vus++
