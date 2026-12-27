@@ -8,11 +8,12 @@ import { D, load, tous } from './etat.js'
 const BNF_IMAGE = 'https://openapi.bnf.fr/couverture/image/image/recupererImage?couverture=1&taille=originale&largeur=220&hauteur=300&idArk='
 const OPEN_LIBRARY = isbn => `https://covers.openlibrary.org/b/isbn/${isbn}-M.jpg?default=false`
 const CACHE = 'couvertures', MAX = 3000, OUBLI = 7 * 864e5
-const LOT = /^(Coffret|Intégrale|Recueil)\b/
+const LOT = /coffret|intégral|recueil|double|diptyque/i
 
-/* Ce qu'il faut essayer pour un tome, dans l'ordre : l'édition possédée, la fiche du catalogue, puis les autres éditions. */
+/* Ce qu'il faut essayer pour un tome, dans l'ordre : l'édition possédée, la fiche du catalogue, puis les autres éditions.
+   Une autre édition qui porte un autre titre est écartée : le tome 2 d'une série d'albums doubles contient les tomes 3 et 4. */
 export function pistes(v, mes, autres) {
-  const l = [...mes, { k: v.ark, i: [v.isbn] }, ...autres.filter(e => !LOT.test(e.l || ''))]
+  const l = [...mes, { k: v.ark, i: [v.isbn] }, ...autres.filter(e => !e.t && !LOT.test(e.l || ''))]
   return {
     arks: [...new Set(l.map(e => e.k).filter(k => /^ark:\/12148\/\w+$/.test(k || '')))].slice(0, 6),
     isbns: [...new Set(l.flatMap(e => e.i || []).filter(x => /^(\d{13}|\d{9}[\dX])$/.test(x || '')))].slice(0, 3)
