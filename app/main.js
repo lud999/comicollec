@@ -40,7 +40,7 @@ const ACTIONS = {
     if (o) put('own/' + i, null)
     say(s.name + ' est retirée du catalogue', () => { put('series/' + i, s); if (o) put('own/' + i, o) })
   },
-  rmvol: (i, n, o) => change('own/' + i, { ...o, extra: o.extra.filter(x => x.n !== n), has: o.has.filter(x => x !== n), read: (o.read || []).filter(x => x !== n) }, 'Tome ' + n + ' supprimé'),
+  rmvol: (i, n, o) => change('own/' + i, { ...o, extra: (o.extra || []).filter(x => x.n !== n), has: o.has.filter(x => x !== n), read: (o.read || []).filter(x => x !== n) }, 'Tome ' + n + ' supprimé'),
   rmout: k => change('out/' + k, null, 'Sortie supprimée'),
   mod(k) {
     const x = D.out[k]

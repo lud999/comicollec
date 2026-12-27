@@ -6,7 +6,10 @@ Une appli pour suivre sa collection de BD franco-belges et de comics en version 
 
 ## Comment ça marche
 
-- `index.html` est toute l'appli. La collection est enregistrée dans le navigateur de chaque appareil et ne part nulle part. Le bouton « Sauvegarder ma collection » permet de la copier ailleurs.
+- `index.html` est la page, et `app/` son code : `vues.js` dessine les écrans, `etat.js` tient les données, `main.js` les boutons et formulaires, `style.css` l'apparence.
+- `app/collection.js` lit et protège la collection, enregistrée dans le navigateur de chaque appareil. Il en garde trois copies de secours, une par jour d'utilisation. Le bouton « Sauvegarder ma collection » en donne une copie dans un fichier.
+- `app/compte.js` et `app/synchro.js` relient la collection à un compte en ligne, si `app/config.js` est rempli.
+- `sw.js` garde l'appli et les tomes déjà vus sur l'appareil, pour l'ouvrir sans réseau.
 - `bnf.js` cherche les tomes parus dans le catalogue de la BnF.
 - `data/catalogue.json` est la liste des séries et des histoires complètes. Les tomes sont dans `data/tomes/`, en 256 paquets que l'appli charge au besoin.
 - `outils/series.mjs` range les fiches de la BnF en séries. Il écarte les mangas, les intégrales et les coffrets.
@@ -19,6 +22,18 @@ Les prochaines sorties se notent à la main : la BnF ne connaît la plupart des 
 ## Mettre en ligne
 
 Dans les réglages du dépôt, page « Pages », choisir « GitHub Actions » comme source. Avec un compte GitHub gratuit, le dépôt doit être public.
+
+## Compte en ligne
+
+La synchronisation utilise un projet Supabase gratuit.
+
+1. Dans Supabase, page « SQL Editor », exécuter `supabase/collections.sql`.
+2. Dans « Authentication », créer son utilisateur et désactiver les inscriptions.
+3. Mettre l'adresse du projet et la clé « publishable » dans `app/config.js`. Cette clé est publique ; la clé « secret » ne doit jamais entrer dans ce dépôt.
+
+## Contrôles
+
+`node --test` vérifie le code et `node outils/verifier.mjs` le catalogue. Les deux passent avant chaque mise en ligne et chaque nuit : en cas d'erreur, l'appli en ligne reste comme elle était. Tout nouveau fichier de la page doit être ajouté à la liste de `sw.js`.
 
 ## Relancer la mise à jour à la main
 

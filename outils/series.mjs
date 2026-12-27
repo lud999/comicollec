@@ -5,7 +5,7 @@ const { norm, key, number } = BNF
 
 const MANGA = /\b(manga|mangas|shonen|shojo|shoujo|seinen|josei|manhwa|webtoon|kana|kurokawa|tonkam|pika|kaze|nobi nobi|ki oon|doki doki|mangetsu|vega|crunchyroll|kbooks|panini manga|soleil manga|glenat manga)\b/
 const COMICS = /urban comics|panini|hi comics|bliss|semic|komics initiative|delirium|404 comics|vestron|huginn|black river|lug\b/
-const COLLECTION = /^collection\b|\bcollections?$|\bcomics$|deluxe|^dc |^marvel (deluxe|omnibus|now|icons|select|dark|france|100|classic|best|kids|gold|monster|top|heroes|graphic|events|must)|omnibus|^100 marvel|^best comics|^les? (chefs? d oeuvres?|grands?)|^bd |^bandes? dessinees?|^albums?$|^one shot|^hors collection|^integrales?$/
+const COLLECTION = /^collection\b|\bcollections?$|\bcomics$|deluxe|^dc |^marvel (deluxe|omnibus|now|icons|select|dark|france|100|classic|best|kids|gold|monster|top|heroes|graphic|events|must)|omnibus|^100 marvel|^best comics|^les? (chefs? d oeuvres?|grands?)|^bd |^bandes? dessinees?|^albums?$|^one shot|^hors collection|(^| )integrales?$|^j ai lu|(^| )16 22$|^seize vingt deux$|^gf\b|^points\b|^folio|^bibliocollege|^petits classiques|^classiques|^bibliotheque|^la bibliotheque|^j aime lire$|^lecons inaugurales|^les essentiels$|^bibliomango/
 const KIOSQUE = /hachette collections|altaya|eaglemoss/
 const HORS = /hachette education|\bbelin\b|magnard|elvifrance/
 const SKIP = /integrale?s?\b|coffret|tomes? \d+ (a|et) |\brecueil\b|art ?book|calendrier|agenda|coloriage|catalogue|cahier d|ex libris|poster|\btirage de tete/
@@ -32,10 +32,10 @@ export function read(r) {
   const base = { r, mark, isbn: KIOSQUE.test(norm(r.pub.join(' '))) ? '' : r.isbn.find(x => x.length === 10 || /^97[89]/.test(x)) || '', who: sur(r), pub: maison(r.pub[0]), comics: COMICS.test(norm(r.pub.join(' '))) || r.genre.some(g => /^comics/i.test(g)) }
   const grande = mark && reconnue(r)
   if (grande) return { ...base, ...grande, sure: true }
-  const k = r.st.findIndex(t => t && !/^\[/.test(t)), n461 = r.sv[0] ? number(r.sv[0]) : null
+  const k = r.st.findIndex(t => t && !/^\[/.test(t)), n461 = k >= 0 && r.sv[k] ? number(r.sv[k]) : null
   if (k >= 0) {
     const name = tidy(r.st[k]), own = key(r.a[0]) === key(name)
-    const n = n461 ?? (own && r.h[0] ? number(r.h[0]) : null) ?? (r.colv[0] ? number(r.colv[0]) : null)
+    const n = n461 ?? (own && r.h[0] ? number(r.h[0]) : null) ?? r.col.reduce((a, c, i) => a ?? (r.colv[i] && key(c) === key(name) ? number(r.colv[i]) : null), null)
     if (n && n < 400) return { ...base, name, n, sure: true, title: own ? r.i[0] || r.e[0] || '' : r.a[0] }
     if (!own) return { ...base, name, n: null, title: r.a[0] }
   }
@@ -70,6 +70,8 @@ export function upsert(series, notices, today) {
 
   // 1. Les tomes numérotés, regroupés par nom puis par auteur ou éditeur commun.
   const groups = new Map(), rest = [], anciens = []
+  // Un album d'une collection d'éditeur : gardé seul, sous son propre titre, si la BnF le classe bien en bande dessinée.
+  const seul = x => { if (x.r.rang.some(c => /^805$|^741\.5/.test(c)) || x.r.genre.some(g => /bandes? dessin|comics|romans? graphique/i.test(g))) rest.push({ ...x, name: tidy(x.r.a[0]), n: null, alone: true, title: '' }) }
   for (const r of notices) { const x = read(r); if (!x) continue; if (!x.isbn) { if (x.n) anciens.push(x); continue } if (!x.n) { rest.push(x); continue } const k = key(x.name); if (k) groups.has(k) ? groups.get(k).push(x) : groups.set(k, [x]) }
   for (const [k, list] of groups) {
     const clusters = []
@@ -88,7 +90,7 @@ export function upsert(series, notices, today) {
         if (!c.all.some(x => x.sure)) {
           // Une collection d'éditeur numérotée n'est pas une série : il faut un auteur commun.
           const top = common(c.all.flatMap(x => [...new Set(x.who)]))[0]
-          if (!top || c.all.filter(x => x.who.includes(top)).length * 2 < c.all.length) continue
+          if (!top || c.all.filter(x => x.who.includes(top)).length * 2 < c.all.length || (c.all.length === 1 && c.all[0].n > 15)) { c.all.forEach(seul); continue }
         }
         const name = common(c.all.map(x => x.name))[0], authors = common(c.all.flatMap(x => x.r.names.slice(0, 3))).slice(0, 2)
         id = slug(name); if (!id) continue
