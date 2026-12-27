@@ -11,6 +11,7 @@
 "artemis-fowl":{"pub":"Gallimard jeunesse","vols":[{"n":1,"t":"la bande dessinée","isbn":"9782075139021","y":2020,"c":"20200626","ark":"ark:/12148/cb46561029c","seen":"2026-12-26"},{"n":2,"t":"Mission polaire","isbn":"9782075178624","y":2023,"c":"20241002","ark":"ark:/12148/cb47570005g","seen":"2026-12-26"},{"n":3,"t":"Code éternité","isbn":"9782075219969","y":2026,"c":"20261104","ark":"ark:/12148/cb48861974g","seen":"2026-12-26"}]},
 "astronaute":{"pub":"Panini comics","vols":[{"n":1,"t":"","isbn":"9782809432695","y":2013,"c":"20130819","ark":"ark:/12148/cb43653529s","seen":"2026-12-26"}]},
 "avec-d-artagnan":{"pub":"Éditions du Triomphe","vols":[{"n":1,"t":"","isbn":"9782843785207","y":2015,"c":"20151103","ark":"ark:/12148/cb44444343m","seen":"2026-12-26"}]},
+"avengers-endless-wartime":{"pub":"Panini comics","vols":[{"n":1,"t":"","isbn":"9782809434293","y":2013,"c":"20131022","ark":"ark:/12148/cb43696944b"}]},
 "bestioles-le-merle":{"pub":"Hélium","vols":[{"n":1,"t":"","isbn":"9782330175979","y":2023,"c":"20230419","ark":"ark:/12148/cb472302348","seen":"2026-12-26"}]},
 "beverly":{"pub":"Presque lune","vols":[{"n":1,"t":"","isbn":"9782917897294","y":2017,"c":"20170926","ark":"ark:/12148/cb45356689d","seen":"2026-12-26"}]},
 "billie-l-abeille":{"pub":"Evalou éditions","vols":[{"n":1,"t":"","isbn":"9782490074976","y":2026,"c":"20260611","ark":"ark:/12148/cb50002957h","seen":"2026-12-26"}]},
@@ -87,6 +88,7 @@
 "petit-poilu-t-inquiete-suzette":{"pub":"Dupuis","vols":[{"n":1,"t":"","isbn":"9791034768660","y":2023,"c":"20230404","ark":"ark:/12148/cb47220675r","seen":"2026-12-26"}]},
 "pierrele-un-liesele-genn-ejch-gueti-root":{"pub":"NLA créations","vols":[{"n":1,"t":"","isbn":"9791095903758","y":2021,"c":"20210310","ark":"ark:/12148/cb46721867n","seen":"2026-12-26"}]},
 "prokon":{"pub":"Éd. Matière","vols":[{"n":1,"t":"","isbn":"9782916383446","y":2014,"c":"20140820","ark":"ark:/12148/cb43496285n","seen":"2026-12-26"}]},
+"providence-l-integrale":{"pub":"Panini comics","vols":[{"n":1,"t":"","isbn":"9782809470055","y":2018,"c":"20180817","ark":"ark:/12148/cb455643153"}]},
 "raison-d-etat":{"pub":"Misma","vols":[{"n":1,"t":"","isbn":"291625403X","y":2005,"c":"20060125","ark":"ark:/12148/cb401022011","seen":"2026-12-26"}]},
 "relayer":{"pub":"Éd. Carabas-Éd. de Tournon","vols":[{"n":1,"t":"","isbn":"2845530277","y":2001,"c":"20010727","ark":"ark:/12148/cb37684471m","seen":"2026-12-26"},{"n":3,"t":"La bonne étoile","isbn":"9782351000274","y":2005,"c":"20060206","ark":"ark:/12148/cb401079313","seen":"2026-12-26"},{"n":4,"t":"Le labyrinthe","isbn":"9782351001400","y":2006,"c":"20070330","ark":"ark:/12148/cb41006611c","seen":"2026-12-26"}]},
 "robbie":{"pub":"Payot & Rivages","vols":[{"n":1,"t":"","isbn":"9782743660970","y":2023,"c":"20231213","ark":"ark:/12148/cb47380394m","seen":"2026-12-26"}]},
@@ -116,5 +118,6 @@
 "vampyres":{"pub":"Dupuis","vols":[{"n":1,"t":"sable noir","isbn":"9782800140988","y":2009,"c":"20091026","ark":"ark:/12148/cb420846946","seen":"2026-12-26"},{"n":2,"t":"sable noir","isbn":"9782800140995","y":2009,"c":"20091026","ark":"ark:/12148/cb42084699x","seen":"2026-12-26"}]},
 "vent-de-face":{"pub":"Éditions les Trois canards","vols":[{"n":1,"t":"","isbn":"9782956732501","y":2021,"c":"20210203","ark":"ark:/12148/cb466966965","seen":"2026-12-26"}]},
 "victor":{"pub":"Delcourt","vols":[{"n":1,"t":"Victor le voleur de lutins","isbn":"9782840552338","y":1998,"c":"19981214","ark":"ark:/12148/cb369993745","seen":"2026-12-26"},{"n":3,"t":"La fée arc-en-ciel","isbn":"9782840556374","y":2001,"c":"20010621","ark":"ark:/12148/cb376826098","seen":"2026-12-26"}]},
+"west-coast-avengers-1988-1989":{"pub":"Panini comics","vols":[{"n":1,"t":"","isbn":"9791039126939","y":2024,"c":"20241011","ark":"ark:/12148/cb475767542"}]},
 "zigo-le-clown":{"pub":"BD kids","vols":[{"n":1,"t":"Baraka la cata","isbn":"9782745952899","y":2011,"c":"20110607","ark":"ark:/12148/cb42445792w","seen":"2026-12-26"},{"n":2,"t":"Cadeau pour un zigoto","isbn":"9782745952936","y":2011,"c":"20111017","ark":"ark:/12148/cb42531286k","seen":"2026-12-26"},{"n":3,"t":"Musique !","isbn":"9782745953056","y":2012,"c":"20120710","ark":"ark:/12148/cb427063843","seen":"2026-12-26"}]}
 }

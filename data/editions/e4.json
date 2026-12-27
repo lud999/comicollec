@@ -1,7 +1,7 @@
 {
 "babiole-et-zou":{"ed":{"1":[{"k":"ark:/12148/cb349118631","l":"Bédé chouette","p":"Du Lombard","y":[1985],"i":["2803605384"]}]}},
 "batman-les-monstres":{"ed":{"1":[{"k":"ark:/12148/cb410615861","l":"DC heroes","p":"Panini comics","y":[2007],"i":["9782809400021"]}]}},
-"belladone":{"ed":{"1":[{"k":"ark:/12148/cb39232892r","l":"2B","p":"Soleil","y":[2004],"i":["2845658591"]}]}},
+"belladone":{"ed":{"1":[{"k":"ark:/12148/cb39232892r","l":"2B","p":"Soleil","y":[2004],"i":["2845658591"]},{"k":"ark:/12148/cb43486279h","l":"","p":"Soleil","y":[2004],"i":["9782845658585"],"t":"La chambre ardente"}]}},
 "black-magick":{"ed":{"1":[{"k":"ark:/12148/cb45421376k","l":"Comics","p":"Glénat","y":[2018],"i":["9782344020166"]},{"k":"ark:/12148/cb45426008g","l":"Glénat comics, Édition collector","p":"Glénat","y":[2018],"i":["9782344020838"]}],"2":[{"k":"ark:/12148/cb45596142j","l":"Comics","p":"Glénat","y":[2018],"i":["9782344020173"]}]}},
 "chapman":{"ed":{"1":[{"k":"ark:/12148/cb426503986","l":"Plein gaz","p":"Glénat","y":[2012],"i":["9782723484305"]}],"2":[{"k":"ark:/12148/cb43590289r","l":"Plein gaz","p":"Glénat","y":[2012],"i":["9782723489973"]}],"3":[{"k":"ark:/12148/cb43639292r","l":"Plein gaz","p":"Glénat","y":[2013],"i":["9782723494595"]}]}},
 "communistes":{"ed":{"1":[{"k":"ark:/12148/cb45575180f","l":"1000 feuilles","p":"Glénat","y":[2018],"i":["9782344023495"]}]}},
@@ -25,7 +25,7 @@
 "superman-superman-red-son":{"ed":{"1":[{"k":"ark:/12148/cb436859635","l":"DC deluxe","p":"Urban comics","y":[2013],"i":["9782365772228"]}]}},
 "ultimate-spider-man-compendium":{"ed":{"1":[{"k":"ark:/12148/cb47198805b","l":"Omnibus","p":"Panini comics","y":[2023],"i":["9791039108706"]}]}},
 "un-chant-de-noel-zombie-en-bande-dessinee":{"ed":{"1":[{"k":"ark:/12148/cb42793993v","l":"Max","p":"Marvel France-Panini comics","y":[2012],"i":["9782809427264"]}]}},
-"une-aventure-rocambolesque-de-vincent-van-gogh":{"ed":{"11":[{"k":"ark:/12148/cb39179582z","l":"Poisson pilote","p":"Dargaud","y":[2004],"i":["9782205054668"]},{"k":"ark:/12148/cb42259665j","l":"Télérama BD, Édition spécialement réalisée pour \"Télérama\"","p":"Dargaud","y":[2010],"i":["9782205066692"]}]}},
 "virl":{"ed":{"1":[{"k":"ark:/12148/cb34746314x","l":"Métal hurlant","p":"Les Humanoïdes associés","y":[1982],"i":["9782731601541"]}],"2":[{"k":"ark:/12148/cb347463158","l":"Métal hurlant","p":"Les Humanoïdes associés","y":[1982],"i":["9782731601848"]}]}},
-"west":{"ed":{"1":[{"k":"ark:/12148/cb39041907k","l":"","p":"Dargaud","y":[2003,2013],"i":["9782205050691","9782205072945"]}],"2":[{"k":"ark:/12148/cb39936524m","l":"W.E.S.T","p":"Dargaud","y":[2005],"i":["9782205055580"]},{"k":"ark:/12148/cb43751058p","l":"","p":"Dargaud","y":[2013],"i":["9782205072952"]}]}}
+"west":{"ed":{"1":[{"k":"ark:/12148/cb39041907k","l":"","p":"Dargaud","y":[2003,2013],"i":["9782205050691","9782205072945"]}],"2":[{"k":"ark:/12148/cb39936524m","l":"W.E.S.T","p":"Dargaud","y":[2005],"i":["9782205055580"]},{"k":"ark:/12148/cb43751058p","l":"","p":"Dargaud","y":[2013],"i":["9782205072952"]}]}},
+"west-coast-avengers-1986-1987":{"ed":{"1":[{"k":"ark:/12148/cb47046475q","l":"Édition intégrale","p":"Panini comics","y":[2022],"i":["9791039101028"]}]}}
 }

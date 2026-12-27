@@ -14,6 +14,7 @@
 "ha-ha-ha":{"ed":{"1":[{"k":"ark:/12148/cb41273948m","l":"Les Petits carnets","p":"A. Beaulet","y":[2008],"i":["9782905231734"]}]}},
 "krypto":{"ed":{"1":[{"k":"ark:/12148/cb487501065","l":"DC prime","p":"Urban comics","y":[2026],"i":["9791026856009"]},{"k":"ark:/12148/cb48866916h","l":"","p":"Urban comics","y":[2026],"i":["9791026856009"]}]}},
 "l-oracle-della-luna":{"ed":{"1":[{"k":"ark:/12148/cb43483408t","l":"Caractère","p":"Glénat","y":[2012],"i":["9782723470544"]}]}},
+"la-legion-des-monstres":{"ed":{"1":[{"k":"ark:/12148/cb42083672n","l":"Max comics","p":"Marvel France-Panini comics","y":[2009],"i":["9782809409635"]}]}},
 "la-nueve":{"ed":{"1":[{"k":"ark:/12148/cb43798750c","l":"Mirages","p":"Delcourt","y":[2014],"i":["9782756050256"]}]}},
 "la-saga-des-brumes":{"ed":{"1":[{"k":"ark:/12148/cb424657286","l":"1000 feuilles","p":"Glénat","y":[2011],"i":["9782723474269"]}]}},
 "les-aventuriers-du-nhl-2987-survivaure":{"ed":{"1":[{"k":"ark:/12148/cb40193921p","l":"Neogenesis","p":"Clair de lune","y":[2006],"i":["9782913714908"]}],"2":[{"k":"ark:/12148/cb41044920h","l":"Neogenesis","p":"Clair de lune","y":[2007],"i":["9782353250158"]}],"3":[{"k":"ark:/12148/cb41273575d","l":"Neogenesis","p":"Clair de lune","y":[2008],"i":["9782353250592"]}],"4":[{"k":"ark:/12148/cb420236027","l":"Neogenesis","p":"Clair de lune","y":[2009],"i":["9782353251179"]}],"5":[{"k":"ark:/12148/cb42431672t","l":"Neogenesis","p":"Clair de lune","y":[2011],"i":["9782353252602"]}],"6":[{"k":"ark:/12148/cb43488275m","l":"Néogénésis","p":"Clair de lune","y":[2013],"i":["9782353253555"]}]}},
@@ -25,5 +26,6 @@
 "sacha-guitry-dimberton":{"ed":{"1":[{"k":"ark:/12148/cb45306101r","l":"Mirages","p":"Delcourt","y":[2017],"i":["9782756098906"]}]}},
 "secret-avengers-sauver-le-monde":{"ed":{"1":[{"k":"ark:/12148/cb451281646","l":"Marvel deluxe","p":"Panini comics","y":[2016],"i":["9782809456639"]}]}},
 "sept-personnages":{"ed":{"1":[{"k":"ark:/12148/cb42495788p","l":"7","p":"Delcourt","y":[2011],"i":["9782756026862"]}]}},
-"sos-bonheur-saison-2":{"ed":{"1":[{"k":"ark:/12148/cb45385901c","l":"Aire libre","p":"Dupuis","y":[2017],"i":["9782800167268"]},{"k":"ark:/12148/cb45404513j","l":"Aire libre, Tirage de tête","p":"Dupuis","y":[2017],"i":["9782800167428"]}],"2":[{"k":"ark:/12148/cb45836704x","l":"Aire libre","p":"Dupuis","y":[2019],"i":["9782800173610"]},{"k":"ark:/12148/cb458411315","l":"Aire libre, Tirage de tête","p":"Dupuis","y":[2019],"i":["9782800173627"]}]}}
+"sos-bonheur-saison-2":{"ed":{"1":[{"k":"ark:/12148/cb45385901c","l":"Aire libre","p":"Dupuis","y":[2017],"i":["9782800167268"]},{"k":"ark:/12148/cb45404513j","l":"Aire libre, Tirage de tête","p":"Dupuis","y":[2017],"i":["9782800167428"]}],"2":[{"k":"ark:/12148/cb45836704x","l":"Aire libre","p":"Dupuis","y":[2019],"i":["9782800173610"]},{"k":"ark:/12148/cb458411315","l":"Aire libre, Tirage de tête","p":"Dupuis","y":[2019],"i":["9782800173627"]}]}},
+"spider-island":{"ed":{"1":[{"k":"ark:/12148/cb45194975j","l":"Marvel dark","p":"Panini comics","y":[2017],"i":["9782809460384"]}]}}
 }

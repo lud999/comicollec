@@ -5,11 +5,13 @@
 "donjon-crepuscule":{"ed":{"101":[{"k":"ark:/12148/cb36977188d","l":"Humour de rire","p":"Delcourt","y":[1999],"i":["9782840553618"]}],"102":[{"k":"ark:/12148/cb37680679z","l":"Humour de rire","p":"Delcourt","y":[2001],"i":["2840554925"]}],"103":[{"k":"ark:/12148/cb38880959n","l":"Humour de rire","p":"Delcourt","y":[2002],"i":["2840557312"]}],"104":[{"k":"ark:/12148/cb39992401z","l":"Humour de rire","p":"Delcourt","y":[2005],"i":["9782847897791"]}],"105":[{"k":"ark:/12148/cb402388388","l":"Humour de rire","p":"Delcourt","y":[2006],"i":["9782756003405"]}],"106":[{"k":"ark:/12148/cb42008289t","l":"Humour de rire","p":"Delcourt","y":[2009],"i":["9782756006086"]}]}},
 "elektra-wolverine":{"ed":{"1":[{"k":"ark:/12148/cb39118447p","l":"Marvel graphic novels","p":"Marvel France","y":[2004],"i":["2845382758"]}]}},
 "galfalek":{"ed":{"4":[{"k":"ark:/12148/cb400430272","l":"2B","p":"Soleil","y":[2005],"i":["9782849460528"]}]}},
+"garfield-2004":{"ed":{"1":[{"k":"ark:/12148/cb343008746","l":"","p":"Dargaud","y":[1983,1984,2006,2008,2011],"i":["9782205059526","9782205062540"]},{"k":"ark:/12148/cb347462150","l":"16-22","p":"Dargaud","y":[1983],"i":["2205025325"]},{"k":"ark:/12148/cb39136649v","l":"Les indispensables de la BD","p":"Dargaud","y":[2002],"i":[]},{"k":"ark:/12148/cb392419444","l":"Les BD de l'été","p":"\"Nice matin\"","y":[2004],"i":["2845384033"]}]}},
 "gericault":{"ed":{"1":[{"k":"ark:/12148/cb450672715","l":"Les grands peintres","p":"Glénat","y":[2016],"i":["9782344005996"]}]}},
 "holy-wars":{"ed":{"1":[{"k":"ark:/12148/cb40988187s","l":"Shogun","p":"Les Humanoïdes associés","y":[2007],"i":["9782731619133"]}]}},
 "jean-polpol":{"ed":{"1":[{"k":"ark:/12148/cb392233169","l":"Carrément 20/20","p":"Glénat","y":[2004],"i":["9782723443326"]}]}},
 "joker-renaissance":{"ed":{"1":[{"k":"ark:/12148/cb45835998d","l":"DC renaissance","p":"Urban comics","y":[2019],"i":["9791026817833"]}]}},
 "justice-league-icones":{"ed":{"1":[{"k":"ark:/12148/cb45266232c","l":"DC deluxe","p":"Urban comics","y":[2017],"i":["9791026811411"]}]}},
+"justice-league-l-autre-terre":{"ed":{"1":[{"k":"ark:/12148/cb438444334","l":"DC deluxe","p":"Urban comics","y":[2014],"i":["9782365775137"]}]}},
 "keltos":{"ed":{"1":[{"k":"ark:/12148/cb42051542b","l":"Terres de légendes","p":"Delcourt","y":[2009],"i":["9782756015422"]}],"2":[{"k":"ark:/12148/cb422730159","l":"Terres de légendes","p":"Delcourt","y":[2010],"i":["9782756015590"]}]}},
 "koblenz":{"ed":{"1":[{"k":"ark:/12148/cb37072629n","l":"Conquistador","p":"Delcourt","y":[1999],"i":["2840552841"]}],"2":[{"k":"ark:/12148/cb371206415","l":"Conquistador","p":"Delcourt","y":[2000],"i":["2840555425"]}],"3":[{"k":"ark:/12148/cb388002561","l":"Conquistador","p":"Delcourt","y":[2002],"i":["2840558009"]}],"4":[{"k":"ark:/12148/cb399249001","l":"Conquistador","p":"Delcourt","y":[2005],"i":["9782847893083"]}]}},
 "l-autre-terre":{"ed":{"2":[{"k":"ark:/12148/cb43479073d","l":"HZ","p":"Joker éditions","y":[2011],"i":["9782872655045"]}]}},
@@ -25,5 +27,6 @@
 "the-rough-pearl":{"ed":{"1":[{"k":"ark:/12148/cb46985270f","l":"KI-graphik","p":"Komics initiative","y":[2022],"i":["9782491374365"]}]}},
 "titoss-ilda":{"ed":{"1":[{"k":"ark:/12148/cb41393847k","l":"Puceron","p":"Dupuis","y":[2008],"i":["9782800142432"]}],"2":[{"k":"ark:/12148/cb41460078g","l":"Puceron","p":"Dupuis","y":[2009],"i":["9782800144108"]}],"3":[{"k":"ark:/12148/cb42276605c","l":"Puceron","p":"Dupuis","y":[2010],"i":["9782800146737"]}]}},
 "uchronie-s-new-moscou":{"ed":{"1":[{"k":"ark:/12148/cb435600349","l":"Grafica","p":"Glénat","y":[2012,2013,2014],"i":["9782723483452","9782723491617","9782723496551"]}]}},
-"willow-place":{"ed":{"1":[{"k":"ark:/12148/cb39946707s","l":"Fantasmagorie","p":"Clair de lune","y":[2005],"i":["9782913714595"]}]}}
+"willow-place":{"ed":{"1":[{"k":"ark:/12148/cb39946707s","l":"Fantasmagorie","p":"Clair de lune","y":[2005],"i":["9782913714595"]}]}},
+"x-men-secret-wars":{"ed":{"1":[{"k":"ark:/12148/cb457873116","l":"Marvel deluxe","p":"Panini comics","y":[2019],"i":["9782809478273"]}]}}
 }

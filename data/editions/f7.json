@@ -14,6 +14,7 @@
 "l-ile-de-satan":{"ed":{"1":[{"k":"ark:/12148/cb348479814","l":"B.D. roman","p":"Dargaud","y":[1982],"i":["2205018744"]}]}},
 "la-femme-accident":{"ed":{"1":[{"k":"ark:/12148/cb41273393s","l":"Aire libre","p":"Dupuis","y":[2008],"i":["9782800141855","9782800141145"]}],"2":[{"k":"ark:/12148/cb42106328k","l":"Aire libre","p":"Dupuis","y":[2009],"i":["9782800145563"]}]}},
 "la-malediction":{"ed":{"1":[{"k":"ark:/12148/cb38844322s","l":"Épisodes","p":"Hors collection","y":[2002],"i":["9782258059047"]}],"2":[{"k":"ark:/12148/cb39013190m","l":"Épisodes","p":"Hors collection","y":[2003],"i":["9782258062191"]}]}},
+"la-mort-de-wolverine-prelude":{"ed":{"1":[{"k":"ark:/12148/cb457101972","l":"Marvel deluxe","p":"Panini comics","y":[2019],"i":["9782809477023"]}]}},
 "la-panthere-rose":{"ed":{"1":[{"k":"ark:/12148/cb41443459m","l":"Kids","p":"Jungle","y":[2009],"i":["9782874426162"]}],"2":[{"k":"ark:/12148/cb42007566r","l":"Kids","p":"Jungle","y":[2009],"i":["9782874426391"]}]}},
 "la-vie-de-ma-mort":{"ed":{"1":[{"k":"ark:/12148/cb469714746","l":"Pataquès","p":"Delcourt","y":[2022],"i":["9782413042754"]}]}},
 "le-flagada":{"ed":{"1":[{"k":"ark:/12148/cb412779655","l":"Paris-Bruxelles","p":"Glénat","y":[2008],"i":["9782723462938"]}],"2":[{"k":"ark:/12148/cb42178659m","l":"Paris-Bruxelles","p":"Glénat","y":[2009],"i":["9782723467285"]}]}},
@@ -27,5 +28,6 @@
 "taiga-rouge":{"ed":{"1":[{"k":"ark:/12148/cb41318403d","l":"Aire libre","p":"Dupuis","y":[2008],"i":["9782800141664"]},{"k":"ark:/12148/cb41320307s","l":"Aire libre, Édition spéciale 20 ans","p":"Dupuis","y":[2008],"i":["9782800141862"]}]}},
 "the-final-night":{"ed":{"1":[{"k":"ark:/12148/cb485664665","l":"DC Paperback","p":"Urban comics","y":[2025],"i":["9791026826521"]}]}},
 "unite-felin":{"lie":{"4":[["team-rafale",12]]}},
-"wolverine-noir":{"ed":{"1":[{"k":"ark:/12148/cb42197235p","l":"100% Marvel","p":"Marvel France","y":[2010],"i":["9782809413267"]}]}}
+"wolverine-noir":{"ed":{"1":[{"k":"ark:/12148/cb42197235p","l":"100% Marvel","p":"Marvel France","y":[2010],"i":["9782809413267"]}]}},
+"x-force-sexe-violence":{"ed":{"1":[{"k":"ark:/12148/cb43536971t","l":"Marvel graphic novels","p":"Panini comics","y":[2013],"i":["9782809428490"]}]}}
 }

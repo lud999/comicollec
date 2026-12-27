@@ -32,6 +32,9 @@ function reprises(chemin) {
     order by a.id, s.id, o.sort_code`).all()
 }
 
+/* ISBN mal attribués dans GCD : celui de « Batman Knightfall 1 » y désigne un tome de 100 Bullets. */
+const FAUX = new Set(['9782365770767'])
+
 /** Les albums français du fichier, avec les numéros américains dont ils reprennent un récit : [{ isbn, texte }]. */
 export function lireGcd(chemin) {
   const albums = new Map()
@@ -40,7 +43,7 @@ export function lireGcd(chemin) {
     if (!albums.has(l.album)) albums.set(l.album, { isbn: l.isbn, liste: [] })
     albums.get(l.album).liste.push({ nom: l.serie.replace(/[;#]/g, ' ').replace(/\s+/g, ' ').trim(), an: String(l.an), vol: '', n: l.n })
   }
-  return [...albums.values()].map(a => ({ isbn: treize(a.isbn.toUpperCase().replace(/[^0-9X]/g, '')), texte: resume(a.liste) }))
+  return [...albums.values()].map(a => ({ isbn: treize(a.isbn.toUpperCase().replace(/[^0-9X]/g, '')), texte: resume(a.liste) })).filter(a => !FAUX.has(a.isbn))
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

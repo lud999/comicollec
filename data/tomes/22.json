@@ -19,6 +19,7 @@
 "brest-dans-la-tourmente":{"pub":"Éd. de la Cité","vols":[{"n":1,"t":"1939-1941","isbn":"2851860364","y":1987,"c":"19890404","ark":"ark:/12148/cb350058819","seen":"2026-12-26"},{"n":2,"t":"1941-1944","isbn":"2851860410","y":1988,"c":"19890127","ark":"ark:/12148/cb34994061h","seen":"2026-12-26"}]},
 "bruce-coventry-zero-degre-sur-la-cote-d-albatre":{"pub":"Fait.com l'oiseau éditions","vols":[{"n":1,"t":"","isbn":"9782954165714","y":2015,"c":"20150826","ark":"ark:/12148/cb444035882","seen":"2026-12-26"}]},
 "ca-swing":{"pub":"Audie-\"Fluide glacial\"","vols":[{"n":1,"t":"","isbn":"2858152977","y":2001,"c":"20010621","ark":"ark:/12148/cb376825884","seen":"2026-12-26"}]},
+"captain-marvel-1974-1976":{"pub":"Panini comics","vols":[{"n":1,"t":"","isbn":"9791039108591","y":2023,"c":"20230427","ark":"ark:/12148/cb472362112"}]},
 "carnaval-le":{"pub":"Murano publishing","vols":[{"n":1,"t":"","isbn":"9782374420141","y":2018,"c":"20181031","ark":"ark:/12148/cb45611309k","seen":"2026-12-26"}]},
 "choker":{"pub":"Delcourt","vols":[{"n":1,"t":"","isbn":"9782756023205","y":2012,"c":"20120822","ark":"ark:/12148/cb427327271","seen":"2026-12-26"}]},
 "coco":{"pub":"Hachette comics","vols":[{"n":1,"t":"","isbn":"9782012905054","y":2017,"c":"20171215","ark":"ark:/12148/cb45412986k","seen":"2026-12-26"}]},
@@ -31,6 +32,8 @@
 "eloi":{"pub":"Actes Sud","vols":[{"n":1,"t":"","isbn":"9782330024499","y":2013,"c":"20131211","ark":"ark:/12148/cb43726890z","seen":"2026-12-26"}]},
 "fanchon":{"pub":"Dupuis","vols":[{"n":1,"t":"","isbn":"9782800160030","y":2013,"c":"20200414","ark":"ark:/12148/cb46541813s","seen":"2026-12-26"}]},
 "goyave-2-france":{"pub":"Orphie","vols":[{"n":1,"t":"","isbn":"9782877635257","y":2009,"c":"20100720","ark":"ark:/12148/cb422413825","seen":"2026-12-26"}]},
+"heroes-reborn-le-retour":{"pub":"Panini comics","vols":[{"n":1,"t":"","isbn":"9791039112833","y":2023,"c":"20230322","ark":"ark:/12148/cb47213151w"}]},
+"howard-le-canard-1977-1979":{"pub":"Panini comics","vols":[{"n":1,"t":"","isbn":"9791039132152","y":2025,"c":"20250227","ark":"ark:/12148/cb476706070"}]},
 "human-target-king":{"pub":"Urban comics","vols":[{"n":1,"t":"","isbn":"9791026827443","y":2023,"c":"20231027","ark":"ark:/12148/cb47354149k","seen":"2026-12-26"}]},
 "ibicus":{"pub":"Vents d'Ouest","vols":[{"n":3,"t":"","isbn":"2869678665","y":2002,"c":"20030319","ark":"ark:/12148/cb389726447","seen":"2026-12-26"},{"n":4,"t":"","isbn":"2869679548","y":2001,"c":"20020118","ark":"ark:/12148/cb37713287x","seen":"2026-12-26"}]},
 "imaginaire":{"pub":"Dargaud","vols":[{"n":1,"t":"","isbn":"2205035037","y":1988,"c":"20140819","ark":"ark:/12148/cb43424885c","seen":"2026-12-26"}]},
@@ -90,6 +93,7 @@
 "new-rural-wave":{"pub":"Atrabile","vols":[{"n":1,"t":"","isbn":"9782889231447","y":2024,"c":"20250210","ark":"ark:/12148/cb47655911v","seen":"2026-12-26"}]},
 "noir-metal":{"pub":"Delcourt","vols":[{"n":1,"t":"","isbn":"9782756000848","y":2006,"c":"20060331","ark":"ark:/12148/cb40137128m","seen":"2026-12-26"}]},
 "nora":{"pub":"les Éditions de la Gouttière","vols":[{"n":1,"t":"","isbn":"9791092111224","y":2015,"c":"20150429","ark":"ark:/12148/cb44324032j","seen":"2026-12-26"}]},
+"original-sin":{"pub":"Panini comics","vols":[{"n":1,"t":"","isbn":"9782809451153","y":2015,"c":"20151112","ark":"ark:/12148/cb444504225"}]},
 "pachyderme":{"pub":"Gallimard","vols":[{"n":1,"t":"","isbn":"9782070627042","y":2009,"c":"20090924","ark":"ark:/12148/cb42059028b","seen":"2026-12-26"}]},
 "panda-aime":{"pub":"Delcourt","vols":[{"n":1,"t":"","isbn":"9782756041346","y":2013,"c":"20130813","ark":"ark:/12148/cb43651482g","seen":"2026-12-26"}]},
 "pandora-beach":{"pub":"Bigfoot","vols":[{"n":1,"t":"","isbn":"9782916985008","y":2015,"c":"20150430","ark":"ark:/12148/cb44324556x","seen":"2026-12-26"}]},
@@ -123,5 +127,6 @@
 "tremen":{"pub":"Dargaud Benelux","vols":[{"n":2,"t":"","isbn":"9782505089360","y":2021,"c":"20220926","ark":"ark:/12148/cb471053072","seen":"2026-12-26"}]},
 "une-histoire-de-solidarites":{"pub":"Komics initiative","vols":[{"n":1,"t":"Les origines","isbn":"9782491374891","y":2024,"c":"20240308","ark":"ark:/12148/cb474340790","seen":"2026-12-26"},{"n":2,"t":"Les paradoxes","isbn":"9782491374976","y":2024,"c":"20260330","ark":"ark:/12148/cb487429566","seen":"2026-12-26"},{"n":3,"t":"Les pionniers","isbn":"9782386030086","y":2025,"c":"20260330","ark":"ark:/12148/cb48742963g","seen":"2026-12-26"}]},
 "vengeurs-la-couronne-du-serpent":{"pub":"Marvel France-Panini France","vols":[{"n":1,"t":"","isbn":"9782809422269","y":2012,"c":"20120116","ark":"ark:/12148/cb42582002f","seen":"2026-12-26"}]},
-"vous-etes-turlogh-le-rodeur":{"pub":"Delcourt","vols":[{"n":1,"t":"La Sphère du Nécromant","isbn":"9782906187085","y":1987,"c":"19880810","ark":"ark:/12148/cb34946255k","seen":"2026-12-26"}]}
+"vous-etes-turlogh-le-rodeur":{"pub":"Delcourt","vols":[{"n":1,"t":"La Sphère du Nécromant","isbn":"9782906187085","y":1987,"c":"19880810","ark":"ark:/12148/cb34946255k","seen":"2026-12-26"}]},
+"west-coast-avengers-les-meilleurs-de-l-ouest":{"pub":"Panini comics","vols":[{"n":1,"t":"","isbn":"9782809478228","y":2019,"c":"20191002","ark":"ark:/12148/cb45812581f"}]}
 }

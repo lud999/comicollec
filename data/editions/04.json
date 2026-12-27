@@ -10,7 +10,7 @@
 "jeux2filles-fr-avec-lilou-lea-lee":{"ed":{"1":[{"k":"ark:/12148/cb451192964","l":"Miss","p":"Jungle","y":[2016],"i":["9782822214629"]}]}},
 "king-spawn":{"ed":{"1":[{"k":"ark:/12148/cb471300843","l":"","p":"Delcourt","y":[2022],"i":["9782413049555"]},{"k":"ark:/12148/cb47133183r","l":"Édition spéciale","p":"Delcourt","y":[2022],"i":["9782413075295"]}]}},
 "l-epee-de-feu":{"ed":{"1":[{"k":"ark:/12148/cb420106687","l":"Soleil celtic","p":"Soleil","y":[2009],"i":["9782302005945"]}],"3":[{"k":"ark:/12148/cb424059155","l":"Soleil celtic","p":"Soleil","y":[2011],"i":["9782302015265"]}]}},
-"l-incal":{"ed":{"3":[{"k":"ark:/12148/cb35001486z","l":"J'ai lu","p":"J'ai lu","y":[1989],"i":["9782277331391"]}]},"lie":{"1":[["une-aventure-de-john-difool",1]],"2":[["une-aventure-de-john-difool",2]],"3":[["une-aventure-de-john-difool",3]],"4":[["une-aventure-de-john-difool",4]],"5":[["une-aventure-de-john-difool",5],["une-aventure-de-john-difool",6]],"6":[["une-aventure-de-john-difool",5],["une-aventure-de-john-difool",6]]}},
+"l-incal":{"lie":{"1":[["une-aventure-de-john-difool",1]],"2":[["une-aventure-de-john-difool",2]],"3":[["une-aventure-de-john-difool",3]],"4":[["une-aventure-de-john-difool",4]],"5":[["une-aventure-de-john-difool",5],["une-aventure-de-john-difool",6]],"6":[["une-aventure-de-john-difool",5],["une-aventure-de-john-difool",6]]}},
 "la-blanche-nef":{"ed":{"1":[{"k":"ark:/12148/cb486577426","l":"Fortunes de mer","p":"Glénat","y":[2025],"i":["9782344068328"]}]}},
 "la-fille-de-wolfland":{"ed":{"1":[{"k":"ark:/12148/cb34776663k","l":"Histoires fantastiques","p":"Dargaud","y":[1985],"i":["9782205028768"]}]}},
 "la-peche-sous-marine-avec-jean-baptiste-esclapez":{"ed":{"1":[{"k":"ark:/12148/cb34847561d","l":"Découvrir par la bande dessinée","p":"Glénat","y":[1980],"i":["2723401561"]}]}},
@@ -29,10 +29,12 @@
 "normandie-niemen":{"ed":{"1":[{"k":"ark:/12148/cb40108277q","l":"Biggles présente","p":"Miklo","y":[2005],"i":["9782930234595"]}],"2":[{"k":"ark:/12148/cb41248202z","l":"Airfiles","p":"Miklo","y":[2007],"i":["9782930234656"]}]}},
 "ocean-rush":{"ed":{"7":[{"k":"ark:/12148/cb485763919","l":"Large","p":"Akata","y":[2025],"i":["9782385691899"]}]}},
 "salome":{"ed":{"1":[{"k":"ark:/12148/cb400012577","l":"Dédales","p":"Les Humanoïdes associés","y":[2005],"i":["9782731616958"]}],"2":[{"k":"ark:/12148/cb40239175s","l":"Dédales","p":"Les Humanoïdes associés","y":[2006],"i":["9782731618044"]}]}},
-"sammy":{"ed":{"1":[{"k":"ark:/12148/cb35109511f","l":"","p":"Dupuis","y":[1973],"i":["9782800103228"],"t":"Bons vieux pour les gorilles et robots pour les gorilles"},{"k":"ark:/12148/cb35046218z","l":"J'ai lu BD","p":"J'ai lu","y":[1989],"i":["9782277331582"]}],"40":[{"k":"ark:/12148/cb434025500","l":"","p":"Dupuis","y":[2007,2008],"i":["9782800140483","9782800137827"]}]}},
+"sammy":{"ed":{"1":[{"k":"ark:/12148/cb35109511f","l":"","p":"Dupuis","y":[1973],"i":["9782800103228"],"t":"Bons vieux pour les gorilles et robots pour les gorilles"},{"k":"ark:/12148/cb349928737","l":"","p":"","y":[1988],"i":["9782731606232"]}],"40":[{"k":"ark:/12148/cb434025500","l":"","p":"Dupuis","y":[2007,2008],"i":["9782800140483","9782800137827"]}]}},
 "scott-snyder-presente-batman":{"ed":{"1":[{"k":"ark:/12148/cb48548985w","l":"DC signatures","p":"Urban comics","y":[2025],"i":["9791026824824"]}],"2":[{"k":"ark:/12148/cb487658411","l":"DC Signarures","p":"Urban Comics","y":[2025],"i":["9791026853831"]}]}},
 "shadowland":{"ed":{"1":[{"k":"ark:/12148/cb42497326h","l":"Marvel monster édition","p":"Panini comics","y":[2011],"i":["9782809419399"]}]}},
 "the-old-republic":{"ed":{"1":[{"k":"ark:/12148/cb42500607p","l":"Star wars","p":"Delcourt","y":[2011],"i":["9782756024165"]}],"2":[{"k":"ark:/12148/cb42594722p","l":"Star wars","p":"Delcourt","y":[2011],"i":["9782756027159"]}]}},
+"ultimatum":{"ed":{"1":[{"k":"ark:/12148/cb425068217","l":"Marvel deluxe","p":"Panini France","y":[2011],"i":["9782809419597"]},{"k":"ark:/12148/cb43588451b","l":"Marvel select","p":"Panini comics","y":[2013],"i":["9782809431087"]}]}},
 "une-aventure-d-alan-assad":{"ed":{"1":[{"k":"ark:/12148/cb34777539p","l":"Sang pour sang","p":"Les Humanoïdes associés","y":[1984],"i":["9782731603293"]}]}},
-"une-breve-histoire-de-l-avenir":{"ed":{"1":[{"k":"ark:/12148/cb41390510p","l":"Neopolis","p":"Delcourt","y":[2008],"i":["9782756013329"]}]}}
+"une-breve-histoire-de-l-avenir":{"ed":{"1":[{"k":"ark:/12148/cb41390510p","l":"Neopolis","p":"Delcourt","y":[2008],"i":["9782756013329"]}]}},
+"wolverine-vs-deadpool-le-loup-sort-du-bois":{"ed":{"1":[{"k":"ark:/12148/cb45444606c","l":"Marvel deluxe","p":"Panini comics","y":[2018],"i":["9782809467727"]}]}}
 }

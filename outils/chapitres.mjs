@@ -164,7 +164,7 @@ export async function ajouterChapitres(albums) {
     if (!f) console.log(`${k} : deux contenus différents, le premier est gardé (${tout[k]} / ${t})`)
     else if (f !== tout[k]) { tout[k] = f; n++ }
   }
-  await writeFile(FICHIER, '{"albums":{\n' + Object.keys(tout).sort().map(k => JSON.stringify(k) + ':' + JSON.stringify(tout[k])).join(',\n') + '\n}}\n')
+  await writeFile(FICHIER, '{"source":"Grand Comics Database (https://www.comics.org) et Wikipédia en français (https://fr.wikipedia.org)","licence":"CC BY-SA 4.0","albums":{\n' + Object.keys(tout).sort().map(k => JSON.stringify(k) + ':' + JSON.stringify(tout[k])).join(',\n') + '\n}}\n')
   return n
 }
 

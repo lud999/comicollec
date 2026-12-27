@@ -7,6 +7,7 @@
 "coeur-de-glace-pommepuy":{"ed":{"1":[{"k":"ark:/12148/cb423502314","l":"Long courrier","p":"Dargaud","y":[2011],"i":["9782205063547"]}]}},
 "cora":{"ed":{"1":[{"k":"ark:/12148/cb41428833t","l":"Colors","p":"Akiléos","y":[2008],"i":["9782355740220"]},{"k":"ark:/12148/cb434806106","l":"","p":"Akileos","y":[2011],"i":["9782355740916"]}]}},
 "daddy-cool":{"ed":{"1":[{"k":"ark:/12148/cb45365864k","l":"Tapas :-*","p":"Delcourt","y":[2017],"i":["9782756091846"]}]}},
+"dc-infinite-frontier":{"ed":{"1":[{"k":"ark:/12148/cb46956020z","l":"DC infinite","p":"Urban comics","y":[2022],"i":["9791026826163"]}]}},
 "dijon":{"ed":{"1":[{"k":"ark:/12148/cb47092994f","l":"L'histoire de France à travers l'histoire des villes","p":"Petit à petit","y":[2021],"i":["9782380460940"]}],"2":[{"k":"ark:/12148/cb47248268q","l":"L'histoire de France à travers l'histoire des villes","p":"Petit à petit","y":[2023],"i":["9782380461633"]}]}},
 "don-camillo-en-bd":{"ed":{"1":[{"k":"ark:/12148/cb43780345j","l":"Petit Pierre & Ieiazel","p":"Clair de lune","y":[2014],"i":["9782353255832"]}],"2":[{"k":"ark:/12148/cb437803775","l":"Don Camillo","p":"Clair de lune","y":[2014],"i":["9782353255849"]}]}},
 "don-juan":{"ed":{"2":[{"k":"ark:/12148/cb47471108v","l":"La sagesse des mythes","p":"Glénat","y":[2024],"i":["9782344054468"]}]}},
@@ -26,6 +27,7 @@
 "le-petit-dickie-illustre":{"ed":{"2":[{"k":"ark:/12148/cb469250621","l":"1000 feuilles","p":"Glénat","y":[2021],"i":["9782344050385"]}]}},
 "les-amants-d-herouville":{"ed":{"1":[{"k":"ark:/12148/cb46717743m","l":"Mirages","p":"Delcourt","y":[2021],"i":["9782413003472"]}]}},
 "les-ames-nomades":{"ed":{"1":[{"k":"ark:/12148/cb426193182","l":"Grand angle","p":"Bamboo éd","y":[2012],"i":["9782818908488"]}]}},
+"les-brumes-d-asceltis":{"ed":{"4":[{"k":"ark:/12148/cb42267326j","l":"","p":"Soleil","y":[2010,2012],"i":["9782302005938","9782302022683"]}]}},
 "les-carres":{"ed":{"1":[{"k":"ark:/12148/cb41245414s","l":"Turbulences","p":"Vents d'Ouest","y":[2008],"i":["9782749303796"]}],"2":[{"k":"ark:/12148/cb41463786r","l":"Turbulences","p":"Vents d'Ouest","y":[2009],"i":["9782749304434"]}],"3":[{"k":"ark:/12148/cb42263741k","l":"Turbulences","p":"Vents d'Ouest","y":[2010],"i":["9782749305219"]}]}},
 "les-deux-du-balcon":{"ed":{"1":[{"k":"ark:/12148/cb348372423","l":"","p":"","y":[1985],"i":["2203338075"]},{"k":"ark:/12148/cb42612430h","l":"1000 feuilles","p":"Glénat","y":[2011],"i":["9782723477659"]}]}},
 "les-nouvelles-aventures-de-peter-pan":{"ed":{"1":[{"k":"ark:/12148/cb43496385x","l":"Kids","p":"Jungle","y":[2015],"i":["9782822202763"]}]}},
@@ -41,5 +43,6 @@
 "slender-fungus":{"ed":{"1":[{"k":"ark:/12148/cb390431682","l":"Grafica","p":"Glénat","y":[2003],"i":["2723441008"]}],"2":[{"k":"ark:/12148/cb40000725r","l":"Grafica","p":"Glénat","y":[2005],"i":["9782723444958"]}]}},
 "starseeds":{"ed":{"1":[{"k":"ark:/12148/cb46835637h","l":"Komics initiative présente","p":"Komics initiative","y":[2021],"i":["9782491374211"]}]}},
 "the-defenders-busiek":{"ed":{"1":[{"k":"ark:/12148/cb39005733q","l":"Marvel monster édition","p":"Marvel France","y":[2002],"i":["2845381484"]}]}},
-"un-drole-d-ange-gardien":{"ed":{"7":[{"k":"ark:/12148/cb41189447c","l":"","p":"Delcourt jeunesse","y":[2007],"i":["9782756009391"]},{"k":"ark:/12148/cb43400009p","l":"Jeunesse","p":"Delcourt","y":[2008],"i":["9782756009391"]}]}}
+"un-drole-d-ange-gardien":{"ed":{"7":[{"k":"ark:/12148/cb41189447c","l":"","p":"Delcourt jeunesse","y":[2007],"i":["9782756009391"]},{"k":"ark:/12148/cb43400009p","l":"Jeunesse","p":"Delcourt","y":[2008],"i":["9782756009391"]}]}},
+"x-men-pixie-contre-attaque":{"ed":{"1":[{"k":"ark:/12148/cb43538128z","l":"100 % Marvel","p":"Panini comics","y":[2013],"i":["9782809428483"]}]}}
 }

@@ -7,6 +7,7 @@
 "asgard":{"pub":"Dargaud Bénélux","vols":[{"n":1,"t":"Pied-de-fer","isbn":"9782505013822","y":2012,"c":"20120420","ark":"ark:/12148/cb42651058c","seen":"2026-12-26"},{"n":2,"t":"Le serpent-monde","isbn":"9782505016694","y":2013,"c":"20130124","ark":"ark:/12148/cb435217219","seen":"2026-12-26"}]},
 "azad":{"pub":"YIL","vols":[{"n":1,"t":"Tu ne fuieras [sic] point","isbn":"9782374161136","y":2016,"c":"20161226","ark":"ark:/12148/cb451820710","seen":"2026-12-26"},{"n":2,"t":"Tu aimeras ton prochain","isbn":"9782374164915","y":2021,"c":"20211013","ark":"ark:/12148/cb46890890j","seen":"2026-12-26"}]},
 "bankiz":{"pub":"Café Creed","vols":[{"n":1,"t":"L'invasion","isbn":"2844930158","y":1999,"c":"20000502","ark":"ark:/12148/cb37100707v","seen":"2026-12-26"},{"n":2,"t":"Contre-attaque","isbn":"2844930247","y":2001,"c":"20010319","ark":"ark:/12148/cb37217331p","seen":"2026-12-26"},{"n":3,"t":"Globo-Ville","isbn":"2844930255","y":2001,"c":"20010319","ark":"ark:/12148/cb37217333c","seen":"2026-12-26"},{"n":4,"t":"Embrouilles à Blédiland","isbn":"284493031X","y":2002,"c":"20021206","ark":"ark:/12148/cb38924217p","seen":"2026-12-26"}]},
+"batman-rebirth-l-integrale-tome-1":{"pub":"Urban comics","vols":[{"n":1,"t":"","isbn":"9791026822134","y":2022,"c":"20221014","ark":"ark:/12148/cb47119481x"}]},
 "big-twin":{"pub":"Soleil","vols":[{"n":1,"t":"","isbn":"2877646378","y":1997,"c":"19970828","ark":"ark:/12148/cb36177799b","seen":"2026-12-26"}]},
 "bissette-elu-depute":{"pub":"Caraïbéditions","vols":[{"n":1,"t":"","isbn":"9782373111989","y":2016,"c":"20170620","ark":"ark:/12148/cb452953759","seen":"2026-12-26"}]},
 "blanche-jamar":{"pub":"Casterman","vols":[{"n":1,"t":"Donuts","isbn":"9782203356757","y":2002,"c":"20020627","ark":"ark:/12148/cb38844298r","seen":"2026-12-26"}]},
@@ -26,6 +27,7 @@
 "furioso":{"pub":"Drakoo","vols":[{"n":1,"t":"Garalt est revenu","isbn":"9782490735679","y":2022,"c":"20220408","ark":"ark:/12148/cb47004593m","seen":"2026-12-26"},{"n":2,"t":"L'outre-monde","isbn":"9782382330937","y":2023,"c":"20230404","ark":"ark:/12148/cb472206016","seen":"2026-12-26"}]},
 "geante":{"pub":"Éd. Cornélius","vols":[{"n":1,"t":"","isbn":"9782360810604","y":2013,"c":"20130618","ark":"ark:/12148/cb43614981d","seen":"2026-12-26"}]},
 "generation-basket":{"pub":"Glénat","vols":[{"n":3,"t":"Lobotomie adolescente","isbn":"2723429334","y":1999,"c":"20140819","ark":"ark:/12148/cb43416824f","seen":"2026-12-26"}]},
+"giant-size-x-men-seconde-genese":{"pub":"Panini comics","vols":[{"n":1,"t":"","isbn":"9782809495805","y":2021,"c":"20210308","ark":"ark:/12148/cb46719997k"}]},
 "grand-nord":{"pub":"Mosquito","vols":[{"n":1,"t":"","isbn":"9782352833031","y":2016,"c":"20160127","ark":"ark:/12148/cb444945854","seen":"2026-12-26"}]},
 "guide-de-debrouille-de-l-etudiant":{"pub":"First éditions","vols":[{"n":1,"t":"","isbn":"9782412033333","y":2019,"c":"20210609","ark":"ark:/12148/cb46811342w","seen":"2026-12-26"}]},
 "gwenpool":{"pub":"Panini comics","vols":[{"n":1,"t":"La guilde des bras cassés","isbn":"9782809479164","y":2019,"c":"20190826","ark":"ark:/12148/cb45790701h","seen":"2026-12-26"}]},
@@ -110,6 +112,8 @@
 "un-gentil-orc-sauvage":{"pub":"Éditions Delcourt","vols":[{"n":1,"t":"","isbn":"9782413010937","y":2018,"c":"20180912","ark":"ark:/12148/cb455758137","seen":"2026-12-26"}]},
 "une-annee-sans-cthulhu":{"pub":"Dargaud","vols":[{"n":1,"t":"","isbn":"9782205077445","y":2019,"c":"20200130","ark":"ark:/12148/cb46510585z","seen":"2026-12-26"}]},
 "vaches-maigres":{"pub":"Éditions FLBLB","vols":[{"n":1,"t":"","isbn":"9782357611757","y":2019,"c":"20191108","ark":"ark:/12148/cb458378451","seen":"2026-12-26"}]},
+"venom-mortelle-protection":{"pub":"Panini comics","vols":[{"n":1,"t":"","isbn":"9782809473384","y":2018,"c":"20180917","ark":"ark:/12148/cb45579324g"}]},
 "voyages-en-amertume":{"pub":"Éd. Vents d'Ouest","vols":[{"n":1,"t":"La perle de Marka","isbn":"2869671709","y":1992,"c":"19940803","ark":"ark:/12148/cb35704970w","seen":"2026-12-26"}]},
-"wolverine-black-cat":{"pub":"Panini comics","vols":[{"n":1,"t":"","isbn":"9782809423297","y":2012,"c":"20120322","ark":"ark:/12148/cb426297934","seen":"2026-12-26"}]}
+"wolverine-black-cat":{"pub":"Panini comics","vols":[{"n":1,"t":"","isbn":"9782809423297","y":2012,"c":"20120322","ark":"ark:/12148/cb426297934","seen":"2026-12-26"}]},
+"x-men-92-lilapalooza":{"pub":"Panini France","vols":[{"n":1,"t":"","isbn":"9791039120067","y":2023,"c":"20231102","ark":"ark:/12148/cb47356941h"}]}
 }

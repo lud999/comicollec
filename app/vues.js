@@ -181,6 +181,7 @@ function details(i, x, index) {
   const out = []
   if (has(i, x.n) && mes.length) out.push(`<small>${mes.length > 1 ? 'Tes éditions' : 'Ton édition'} : ${mes.map(e => esc(nomEdition(e))).join(' ; ')}</small>`)
   if (c.texte) out.push(`<small>Contient ${esc(resume(chapitres(c.texte)))}</small>`)
+  if (c.choisir) out.push(`<small>${has(i, x.n) ? 'Indique ton édition' : 'Choisis une édition'} pour connaître ses chapitres.</small>`)
   out.push(doublon(i, x.n, index))
   const boutons = []
   if (eds.length > 1) boutons.push(btn('ouvrir', 'ed|' + k, plural(eds.length, 'édition'), `class="plain" aria-expanded="${S.ouvert === 'ed|' + k}"`))

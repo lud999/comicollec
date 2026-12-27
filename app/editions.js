@@ -49,9 +49,11 @@ export function filtrer(i, liste) {
 export function contenu(i, n) {
   const main = D.own[i]?.ch?.[n]
   if (main) return { texte: main, main: true }
-  const l = choisies(i, n), v = tous(i).find(x => x.n === n)
-  const textes = [...new Set((l.length ? l.map(e => e.k) : [v?.ark]).map(k => CONTENUS[k]).filter(Boolean))]
-  return { texte: textes.join(' ; '), main: false }
+  const l = choisies(i, n), toutes = editions(i, n), v = tous(i).find(x => x.n === n)
+  if (l.length) return { texte: [...new Set(l.map(e => CONTENUS[e.k]).filter(Boolean))].join(' ; '), main: false }
+  // Des éditions aux titres différents n'ont pas le même contenu : il faut savoir laquelle c'est.
+  if (toutes.some(e => e.t)) return { texte: '', main: false, choisir: toutes.some(e => CONTENUS[e.k]) }
+  return { texte: [v?.ark, ...toutes.filter(e => !LOT.test(e.l)).map(e => e.k)].map(k => CONTENUS[k]).find(Boolean) || '', main: false }
 }
 
 /* Tous les albums possédés dont on connaît les chapitres. */
