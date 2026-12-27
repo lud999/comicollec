@@ -2,7 +2,7 @@
    La mise en ligne remplace __VERSION__ : une nouvelle version de l'appli sert à l'ouverture suivante. */
 const VERSION = '__VERSION__', APPLI = 'appli-' + VERSION, DONNEES = 'donnees', COUVERTURES = 'couvertures'
 const FICHIERS = ['./', 'bnf.js', 'manifest.webmanifest', 'icones/icone-192.png', 'app/style.css',
-  'app/main.js', 'app/base.js', 'app/etat.js', 'app/vues.js', 'app/synchro.js', 'app/editions.js', 'app/doublons.js', 'app/couvertures.js', 'app/collection.js', 'app/compte.js', 'app/config.js',
+  'app/main.js', 'app/base.js', 'app/etat.js', 'app/vues.js', 'app/synchro.js', 'app/editions.js', 'app/lecture.js', 'app/doublons.js', 'app/couvertures.js', 'app/collection.js', 'app/compte.js', 'app/config.js',
   'app/polices/figtree-latin-wght-normal.woff2', 'app/polices/figtree-latin-ext-wght-normal.woff2']
 
 addEventListener('install', e => e.waitUntil((async () => {

@@ -1,15 +1,29 @@
 /* Ce que montre chaque écran. Seul l'écran affiché est dessiné, et seules les parties qui changent sont remplacées. */
 import { $, color, day, esc, fr, iso, norm, plural, today } from './base.js'
 import { poser } from './couvertures.js'
-import { D, S, followed, has, ready, vols } from './etat.js'
-import { annees, chapitres, choisies, contenu, deja, editions, groupes, nomEdition, possedes, resume, suivie } from './editions.js'
+import { D, S, followed, has, lusAilleurs, ready, suit, tous, vols } from './etat.js'
+import { aCocher, annees, chapitres, choisies, contenu, deja, editions, groupes, nomEdition, possedes, resume, suivie } from './editions.js'
+import { lusDe, reperes } from './lecture.js'
 
 const btn = (a, k, t, x = '') => `<button data-a="${a}" data-k="${esc(k)}" ${x}>${t}</button>`
 const link = i => `<h3><a href="#s-${esc(i)}">${esc(D.series[i].name)}</a></h3>`
 const board = (kind, title, tag, inside) => `<div class="board ${kind}">${title ? `<h2>${title}</h2>` : ''}<${tag}>${inside}</${tag}></div>`
 
+/* Où en est la lecture d'un tome commencé : { lus, total }, ou null. */
+function progres(i, n) {
+  if (has(i, n, 'read') || !D.own[i]?.lus?.[n]) return null
+  const rep = reperes(aCocher(i, n)), lus = lusDe(D.own[i], n, rep).length
+  return lus ? { lus, total: rep.length } : null
+}
+/* La pastille de lecture posée sur une couverture. */
+function pastille(i, n) {
+  const p = progres(i, n), t = has(i, n, 'read') ? 'Lu' : p ? p.lus + '/' + p.total : ''
+  return t && `<em class="lu">${t}</em>`
+}
+const ditLu = (i, n) => { const p = progres(i, n); return has(i, n, 'read') ? ', lu' : p ? `, ${plural(p.lus, 'chapitre lu', 'chapitres lus')} sur ${p.total}` : '' }
+
 /* La place d'une couverture : un dos dessiné, que couvertures.js recouvre s'il trouve l'image. n vide : le premier tome. */
-const couv = (i, n, texte = D.series[i].name) => `<span class="couv" data-v="${esc(i)}|${n || ''}" style="--c:${color(i)}" aria-hidden="true"><i>${esc(texte)}</i>${n && !D.series[i].one ? `<b>${n}</b>` : ''}</span>`
+const couv = (i, n, texte = D.series[i].name) => `<span class="couv" data-v="${esc(i)}|${n || ''}" style="--c:${color(i)}" aria-hidden="true"><i>${esc(texte)}</i>${n && !D.series[i].one ? `<b>${n}</b>` : ''}${n ? pastille(i, n) : ''}</span>`
 
 /* Remplace le contenu d'un élément s'il a changé. */
 const dernier = new Map()
@@ -55,7 +69,7 @@ const prochaine = i => Object.values(D.out).filter(o => o.s === i && !has(i, o.n
 function ligneSerie(i) {
   const v = vols(i), got = v.filter(x => has(i, x.n)).length, missing = v.length - got, o = prochaine(i)
   const state = !v.length ? (S.busy.has(i) ? 'Recherche…' : 'En attente') : missing ? plural(missing, 'manquant') : 'À jour'
-  const books = v.map(x => btn('has', i + '|' + x.n, couv(i, x.n, x.t || D.series[i].name), `aria-pressed="${has(i, x.n)}" aria-label="Tome ${x.n}${x.t ? ', ' + esc(x.t) : ''}"`)).join('')
+  const books = v.map(x => btn('has', i + '|' + x.n, couv(i, x.n, x.t || D.series[i].name), `aria-pressed="${has(i, x.n)}" aria-label="Tome ${x.n}${x.t ? ', ' + esc(x.t) : ''}${ditLu(i, x.n)}"`)).join('')
   return `<article class="serie" style="--c:${color(i)}"><div class="line">${link(i)}
     <span class="pill ${!v.length ? '' : missing ? 'mid' : 'ok'}">${state}</span>
     <div class="prog"><span class="bar"><b style="width:${v.length ? got / v.length * 100 : 0}%"></b></span>${got} sur ${v.length}</div>
@@ -63,7 +77,10 @@ function ligneSerie(i) {
     <div class="books">${books}</div></article>`
 }
 
-const dos = i => `<button data-a="has" data-k="${esc(i)}|1" aria-pressed="${has(i, 1)}" aria-label="${esc(D.series[i].name)}">${couv(i, 1)}</button>`
+const dos = i => `<button data-a="has" data-k="${esc(i)}|1" aria-pressed="${has(i, 1)}" aria-label="${esc(D.series[i].name)}${ditLu(i, 1)}">${couv(i, 1)}</button>`
+
+/* Les tomes lus d'une série qu'on ne suit pas : toucher une couverture ouvre la fiche. */
+const lusSeuls = i => tous(i).filter(x => has(i, x.n, 'read') || progres(i, x.n)).map(x => `<a href="#s-${esc(i)}" aria-label="${esc(D.series[i].name)}${D.series[i].one ? '' : ' ' + x.n}${ditLu(i, x.n)}">${couv(i, x.n, D.series[i].name)}</a>`).join('')
 
 function etagere(ids) {
   const q = norm($('qshelf').value)
@@ -74,13 +91,15 @@ function etagere(ids) {
     : '<p>Aucune série suivie ne porte ce nom.</p>'
   const parts = new Map(many.map(i => [i, ligneSerie(i)]))
   for (const i of one) parts.set(i, dos(i))
+  const lus = ready() ? lusAilleurs().filter(i => norm(D.series[i].name).includes(q)).map(lusSeuls).join('') : ''
+  if (lus) parts.set('*lus', board('lus', 'Lus, pas dans ma collection', 'div', `<article class="serie"><div class="books">${lus}</div></article>`))
   rendreListe('shelf', parts, place => {
     const kinds = [['bd', 'BD franco-belge'], ['comics', 'Comics en VF']].map(([k, title]) => {
       const l = many.filter(i => (D.series[i].kind || 'bd') === k)
       return l.length ? board(k, title, 'div', l.map(place).join('')) : ''
     }).join('')
     const solo = one.length ? board('one', 'Histoires complètes', 'div', `<article class="serie"><div class="books">${one.map(place).join('')}</div></article>`) : ''
-    return kinds + solo || vide
+    return (kinds + solo || vide) + (lus ? place('*lus') : '')
   })
 }
 
@@ -164,7 +183,7 @@ export function catalogue() {
   const row = i => {
     const s = all[i], n = num(i)
     const about = [s.one ? 'Histoire complète' : S.busy.has(i) ? attente(i) : n ? plural(n, 'tome paru', 'tomes parus') : attente(i), s.kind === 'comics' ? 'comics' : 'BD', s.hint && esc(s.hint)].filter(Boolean).join(', ')
-    const act = s.one ? btn('has', i + '|1', "Je l'ai", `aria-pressed="${has(i, 1)}"`) : D.own[i] ? btn('unfollow', i, 'Suivie', 'aria-pressed="true"') : btn('follow', i, 'Suivre')
+    const act = s.one ? btn('has', i + '|1', "Je l'ai", `aria-pressed="${has(i, 1)}"`) : suit(i) ? btn('unfollow', i, 'Suivie', 'aria-pressed="true"') : btn('follow', i, 'Suivre')
     return `<li class="row">${couv(i, '')}<div>${link(i)}<small>${about}</small></div><div class="acts">${act}</div></li>`
   }
   rendre('cat', (l.length ? board('', '', 'ul', l.slice(0, S.shown).map(row).join('')) : '') + (l.length > S.shown ? btn('more', '', 'Afficher plus', 'class="more"') : ''))
@@ -180,9 +199,20 @@ function choixEdition(i) {
   return `<label class="find">Mon édition<select data-c="suit" data-k="${esc(i)}"><option value="">Toutes les éditions</option>${g.map(x => `<option value="${esc(x.nom)}"${x.nom === s ? ' selected' : ''}>${esc(x.nom)} (${plural(x.nums.length, 'tome')})</option>`).join('')}</select></label>`
 }
 
+/* Les chapitres d'un tome, à cocher un par un, rangés par série américaine. */
+function chapitresLus(k, liste, rep, lus) {
+  const groupes = new Map()
+  liste.forEach((c, m) => {
+    const nom = c.nom + (c.an ? ` (${c.an})` : c.vol ? ` vol. ${c.vol}` : ''), titre = c.cle && c.n ? nom : ''
+    if (!groupes.has(titre)) groupes.set(titre, [])
+    groupes.get(titre).push(`<li>${btn('chap', k + '|' + m, esc(titre ? '#' + c.n : c.n || nom), `aria-pressed="${lus.includes(rep[m])}" aria-label="${esc(nom + (c.n && ' ' + c.n))}, lu"`)}</li>`)
+  })
+  return `<div class="chaps"><p class="soft">Touche les chapitres que tu as lus.</p>${[...groupes].map(([t, l]) => `${t ? `<p>${esc(t)}</p>` : ''}<ul class="eds">${l.join('')}</ul>`).join('')}</div>`
+}
+
 /* Ce qui distingue un album : ses éditions et, pour un comics, ses chapitres. */
 function details(i, x, index) {
-  const s = D.series[i], k = i + '|' + x.n, eds = editions(i, x.n), mes = choisies(i, x.n), c = contenu(i, x.n)
+  const s = D.series[i], k = i + '|' + x.n, eds = editions(i, x.n), mes = choisies(i, x.n), c = contenu(i, x.n), liste = aCocher(i, x.n), rep = reperes(liste), lus = lusDe(D.own[i], x.n, rep)
   const out = []
   if (has(i, x.n) && mes.length) out.push(`<small>${mes.length > 1 ? 'Tes éditions' : 'Ton édition'} : ${mes.map(e => esc(nomEdition(e))).join(' ; ')}</small>`)
   if (c.texte) out.push(`<small>Contient ${esc(resume(chapitres(c.texte)))}</small>`)
@@ -190,15 +220,17 @@ function details(i, x, index) {
   out.push(doublon(i, x.n, index))
   const boutons = []
   if (eds.length > 1) boutons.push(btn('ouvrir', 'ed|' + k, plural(eds.length, 'édition'), `class="plain" aria-expanded="${S.ouvert === 'ed|' + k}"`))
-  if (s.kind === 'comics') boutons.push(btn('ouvrir', 'ch|' + k, c.texte ? 'Corriger les chapitres' : 'Noter les chapitres', `class="plain" aria-expanded="${S.ouvert === 'ch|' + k}"`))
+  if (liste.length > 1) boutons.unshift(btn('ouvrir', 'lu|' + k, lus.length ? `${plural(lus.length, 'chapitre lu', 'chapitres lus')} sur ${liste.length}` : 'Cocher les chapitres lus', `class="plain" aria-expanded="${S.ouvert === 'lu|' + k}"`))
+  if (s.kind === 'comics') boutons.push(btn('ouvrir', 'ch|' + k, c.texte || D.own[i]?.nb?.[x.n] ? 'Corriger les chapitres' : 'Noter les chapitres', `class="plain" aria-expanded="${S.ouvert === 'ch|' + k}"`))
   if (boutons.length) out.push(`<div class="acts plus">${boutons.join('')}</div>`)
+  if (S.ouvert === 'lu|' + k && liste.length > 1) out.push(chapitresLus(k, liste, rep, lus))
   if (S.ouvert === 'ed|' + k) out.push(`<p class="soft">Touche celles que tu as.</p><ul class="eds">${eds.map((e, m) => `<li><button data-a="ed" data-k="${esc(k)}|${m}" aria-pressed="${has(i, x.n) && mes.some(y => y.k === e.k)}">${esc(nomEdition(e))}${e.t ? `, « ${esc(e.t)} »` : ''} <small>${esc([e.l && e.p, annees(e)].filter(Boolean).join(', '))}</small></button></li>`).join('')}</ul>`)
-  if (S.ouvert === 'ch|' + k) out.push(`<form data-f="ch" data-k="${esc(k)}"><label>Chapitres, comme écrits dans l'album<input name="ch" maxlength="600" value="${esc(c.texte)}" placeholder="Batman (2011) #1-7, Annual #1"></label><button class="go">Enregistrer</button></form>`)
+  if (S.ouvert === 'ch|' + k) out.push(`<form data-f="ch" data-k="${esc(k)}"><label>Chapitres écrits dans l'album, ou seulement leur nombre<input name="ch" maxlength="600" value="${esc(!c.main && D.own[i]?.nb?.[x.n] || c.texte)}" placeholder="Batman (2011) #1-7, ou 7"></label><button class="go">Enregistrer</button></form>`)
   return out.join('')
 }
 
 function ficheSerie(i) {
-  const s = D.series[i], v = vols(i), mine = !!D.own[i], index = possedes()
+  const s = D.series[i], v = vols(i), mine = suit(i), index = possedes()
   const about = !s.vols ? 'Chargement des tomes…' : !s.synced ? attente(i)
     : `${s.hint ? esc(s.hint) + ', ' : ''}${s.one ? 'histoire complète' : plural(v.length, 'tome paru', 'tomes parus')}, catalogue du ${esc(fr(s.synced, { day: 'numeric', month: 'long' }))}`
   const act = mine
@@ -214,7 +246,7 @@ function serie() {
   const i = S.cur
   if (!D.series[i]) return
   rendre('one', ficheSerie(i))
-  rendre('oneend', (D.own[i] ? btn('unfollow', i, 'Ne plus suivre cette série', 'class="plain"') : '') + (S.db && !S.db.base[i] ? btn('drop', i, 'Retirer du catalogue', 'class="plain"') : ''))
+  rendre('oneend', (suit(i) ? btn('unfollow', i, 'Ne plus suivre cette série', 'class="plain"') : '') + (S.db && !S.db.base[i] ? btn('drop', i, 'Retirer du catalogue', 'class="plain"') : ''))
 }
 
 const VUES = { etagere, acheter, sorties, catalogue, serie }

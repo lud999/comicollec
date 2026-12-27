@@ -3,6 +3,7 @@
    et ch { n° : texte } (chapitres saisis à la main). */
 import { chapitres, comparer, indexer, resume } from './doublons.js'
 import { D, S, followed, has, tous } from './etat.js'
+import { numerotes } from './lecture.js'
 
 /* Remplis par etat.js : EDITIONS[série] = { ed, lie }, CONTENUS[fiche BnF] = texte. */
 export const EDITIONS = {}, CONTENUS = {}
@@ -56,6 +57,12 @@ export function contenu(i, n) {
   // Des éditions aux titres différents n'ont pas le même contenu : il faut savoir laquelle c'est.
   if (toutes.some(e => e.t)) return { texte: '', main: false, choisir: toutes.some(e => CONTENUS[e.k]) }
   return { texte: [v?.ark, ...toutes.filter(e => !LOT.test(e.l)).map(e => e.k)].map(k => CONTENUS[k]).find(Boolean) || '', main: false }
+}
+
+/* Les chapitres à cocher d'un tome : la liste saisie, sinon leur nombre saisi, sinon la liste connue. */
+export function aCocher(i, n) {
+  const c = contenu(i, n), nb = D.own[i]?.nb?.[n]
+  return !c.main && nb ? numerotes(nb) : chapitres(c.texte)
 }
 
 /* Tous les albums possédés dont on connaît les chapitres. */

@@ -110,3 +110,9 @@ ul{list-style:none;margin:0;padding:0}
 .books button[aria-pressed=false] .couv.vue i{visibility:hidden}
 .row>.couv{align-self:flex-start}
 .row>.couv+div{flex-basis:150px}
+/* Lecture : pastille sur les couvertures, chapitres à cocher. */
+.couv .lu{position:absolute;z-index:1;bottom:0;left:0;padding:3px 6px;font:800 12px/1.2 Figtree,sans-serif;border-radius:0 6px 0 4px;background:var(--ok);color:#0a2b1c}
+.board.lus{--g:#1f9d63}
+.books a{flex:none;border-radius:4px;text-decoration:none}
+.chaps p{margin:8px 0 6px;font-size:14px;font-weight:600}
+.chaps .eds button{min-width:48px;text-align:center}

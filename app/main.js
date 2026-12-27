@@ -1,12 +1,13 @@
 /* Démarrage de l'appli, boutons et formulaires. */
 import { readPart, valid } from './collection.js'
 import { $, fr, norm, say, today, warn } from './base.js'
-import { D, S, catalogue as lireCatalogue, change, followed, has, load, lookup, openStore, put, ready, replaceAll, toggle, vols } from './etat.js'
+import { D, S, catalogue as lireCatalogue, change, has, load, lookup, openStore, put, ready, replaceAll, toggle, vols } from './etat.js'
 import { ECRANS, catalogue, draw } from './vues.js'
-import { chapitres, choisies, editions, nomEdition } from './editions.js'
+import { aCocher, chapitres, choisies, editions, nomEdition } from './editions.js'
+import { VIDE, cocher, garder, nombre, oublier, reperes } from './lecture.js'
 import { bientot, brancher, synchro } from './synchro.js'
 
-const VIDE = () => ({ has: [], read: [], extra: [] }), croissant = (a, b) => a - b
+const croissant = (a, b) => a - b
 let editing = null
 
 /* Une action par valeur de data-a. i : série (ou sortie), n : tome, o : ce qu'on possède de la série. */
@@ -26,9 +27,19 @@ const ACTIONS = {
   },
   has: (i, n) => toggle(i, n, 'has'),
   read: (i, n) => toggle(i, n, 'read'),
+  /* Coche un chapitre lu ; k finit par son rang dans la liste. */
+  chap(i, n, o, k) {
+    const liste = aCocher(i, n), rep = reperes(liste), c = liste[+k.split('|')[2]], r = rep[+k.split('|')[2]]
+    if (!c) return
+    const avant = o || { ...VIDE(), hors: true }, apres = cocher(avant, n, rep, r)
+    change('own/' + i, apres, apres.read.includes(n) ? `${D.series[i].name}${D.series[i].one ? '' : ' ' + n} : lu en entier` : `${c.nom}${c.n && (c.cle ? ' #' : ' ') + c.n} : ${apres.lus?.[n]?.includes(r) ? 'lu' : 'non lu'}`)
+  },
   more() { S.shown += 60; catalogue() },
-  follow(i) { change('own/' + i, VIDE(), D.series[i].name + ' est sur ton étagère'); load(i).then(draw) },
-  unfollow: i => change('own/' + i, null, D.series[i].name + " n'est plus suivie"),
+  follow(i, n, o) { const { hors, ...w } = o || VIDE(); change('own/' + i, w, D.series[i].name + ' est sur ton étagère'); load(i).then(draw) },
+  unfollow(i, n, o) {
+    const reste = garder(o)
+    change('own/' + i, reste, D.series[i].name + " n'est plus suivie" + (reste?.read.length || reste?.lus ? ', tes lectures restent notées' : ''))
+  },
   all(i, n, o) {
     const v = vols(i).map(x => x.n), full = v.every(x => has(i, x))
     change('own/' + i, { ...o, has: full ? [] : v }, full ? 'Tomes décochés' : 'Tous les tomes sont cochés')
@@ -40,7 +51,7 @@ const ACTIONS = {
     if (o) put('own/' + i, null)
     say(s.name + ' est retirée du catalogue', () => { put('series/' + i, s); if (o) put('own/' + i, o) })
   },
-  rmvol: (i, n, o) => change('own/' + i, { ...o, extra: (o.extra || []).filter(x => x.n !== n), has: o.has.filter(x => x !== n), read: (o.read || []).filter(x => x !== n) }, 'Tome ' + n + ' supprimé'),
+  rmvol: (i, n, o) => change('own/' + i, { ...oublier(o, n), extra: (o.extra || []).filter(x => x.n !== n), has: o.has.filter(x => x !== n) }, 'Tome ' + n + ' supprimé'),
   rmout: k => change('out/' + k, null, 'Sortie supprimée'),
   mod(k) {
     const x = D.out[k]
@@ -74,15 +85,17 @@ document.addEventListener('change', e => {
   change('own/' + i, nom ? { ...o, suit: nom } : o, nom ? `Tu suis l'édition ${nom}` : 'Toutes les éditions sont affichées')
 })
 
-/* Les chapitres notés à la main. */
+/* Les chapitres notés à la main : leur liste, ou seulement leur nombre. */
 document.addEventListener('submit', e => {
   const f = e.target.closest('[data-f=ch]')
   if (!f) return
   e.preventDefault()
-  const [i, n] = f.dataset.k.split('|'), t = f.elements.ch.value.trim(), o = D.own[i] || VIDE(), ch = { ...o.ch }, m = chapitres(t).length
-  if (t) ch[n] = t; else delete ch[n]
-  S.ouvert = ''
-  change('own/' + i, { ...o, ch }, t ? `${m} ${m > 1 ? 'chapitres notés' : 'chapitre noté'}` : 'Chapitres effacés')
+  const [i, n] = f.dataset.k.split('|'), t = f.elements.ch.value.trim(), o = D.own[i] || { ...VIDE(), hors: true }, ch = { ...o.ch }, nb = { ...o.nb }, x = nombre(t), m = x || chapitres(t).length
+  delete ch[n]
+  delete nb[n]
+  if (x) nb[n] = x; else if (t) ch[n] = t
+  S.ouvert = m > 1 ? 'lu|' + i + '|' + n : ''
+  change('own/' + i, { ...o, ch, nb }, t ? `${m} ${m > 1 ? 'chapitres notés' : 'chapitre noté'}` : 'Chapitres effacés')
 })
 
 const formulaire = (id, f) => { $(id).onsubmit = e => { e.preventDefault(); if (!ready()) return say('Ta collection se charge encore.'); f(e.target) } }
@@ -166,7 +179,7 @@ addEventListener('storage', e => {
   const d = readPart(localStorage, part)
   if (!d) return
   D[part] = S.db.mine[part] = d
-  Promise.all(followed().map(load)).then(draw)
+  Promise.all(Object.keys(D.own).map(i => load(i))).then(draw)
 })
 
 /* ---------- Démarrage ---------- */
