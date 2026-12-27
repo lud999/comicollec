@@ -16,6 +16,7 @@ Une appli pour suivre sa collection de BD franco-belges et de comics en version 
 - `outils/series.mjs` range les fiches de la BnF en séries. Il écarte les mangas, les intégrales et les coffrets.
 - `outils/grandes-series.mjs` donne l'ordre des albums d'Astérix et de Tintin, souvent sans numéro à la BnF.
 - `outils/editions.mjs` range les éditions de chaque tome dans `data/editions/`, et relie les albums qui racontent la même histoire. `app/editions.js` s'en sert dans la fiche d'une série.
+- `outils/notices.mjs` remet d’aplomb les fiches récentes de Panini (omnibus, numéro dans le titre) et reconnaît les comics que la BnF ne classe pas.
 - `outils/chapitres.mjs` et `outils/gcd.mjs` lisent sur Wikipédia et dans Grand Comics Database les chapitres américains contenus dans les comics, et les rangent dans `data/chapitres.json`. `app/doublons.js` compare ces listes pour signaler les chapitres déjà possédés.
 - Chaque nuit, `.github/workflows/maj.yml` lit les nouvelles fiches des éditeurs de BD et de comics, complète le catalogue et remet l'appli en ligne.
 - Une série absente du catalogue peut être ajoutée dans l'appli. Elle est cherchée aussitôt, depuis le navigateur.

@@ -8,7 +8,8 @@
 "escape-this":{"ed":{"1":[{"k":"ark:/12148/cb454812605","l":"Flesh & bones","p":"Glénat","y":[2018],"i":["9782344016596"]}]}},
 "fantastic-four-la-chose":{"ed":{"1":[{"k":"ark:/12148/cb48579742x","l":"Édition spéciale exclusivité FNAC","p":"Panini comics","y":[2025],"i":["9791039140652"]}]}},
 "francoise-manuela-les-autres":{"ed":{"1":[{"k":"ark:/12148/cb45214601p","l":"Les strips de la Matinale du \"Monde\"","p":"Glénat","y":[2017],"i":["9782344020968"]}]}},
-"harley-quinn-birds-of-prey":{"ed":{"1":[{"k":"ark:/12148/cb46839028v","l":"DC Black label","p":"Urban comics","y":[2020],"i":["9791026820758"]}]}},
+"harley-quinn-birds-of-prey":{"ed":{"1":[{"k":"ark:/12148/cb46839028v","l":"DC black label","p":"Urban comics","y":[2020],"i":["9791026820758"]}]}},
+"hercule-par-kalan":{"ed":{"1":[{"k":"ark:/12148/cb488316710","l":"Disney","p":"Panini France","y":[2026],"i":["9791039147743"]}]}},
 "hussards-de-bercheny":{"ed":{"1":[{"k":"ark:/12148/cb46668142q","l":"Le vent de l'histoire","p":"Du Triomphe","y":[2020],"i":["9782843786341"]}],"2":[{"k":"ark:/12148/cb46819885g","l":"Le vent de l'histoire","p":"Du Triomphe","y":[2021],"i":["9782843786730"]}]}},
 "intisar-en-exil":{"ed":{"1":[{"k":"ark:/12148/cb45579962p","l":"Encrages","p":"Delcourt","y":[2018],"i":["9782413001812"]}]}},
 "jonathan-cartland":{"ed":{"1":[{"k":"ark:/12148/cb34607033m","l":"16-22","p":"Dargaud","y":[1978],"i":["2205011766"]},{"k":"ark:/12148/cb347585563","l":"Dargaud 16-22","p":"Dargaud","y":[1984],"i":["9782205024524"]},{"k":"ark:/12148/cb34840467h","l":"","p":"Dargaud","y":[1985],"i":["9782205023848"]},{"k":"ark:/12148/cb349256133","l":"Omnibus","p":"Dargaud","y":[1987],"i":["9782205035209"]}],"2":[{"k":"ark:/12148/cb346279476","l":"16-22","p":"Dargaud","y":[1979],"i":["2205013394"]},{"k":"ark:/12148/cb34840468v","l":"","p":"Dargaud","y":[1985],"i":["9782205031522"],"t":"La Rivière du vent"}]},"lie":{"1":[["cartland",3]],"2":[["cartland",2]]}},
@@ -30,6 +31,7 @@
 "maidan-love":{"ed":{"1":[{"k":"ark:/12148/cb45696842n","l":"Grand angle","p":"Bamboo édition","y":[2019],"i":["9782818966907"]}],"2":[{"k":"ark:/12148/cb46538826m","l":"Grand angle","p":"Bamboo édition","y":[2020],"i":["9782818968574"]}]}},
 "mister-hollywood":{"ed":{"1":[{"k":"ark:/12148/cb434032376","l":"Repérages","p":"Dupuis","y":[2009],"i":["9782800143378"]}]}},
 "monsieur-vincent-reding":{"ed":{"1":[{"k":"ark:/12148/cb42057999v","l":"Du Lombard","p":"Du Lombard","y":[2009],"i":["9782803625666"]}]}},
+"ms-marvel-wilson":{"ed":{"3":[{"k":"ark:/12148/cb47373227q","l":"Marvel next gen","p":"Panini France","y":[2023],"i":["9791039118606"]}]}},
 "noir-horizon":{"ed":{"3":[{"k":"ark:/12148/cb48709087v","l":"24X32","p":"Glénat","y":[2026],"i":["9782344056721"]}]}},
 "nu":{"ed":{"1":[{"k":"ark:/12148/cb42612033f","l":"Monotrème mini","p":"6 pieds sous terre","y":[2011],"i":["9782352120841"]}]}},
 "poemes-de-jacques-prevert-en-bandes-dessinees":{"ed":{"1":[{"k":"ark:/12148/cb40147801q","l":"Poèmes en bandes dessinées","p":"Petit à petit","y":[2006,2007],"i":["9782849490389","9782849491157"]}]}},
@@ -39,6 +41,7 @@
 "santi-jo":{"ed":{"1":[{"k":"ark:/12148/cb422279042","l":"Blop","p":"Diantre !","y":[2009],"i":["9782356340207"]}]}},
 "sekushi-memory":{"ed":{"1":[{"k":"ark:/12148/cb434753273","l":"BAO","p":"Paquet","y":[2009],"i":["9782888909095"]}]}},
 "stormwatch-team-achilles":{"ed":{"1":[{"k":"ark:/12148/cb39261173x","l":"Semic books","p":"Semic","y":[2004],"i":["284857089X"]}]}},
+"tokyo-ghost-l-integrale":{"ed":{"1":[{"k":"ark:/12148/cb46717867w","l":"","p":"","y":[2020],"i":["9791026816577"]},{"k":"ark:/12148/cb46733787p","l":"Urban indies","p":"Urban comics","y":[2020],"i":["9791026815525"]}]}},
 "un-grand-bourgogne-oublie":{"ed":{"1":[{"k":"ark:/12148/cb43497319c","l":"Grand angle","p":"Bamboo éd","y":[2014,2018,2023],"i":["9782818931646","9782818965733","9782818996737"]}]}},
 "we-are-the-night":{"ed":{"1":[{"k":"ark:/12148/cb42165529g","l":"Hostile holster","p":"Ankama éd","y":[2010],"i":["9782359100433"]}],"2":[{"k":"ark:/12148/cb42441036h","l":"Hostile holster","p":"Ankama éd","y":[2011],"i":["9782359101591"]}]}}
 }

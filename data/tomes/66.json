@@ -1,6 +1,6 @@
 {
 "a-p-duchateau":{"pub":"le Lombard","vols":[{"n":1,"t":"","isbn":"9782803620722","y":2005,"c":"20050602","ark":"ark:/12148/cb39980504k","seen":"2026-12-26"}]},
-"all-new-venom":{"pub":"Panini comics","vols":[{"n":1,"t":"Qui diable est le nouveau Venom ?","isbn":"9791039139045","y":2025,"c":"20251013","ark":"ark:/12148/cb486216138","seen":"2026-12-26"}]},
+"all-new-venom":{"pub":"Panini comics","vols":[{"n":1,"t":"Qui diable est le nouveau Venom ?","isbn":"9791039139045","y":2025,"c":"20251013","ark":"ark:/12148/cb486216138","seen":"2026-12-26"},{"n":2,"t":"Confession","isbn":"9791039142663","y":2026,"c":"20260313","ark":"ark:/12148/cb487289776"}]},
 "anissa":{"pub":"Jungle","vols":[{"n":1,"t":"La naissance d'une peste","isbn":"9782822239066","y":2023,"c":"20230320","ark":"ark:/12148/cb47211618z","seen":"2026-12-26"},{"n":2,"t":"La guerre des pestes","isbn":"9782822242745","y":2024,"c":"20240531","ark":"ark:/12148/cb47485419h","seen":"2026-12-26"},{"n":3,"t":"Le club des pestes","isbn":"9782822246545","y":2025,"c":"20250626","ark":"ark:/12148/cb485407215","seen":"2026-12-26"}]},
 "antares":{"pub":"Dargaud","vols":[{"n":1,"t":"","isbn":"9782205063066","y":2009,"c":"20090529","ark":"ark:/12148/cb414908518","seen":"2026-12-26"}]},
 "apollo-11":{"pub":"Éditions Faton","vols":[{"n":1,"t":"","isbn":"9782376350194","y":2019,"c":"20191008","ark":"ark:/12148/cb458173875","seen":"2026-12-26"}]},
@@ -103,7 +103,9 @@
 "saint-etienne":{"pub":"Éditions du Signe","vols":[{"n":1,"t":"","isbn":"9782746835856","y":2018,"c":"20190524","ark":"ark:/12148/cb45735642s","seen":"2026-12-26"}]},
 "semences":{"pub":"Gallimard","vols":[{"n":1,"t":"","isbn":"9782754832021","y":2022,"c":"20220224","ark":"ark:/12148/cb46974830d","seen":"2026-12-26"}]},
 "shazam-robet":{"pub":"Sixto","vols":[{"n":1,"t":"","isbn":"9791090939219","y":2017,"c":"20191104","ark":"ark:/12148/cb45834594p","seen":"2026-12-26"}]},
+"siege-par-bendis":{"pub":"Panini comics","vols":[{"n":1,"t":"","isbn":"9782809483581","y":2020,"c":"20200113","ark":"ark:/12148/cb458695261"}]},
 "spider-man-bleu":{"pub":"Panini comics","vols":[{"n":1,"t":"","isbn":"9782809499230","y":2021,"c":"20210520","ark":"ark:/12148/cb467911644"}]},
+"star-wars-legendes-l-ascension-des-sith":{"pub":"Panini comics","vols":[{"n":1,"t":"","isbn":"9791039108065","y":2022,"c":"20221104","ark":"ark:/12148/cb47131301n"},{"n":2,"t":"","isbn":"9791039118101","y":2023,"c":"20231109","ark":"ark:/12148/cb47360764c"}]},
 "super-sheep":{"pub":"Sheep's ship comics","vols":[{"n":1,"t":"Supersheep","isbn":"9782955882702","y":2017,"c":"20180104","ark":"ark:/12148/cb454200457","seen":"2026-12-26"},{"n":2,"t":"Supersheep","isbn":"9782955882733","y":2020,"c":"20200310","ark":"ark:/12148/cb46536522x","seen":"2026-12-26"}]},
 "swing":{"pub":"Panini comics","vols":[{"n":1,"t":"","isbn":"9782809480030","y":2019,"c":"20190313","ark":"ark:/12148/cb45688048s","seen":"2026-12-26"},{"n":2,"t":"","isbn":"9782809480191","y":2020,"c":"20200214","ark":"ark:/12148/cb46519667g","seen":"2026-12-26"}]},
 "tantrum":{"pub":"Mécanique générale","vols":[{"n":1,"t":"","isbn":"9782922827385","y":2008,"c":"20090126","ark":"ark:/12148/cb41417077s","seen":"2026-12-26"}]},

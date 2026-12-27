@@ -32,6 +32,7 @@
 "groupe-ballard-fan-club-review":{"pub":"Super loto éditions","vols":[{"n":1,"t":"","isbn":"9791094442098","y":2017,"c":"20170530","ark":"ark:/12148/cb45280443j","seen":"2026-12-26"}]},
 "hubert-et-alexis":{"pub":"Misma","vols":[{"n":1,"t":"","isbn":"9782494740075","y":2024,"c":"20240923","ark":"ark:/12148/cb475618062","seen":"2026-12-26"}]},
 "interpol-l-affaire-patrice-hellers":{"pub":"Dupuis","vols":[{"n":1,"t":"","isbn":"9782800147581","y":2010,"c":"20101022","ark":"ark:/12148/cb42302615f","seen":"2026-12-26"}]},
+"iron-man-par-chaykin":{"pub":"Panini comics","vols":[{"n":1,"t":"","isbn":"9782809432480","y":2013,"c":"20130514","ark":"ark:/12148/cb43588471z"}]},
 "je-suis-sofia":{"pub":"Marabout","vols":[{"n":1,"t":"","isbn":"9782501146746","y":2021,"c":"20210507","ark":"ark:/12148/cb46779341j","seen":"2026-12-26"}]},
 "jim-lee":{"pub":"Delcourt","vols":[{"n":1,"t":"","isbn":"9782756007847","y":2007,"c":"20070205","ark":"ark:/12148/cb40977344m","seen":"2026-12-26"}]},
 "julia-la-seule":{"pub":"Dupuis","vols":[{"n":1,"t":"","isbn":"9791034765935","y":2024,"c":"20240918","ark":"ark:/12148/cb475589880","seen":"2026-12-26"}]},
@@ -118,5 +119,6 @@
 "un-matin-de-septembre":{"pub":"des Ronds dans l'O","vols":[{"n":1,"t":"","isbn":"9782917237588","y":2013,"c":"20130822","ark":"ark:/12148/cb43655229f","seen":"2026-12-26"}]},
 "vortex-tomdieck":{"pub":"FRMK","vols":[{"n":1,"t":"","isbn":"9782350650067","y":2006,"c":"20060516","ark":"ark:/12148/cb40160200f","seen":"2026-12-26"}]},
 "wonder-woman-beatty":{"pub":"Semic de luxe","vols":[{"n":1,"t":"","isbn":"9782848570525","y":2004,"c":"20050317","ark":"ark:/12148/cb39937271j","seen":"2026-12-26"}]},
+"x-men-proteus":{"pub":"Panini comics","vols":[{"n":1,"t":"","isbn":"9791039117982","y":2023,"c":"20230918","ark":"ark:/12148/cb47327850t"}]},
 "zonzon":{"pub":"Vide Cocagne","vols":[{"n":1,"t":"","isbn":"9782953710595","y":2011,"c":"20111110","ark":"ark:/12148/cb425468332","seen":"2026-12-26"}]}
 }

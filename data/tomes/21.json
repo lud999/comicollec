@@ -38,6 +38,7 @@
 "dona":{"pub":"Clair de lune","vols":[{"n":1,"t":"L'oiseau de nuit","isbn":"2913714447","y":2004,"c":"20040217","ark":"ark:/12148/cb39130963s","seen":"2026-12-26"},{"n":2,"t":"L'oiseau de nuit","isbn":"9782913714885","y":2006,"c":"20060706","ark":"ark:/12148/cb40193963m","seen":"2026-12-26"}]},
 "dounia-syriam":{"pub":"Jarjille éd","vols":[{"n":1,"t":"","isbn":"9782918658207","y":2011,"c":"20120217","ark":"ark:/12148/cb42604678b","seen":"2026-12-26"}]},
 "ecolomancho":{"pub":"Pat à pan éd","vols":[{"n":1,"t":"","isbn":"9782919382125","y":2013,"c":"20130801","ark":"ark:/12148/cb43645398b","seen":"2026-12-26"}]},
+"edge-of-darkness":{"pub":"Vestron","vols":[{"n":1,"t":"","isbn":"9782383730392","y":2023,"c":"20230711","ark":"ark:/12148/cb472865666"}]},
 "eglantine-et-seraphin-ma-vie-de-marmotte":{"pub":"Éditions Boule de neige","vols":[{"n":1,"t":"","isbn":"9782918735342","y":2019,"c":"20190514","ark":"ark:/12148/cb457271075","seen":"2026-12-26"}]},
 "eva-turini":{"pub":"Graph Zeppelin","vols":[{"n":1,"t":"","isbn":"9791094169100","y":2019,"c":"20190415","ark":"ark:/12148/cb45710700h","seen":"2026-12-26"}]},
 "fax-de-sarajevo":{"pub":"Vertige graphic","vols":[{"n":1,"t":"","isbn":"2908981289","y":1997,"c":"19971205","ark":"ark:/12148/cb36698072w","seen":"2026-12-26"}]},
@@ -134,5 +135,6 @@
 "un-ver-dans-le-fruit":{"pub":"Vents d'Ouest","vols":[{"n":1,"t":"","isbn":"9782749307343","y":2013,"c":"20131011","ark":"ark:/12148/cb43690878x","seen":"2026-12-26"}]},
 "une-aventure-des-exquis-momes-salade-de-noises":{"pub":"Éditions la Bouinotte","vols":[{"n":1,"t":"","isbn":"9782369750321","y":2015,"c":"20150624","ark":"ark:/12148/cb443624905","seen":"2026-12-26"}]},
 "vacances-a-la-ganaderia":{"pub":"Éditions Passiflore","vols":[{"n":1,"t":"","isbn":"9782379461194","y":2024,"c":"20240703","ark":"ark:/12148/cb475063070","seen":"2026-12-26"}]},
-"vertige":{"pub":"KSTR","vols":[{"n":1,"t":"","isbn":"9782203025899","y":2011,"c":"20120220","ark":"ark:/12148/cb42605667x","seen":"2026-12-26"}]}
+"vertige":{"pub":"KSTR","vols":[{"n":1,"t":"","isbn":"9782203025899","y":2011,"c":"20120220","ark":"ark:/12148/cb42605667x","seen":"2026-12-26"}]},
+"x-men-par-lee":{"pub":"\"Nice matin\"","vols":[{"n":1,"t":"","isbn":"2845384068","y":2004,"c":"20040901","ark":"ark:/12148/cb39231976j"}]}
 }

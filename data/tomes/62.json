@@ -129,6 +129,7 @@
 "space-mounties":{"pub":"Lombard","vols":[{"n":2,"t":"Le vieil homme et l'espace","isbn":"9782803617630","y":2002,"c":"20040121","ark":"ark:/12148/cb391181304","seen":"2026-12-26"},{"n":3,"t":"Pour une poignée de dollars canadiens","isbn":"9782803618941","y":2004,"c":"20041112","ark":"ark:/12148/cb39276660c","seen":"2026-12-26"}]},
 "space-unit":{"pub":"Makaka éditions","vols":[{"n":1,"t":"","isbn":"9782367960487","y":2020,"c":"20201016","ark":"ark:/12148/cb46636878j","seen":"2026-12-26"}]},
 "star-wars-aventures":{"pub":"Delcourt","vols":[{"n":1,"t":"","isbn":"9782413007265","y":2018,"c":"20180504","ark":"ark:/12148/cb454986516","seen":"2026-12-26"},{"n":2,"t":"","isbn":"9782413007272","y":2018,"c":"20180921","ark":"ark:/12148/cb45584051j","seen":"2026-12-26"},{"n":3,"t":"","isbn":"9782413013464","y":2019,"c":"20190125","ark":"ark:/12148/cb456579879","seen":"2026-12-26"}]},
+"the-crow-lethe":{"pub":"Vestron","vols":[{"n":1,"t":"","isbn":"9782383730576","y":2023,"c":"20231113","ark":"ark:/12148/cb47362662w"}]},
 "tout-brule-comme-prevu":{"pub":"Même pas mal","vols":[{"n":2,"t":"","isbn":"9782918645696","y":2022,"c":"20220519","ark":"ark:/12148/cb47029140j","seen":"2026-12-26"}]},
 "tout-ce-qui-reste-de-nous":{"pub":"Dargaud","vols":[{"n":1,"t":"","isbn":"9782205086232","y":2021,"c":"20210127","ark":"ark:/12148/cb46692105p","seen":"2026-12-26"}]},
 "tout-le-monde-devrait-rester-tranquille-pres-d-un-petit-ruis":{"pub":"Actes Sud","vols":[{"n":1,"t":"","isbn":"9782330113988","y":2018,"c":"20181107","ark":"ark:/12148/cb45614995c","seen":"2026-12-26"}]},
@@ -142,6 +143,7 @@
 "vieille-bruyere-et-bas-de-soie":{"pub":"Paquet","vols":[{"n":1,"t":"La tache noire","isbn":"9782888903666","y":2010,"c":"20140820","ark":"ark:/12148/cb43476698p","seen":"2026-12-26"},{"n":2,"t":"Murder party","isbn":"9782888903673","y":2010,"c":"20140820","ark":"ark:/12148/cb434766991","seen":"2026-12-26"},{"n":3,"t":"Le cercueil des souvenirs","isbn":"9782888903659","y":2010,"c":"20140820","ark":"ark:/12148/cb43476700d","seen":"2026-12-26"}]},
 "virus-x":{"pub":"Jérémy Averous","vols":[{"n":1,"t":"","isbn":"9791069978997","y":2021,"c":"20211020","ark":"ark:/12148/cb46896717n","seen":"2026-12-26"}]},
 "whisky":{"pub":"Éditions Cornélius","vols":[{"n":1,"t":"","isbn":"9782360811533","y":2018,"c":"20181105","ark":"ark:/12148/cb45612360k","seen":"2026-12-26"}]},
+"wolverine-par-millar":{"pub":"Panini comics","vols":[{"n":1,"t":"","isbn":"9782809475944","y":2019,"c":"20190111","ark":"ark:/12148/cb45648314g"}]},
 "x-men-la-croisade-de-magneto":{"pub":"Éd. de la Seine","vols":[{"n":1,"t":"","isbn":"9782743458416","y":2006,"c":"20060713","ark":"ark:/12148/cb40197629k","seen":"2026-12-26"}]},
 "x-men-noir-qui-a-tue-jean-grey":{"pub":"Panini comics","vols":[{"n":1,"t":"","isbn":"9782809410884","y":2010,"c":"20100119","ark":"ark:/12148/cb42129557v","seen":"2026-12-26"}]},
 "zazie-dans-le-metro":{"pub":"Gallimard","vols":[{"n":1,"t":"","isbn":"9782070610143","y":2008,"c":"20080701","ark":"ark:/12148/cb412901212","seen":"2026-12-26"}]}

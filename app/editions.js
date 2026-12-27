@@ -9,6 +9,8 @@ export const EDITIONS = {}, CONTENUS = {}
 
 const LOT = /^(Coffret|Intégrale|Recueil) tomes /
 export const nomEdition = e => e.l || e.p || (e.y?.length ? 'Édition de ' + e.y[0] : 'Édition sans nom')
+/* Une variante (« Marvel omnibus, Édition collector ») compte avec sa collection. */
+const base = e => nomEdition(e).split(', ')[0], pareil = s => s.toLowerCase()
 export const annees = e => e.y?.length ? (e.y.length > 1 ? e.y[0] + '-' + e.y.at(-1) : String(e.y[0])) : ''
 export const editions = (i, n) => EDITIONS[i]?.ed?.[n] || []
 
@@ -17,15 +19,15 @@ export function groupes(i) {
   const m = new Map()
   for (const [n, l] of Object.entries(EDITIONS[i]?.ed || {})) for (const e of l) {
     if (LOT.test(e.l) || !(e.l || e.p)) continue
-    const nom = nomEdition(e)
+    const nom = base(e)
     if (!m.has(nom)) m.set(nom, new Set())
     m.get(nom).add(+n)
   }
   return [...m].map(([nom, s]) => ({ nom, nums: [...s].sort((a, b) => a - b) })).sort((a, b) => b.nums.length - a.nums.length || a.nom.localeCompare(b.nom, 'fr'))
 }
 
-export const suivie = i => { const s = D.own[i]?.suit; return s && groupes(i).some(g => g.nom === s) ? s : '' }
-const dansSuivie = (i, n) => { const s = suivie(i); return s ? editions(i, n).find(e => nomEdition(e) === s) : undefined }
+export const suivie = i => { const s = pareil((D.own[i]?.suit || '').split(', ')[0]); return s ? groupes(i).find(g => pareil(g.nom) === s)?.nom || '' : '' }
+const dansSuivie = (i, n) => { const s = suivie(i); return s ? editions(i, n).filter(e => base(e) === s).sort((a, b) => a.l.length - b.l.length)[0] : undefined }
 
 /* Les éditions possédées d'un tome, telles que choisies, ou celle qu'on suit. */
 export function choisies(i, n) {

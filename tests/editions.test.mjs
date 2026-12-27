@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { alleger, completer, ranger, relier } from '../outils/editions.mjs'
+import { alleger, completer, harmoniser, ranger, relier } from '../outils/editions.mjs'
+import { comics, nettoyer } from '../outils/notices.mjs'
 
 const fiche = x => ({ ark: 'ark:/1/' + x.isbn, type: 'nam', created: '2012', lang: ['fre'], a: [], h: [], i: [], e: [], ed: [], col: [], colv: [], st: [], sv: [], isbn: [], year: 2012, orig: [], genre: [], rang: ['805'], pub: ['Urban comics'], resp: [], names: ['Snyder'], ...x, ...{ isbn: [x.isbn] } })
 const base = () => ({
@@ -52,4 +53,28 @@ test('une intégrale et une histoire au nom d’une série deviennent des histoi
   ], series, {})
   assert.deepEqual(ids.map(i => series[i].name), ["Conan le Barbare, l'intégrale 1, 1970-1971", 'Batman, Inferno'])
   assert.ok(ids.every(i => series[i].one && series[i].kind === 'comics'))
+})
+
+test('une collection écrite de plusieurs façons n’en fait qu’une', () => {
+  const e = (l, p = 'Panini comics') => ({ k: l, l, p, y: [], i: [] })
+  const ed = { usm: { ed: { 1: [e('Marvel omnibus')], 2: [e('MARVEL OMNIBUS')], 3: [e('Omnibus')], 4: [e('Omnibus, Édition collector')], 5: [e('Omnibus', 'Dargaud')] } } }
+  harmoniser(ed)
+  assert.deepEqual(Object.values(ed.usm.ed).map(l => l[0].l), ['Marvel omnibus', 'Marvel omnibus', 'Marvel omnibus', 'Marvel omnibus, Édition collector', 'Omnibus'])
+})
+
+test('un omnibus que la BnF ne classe pas en bande dessinée est reconnu', () => {
+  const p = { pub: ['Panini France'], rang: [] }
+  const r = nettoyer(fiche({ isbn: '9791039114622', a: ['Omnibus'], h: ['Vol. 1'], col: ['The new avengers'], colv: [''], ...p }))
+  assert.deepEqual([r.a[0], r.h[0], r.col], ['The new avengers', 'Vol. 1', ['Marvel omnibus']])
+  assert.ok(comics(r))
+  assert.ok(!comics(nettoyer(fiche({ isbn: '9791039120807', a: ['No coincidence'], e: ['un roman Cyberpunk 2077'], ...p }))))
+})
+
+test('des omnibus au même titre et d’auteurs différents restent distincts', () => {
+  const series = { dd: { name: 'Daredevil', hint: 'Mack', kind: 'comics', one: true, pub: 'Panini comics', vols: [{ n: 1, t: '', isbn: '1' }] } }, ed = {}
+  const f = (isbn, nom, x) => fiche({ isbn, a: ['Daredevil'], col: ['Omnibus'], colv: [''], pub: ['Panini comics'], names: [nom], ...x })
+  const l = [f('9782809408737', 'Miller'), f('9791039123761', 'Miller', { created: '2024', year: 2024 }), f('9791039132114', 'Nocenti', { created: '2025' })]
+  const ids = completer(l, series, ed)
+  assert.deepEqual(ids.map(i => series[i].name), ['Daredevil, omnibus par Miller', 'Daredevil, omnibus par Nocenti'])
+  assert.equal(completer(l, series, ed).length, 0)
 })

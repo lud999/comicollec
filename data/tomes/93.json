@@ -4,6 +4,7 @@
 "aka-no-ikari":{"pub":"Yacine Kahlerras","vols":[{"n":1,"t":"","isbn":"9791069951945","y":2020,"c":"20210607","ark":"ark:/12148/cb46808692r","seen":"2026-12-26"}]},
 "alvar-mayor-les-cites-legendaires":{"pub":"Éditions iLatina","vols":[{"n":1,"t":"","isbn":"9782491042042","y":2020,"c":"20210129","ark":"ark:/12148/cb46694100f","seen":"2026-12-26"}]},
 "animal-lecteur":{"pub":"Dupuis","vols":[{"n":1,"t":"Ça va cartonner !","isbn":"9782800147963","y":2010,"c":"20100521","ark":"ark:/12148/cb42203807f","seen":"2026-12-26"},{"n":2,"t":"Il sort quand ?","isbn":"9782800149448","y":2011,"c":"20110131","ark":"ark:/12148/cb423599615","seen":"2026-12-26"},{"n":3,"t":"On peut pas tout lire !","isbn":"9782800151892","y":2012,"c":"20120404","ark":"ark:/12148/cb426392004","seen":"2026-12-26"},{"n":4,"t":"Le jour le pilon","isbn":"9782800156163","y":2013,"c":"20130515","ark":"ark:/12148/cb43589331p","seen":"2026-12-26"},{"n":5,"t":"C'était mieux avant !","isbn":"9782800160726","y":2014,"c":"20140210","ark":"ark:/12148/cb43759719n","seen":"2026-12-26"},{"n":6,"t":"Un best-seller, sinon rien !","isbn":"9782800165288","y":2016,"c":"20160222","ark":"ark:/12148/cb445117813","seen":"2026-12-26"},{"n":7,"t":"On ferme !","isbn":"9791034731695","y":2018,"c":"20180413","ark":"ark:/12148/cb45485424t","seen":"2026-12-26"}]},
+"annihilation-conquest-omnibus-par-abnett":{"pub":"Panini France","vols":[{"n":1,"t":"","isbn":"9791039138888","y":2025,"c":"20251205","ark":"ark:/12148/cb48661353h"}]},
 "arsene-lupin-contre-sherlock-holmes":{"pub":"Bamboo édition","vols":[{"n":1,"t":"","isbn":"9782818993965","y":2022,"c":"20220707","ark":"ark:/12148/cb470602754","seen":"2026-12-26"},{"n":2,"t":"","isbn":"9782818999691","y":2023,"c":"20230615","ark":"ark:/12148/cb472689473","seen":"2026-12-26"}]},
 "atypiquement-notre":{"pub":"Leduc graphic","vols":[{"n":1,"t":"","isbn":"9791028529291","y":2023,"c":"20230817","ark":"ark:/12148/cb473091728","seen":"2026-12-26"}]},
 "bang-katinka":{"pub":"Akiléos","vols":[{"n":1,"t":"","isbn":"9782355741050","y":2012,"c":"20120703","ark":"ark:/12148/cb427013481","seen":"2026-12-26"}]},
@@ -26,6 +27,7 @@
 "couleur-vigne":{"pub":"Féret","vols":[{"n":1,"t":"","isbn":"9782351562383","y":2020,"c":"20201023","ark":"ark:/12148/cb466411073","seen":"2026-12-26"}]},
 "doctor-mirage":{"pub":"Bliss comics","vols":[{"n":1,"t":"","isbn":"9782375781449","y":2018,"c":"20190711","ark":"ark:/12148/cb45766924j","seen":"2026-12-26"}]},
 "enfin-seul":{"pub":"Éditions Rutabaga","vols":[{"n":1,"t":"","isbn":"9791091502160","y":2022,"c":"20230206","ark":"ark:/12148/cb47181316q","seen":"2026-12-26"}]},
+"fantastic-four-fanfare":{"pub":"Panini France","vols":[{"n":1,"t":"","isbn":"9791039142809","y":2026,"c":"20260310","ark":"ark:/12148/cb48724780k"}]},
 "fantastic-four-l-invisible":{"pub":"Panini comics","vols":[{"n":1,"t":"","isbn":"9791039140645","y":2025,"c":"20250818","ark":"ark:/12148/cb485797469","seen":"2026-12-26"}]},
 "fantastic-four-voici-venir-galactus":{"pub":"Panini comics","vols":[{"n":1,"t":"","isbn":"9791039100991","y":2021,"c":"20211124","ark":"ark:/12148/cb46917667p"}]},
 "flic-gendrot":{"pub":"Éditions Goutte d'Or","vols":[{"n":1,"t":"","isbn":"9791096906307","y":2021,"c":"20211023","ark":"ark:/12148/cb468989181","seen":"2026-12-26"}]},
@@ -114,6 +116,7 @@
 "sos-bonheur-saison-2":{"pub":"Dupuis","vols":[{"n":1,"t":"","isbn":"9782800167268","y":2017,"c":"20171108","ark":"ark:/12148/cb45385901c","seen":"2026-12-26"},{"n":2,"t":"","isbn":"9782800173610","y":2019,"c":"20191107","ark":"ark:/12148/cb45836704x","seen":"2026-12-26"}]},
 "souviens-toi-la-belle-metisse":{"pub":"Grange communication","vols":[{"n":1,"t":"","isbn":"9782490022083","y":2019,"c":"20210112","ark":"ark:/12148/cb46682197z","seen":"2026-12-26"}]},
 "spider-island":{"pub":"Panini comics","vols":[{"n":1,"t":"","isbn":"9782809460384","y":2017,"c":"20170118","ark":"ark:/12148/cb45194975j"}]},
+"spider-man-hulk-par-conway":{"pub":"Panini comics","vols":[{"n":1,"t":"","isbn":"9791039146784","y":2026,"c":"20260721","ark":"ark:/12148/cb48810855n"}]},
 "star-wars-hidden-empire-epilogue":{"pub":"Panini comics","vols":[{"n":1,"t":"","isbn":"9791039122511","y":2024,"c":"20240126","ark":"ark:/12148/cb47405442c"}]},
 "starblood":{"pub":"Soleil","vols":[{"n":1,"t":"La légiste","isbn":"2877648362","y":1999,"c":"19990218","ark":"ark:/12148/cb37006382s","seen":"2026-12-26"},{"n":2,"t":"Dossier De Salvo bis","isbn":"2877649687","y":2000,"c":"20000620","ark":"ark:/12148/cb37185074x","seen":"2026-12-26"}]},
 "sunstone-mercy-l-integrale":{"pub":"Panini comics","vols":[{"n":1,"t":"","isbn":"9791039134606","y":2025,"c":"20251104","ark":"ark:/12148/cb486394533"}]},
@@ -127,5 +130,6 @@
 "une-histoire-de-cerebus-l-eglise-et-l-etat":{"pub":"Vertige graphic","vols":[{"n":1,"t":"","isbn":"9782849990940","y":2011,"c":"20120131","ark":"ark:/12148/cb42592591g","seen":"2026-12-26"}]},
 "warhol":{"pub":"Larousse","vols":[{"n":1,"t":"","isbn":"9782036065956","y":2024,"c":"20240918","ark":"ark:/12148/cb47558789s","seen":"2026-12-26"}]},
 "willis-from-tunis-10-ans-et-toujours-vivant":{"pub":"Editions Elyzad","vols":[{"n":1,"t":"","isbn":"9789973581266","y":2020,"c":"20201116","ark":"ark:/12148/cb466509643","seen":"2026-12-26"}]},
+"x-men-l-integrale-31-1992-ii":{"pub":"Panini comics","vols":[{"n":1,"t":"","isbn":"9791039148993","y":2026,"c":"20261005","ark":"ark:/12148/cb48845402s"}]},
 "y-a-plus-de-croquettes":{"pub":"Éd. Danger public","vols":[{"n":1,"t":"","isbn":"9782351231227","y":2006,"c":"20061107","ark":"ark:/12148/cb40934333d","seen":"2026-12-26"}]}
 }

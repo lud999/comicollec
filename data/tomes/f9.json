@@ -23,6 +23,7 @@
 "celeste":{"pub":"Éditions Soleil","vols":[{"n":1,"t":"bien sûr, Monsieur Proust","isbn":"9782302095700","y":2022,"c":"20220608","ark":"ark:/12148/cb47041431w","seen":"2026-12-26"},{"n":2,"t":"Il est temps, monsieur Proust","isbn":"9782302095717","y":2023,"c":"20231026","ark":"ark:/12148/cb473534344","seen":"2026-12-26"}]},
 "chasseurs-de-pterodactyles":{"pub":"Çà et là","vols":[{"n":1,"t":"","isbn":"9782916207612","y":2011,"c":"20111215","ark":"ark:/12148/cb425669494","seen":"2026-12-26"}]},
 "commandos-sas-qui-ose-gagne":{"pub":"Éd. du Triomphe","vols":[{"n":1,"t":"","isbn":"9782843784781","y":2014,"c":"20140715","ark":"ark:/12148/cb43861940g","seen":"2026-12-26"}]},
+"conan-le-barbare-l-integrale-13-1981-1982":{"pub":"Panini France","vols":[{"n":1,"t":"","isbn":"9791039118156","y":2023,"c":"20231205","ark":"ark:/12148/cb47375310r"}]},
 "cosmix":{"pub":"Dunod","vols":[{"n":1,"t":"","isbn":"9782100811076","y":2024,"c":"20241011","ark":"ark:/12148/cb47576486v","seen":"2026-12-26"}]},
 "cowl":{"pub":"Urban comics","vols":[{"n":1,"t":"","isbn":"9782365775656","y":2016,"c":"20160425","ark":"ark:/12148/cb450267019","seen":"2026-12-26"}]},
 "crusaders":{"pub":"Soleil","vols":[{"n":1,"t":"La colonne de fer","isbn":"9782302076402","y":2019,"c":"20190509","ark":"ark:/12148/cb45724318n","seen":"2026-12-26"},{"n":2,"t":"Les émanants","isbn":"9782302083134","y":2020,"c":"20200914","ark":"ark:/12148/cb46614115t","seen":"2026-12-26"},{"n":3,"t":"Spectre","isbn":"9782302089419","y":2021,"c":"20210622","ark":"ark:/12148/cb46820862v","seen":"2026-12-26"},{"n":4,"t":"Spin","isbn":"9782302092136","y":2022,"c":"20220408","ark":"ark:/12148/cb47004395r","seen":"2026-12-26"},{"n":5,"t":"Dark flow","isbn":"9782302094444","y":2023,"c":"20230525","ark":"ark:/12148/cb47252893b","seen":"2026-12-26"}]},
@@ -133,6 +134,7 @@
 "une-aventure-de-ferdinand-schmurrel-ferdinand-detective":{"pub":"J.-L. Schuster","vols":[{"n":1,"t":"","isbn":"9782950637031","y":1995,"c":"19961007","ark":"ark:/12148/cb358401565","seen":"2026-12-26"}]},
 "une-histoire-du-sexe":{"pub":"Éditions des Arènes","vols":[{"n":1,"t":"","isbn":"9782352046226","y":2017,"c":"20171005","ark":"ark:/12148/cb453632455","seen":"2026-12-26"}]},
 "vanille-ou-chocolat":{"pub":"Cambourakis","vols":[{"n":1,"t":"","isbn":"9782916589961","y":2012,"c":"20120905","ark":"ark:/12148/cb427416507","seen":"2026-12-26"}]},
+"venom-l-integrale-4-1993":{"pub":"Panini France","vols":[{"n":1,"t":"","isbn":"9791039146586","y":2026,"c":"20260821","ark":"ark:/12148/cb48825479z"}]},
 "wesh-caribou":{"pub":"Éditions Rouquemoute","vols":[{"n":1,"t":"","isbn":"9791096708246","y":2018,"c":"20181206","ark":"ark:/12148/cb456325193","seen":"2026-12-26"}]},
 "wimbledon-green":{"pub":"Seuil","vols":[{"n":1,"t":"","isbn":"9782020872454","y":2006,"c":"20060530","ark":"ark:/12148/cb40169107r","seen":"2026-12-26"}]},
 "x-men-thomas":{"pub":"Marvel France","vols":[{"n":1,"t":"","isbn":"9782809408492","y":2009,"c":"20091022","ark":"ark:/12148/cb42082847r","seen":"2026-12-26"}]}

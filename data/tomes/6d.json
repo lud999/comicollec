@@ -19,6 +19,7 @@
 "chiffonne":{"pub":"Cavale éditions","vols":[{"n":1,"t":"","isbn":"9782956879114","y":2021,"c":"20210505","ark":"ark:/12148/cb46776527t","seen":"2026-12-26"}]},
 "chouchou-et-timiaou":{"pub":"Mini BD kids","vols":[{"n":1,"t":"À l'aventure !","isbn":"9791036346118","y":2022,"c":"20221010","ark":"ark:/12148/cb471157855","seen":"2026-12-26"},{"n":2,"t":"Quelle pagaille !","isbn":"9791036361838","y":2023,"c":"20231004","ark":"ark:/12148/cb473383997","seen":"2026-12-26"}]},
 "chroniques-diplomatiques":{"pub":"le Lombard","vols":[{"n":1,"t":"Iran 1953","isbn":"9782803676088","y":2021,"c":"20210928","ark":"ark:/12148/cb468794472","seen":"2026-12-26"},{"n":2,"t":"Birmanie 1954","isbn":"9782808202633","y":2023,"c":"20231025","ark":"ark:/12148/cb473518682","seen":"2026-12-26"},{"n":3,"t":"Chine 1955","isbn":"9782808212557","y":2026,"c":"20260609","ark":"ark:/12148/cb500025593","seen":"2026-12-26"}]},
+"civil-war-par-soule":{"pub":"Panini comics","vols":[{"n":1,"t":"","isbn":"9782809464276","y":2017,"c":"20170721","ark":"ark:/12148/cb45317878q"}]},
 "croquettes-story":{"pub":"Éditions du Long bec","vols":[{"n":1,"t":"","isbn":"9791092499544","y":2017,"c":"20171212","ark":"ark:/12148/cb45410763w","seen":"2026-12-26"}]},
 "dead-run":{"pub":"EP éd","vols":[{"n":1,"t":"","isbn":"9782848103273","y":2011,"c":"20120227","ark":"ark:/12148/cb42611434n","seen":"2026-12-26"}]},
 "deadpool-1997":{"pub":"Panini comics","vols":[{"n":1,"t":"","isbn":"9791039124591","y":2024,"c":"20240607","ark":"ark:/12148/cb474904750"}]},
@@ -93,6 +94,7 @@
 "marvel-knights-spider-man":{"pub":"Panini France","vols":[{"n":1,"t":"Le dernier combat","isbn":"9782845388345","y":2006,"c":"20061127","ark":"ark:/12148/cb40947300c","seen":"2026-12-26"}]},
 "midi-minuit":{"pub":"Dupuis","vols":[{"n":1,"t":"","isbn":"9782800174617","y":2018,"c":"20180629","ark":"ark:/12148/cb455359219","seen":"2026-12-26"}]},
 "mon-pere-ce-heron":{"pub":"Rue de Sèvres","vols":[{"n":1,"t":"","isbn":"9782369810919","y":2014,"c":"20140411","ark":"ark:/12148/cb43802089b","seen":"2026-12-26"}]},
+"monica-rambeau-photon":{"pub":"Panini France","vols":[{"n":1,"t":"","isbn":"9791039121590","y":2023,"c":"20231123","ark":"ark:/12148/cb473686583"}]},
 "morpion-blues":{"pub":"Diantre !","vols":[{"n":1,"t":"","isbn":"9782356340221","y":2009,"c":"20100722","ark":"ark:/12148/cb42242469g","seen":"2026-12-26"}]},
 "nadia-la-boulette":{"pub":"Éditions MK67","vols":[{"n":1,"t":"","isbn":"9782370184276","y":2019,"c":"20220808","ark":"ark:/12148/cb470783281","seen":"2026-12-26"}]},
 "naoki-urasawa":{"pub":"Pix'n love éditions","vols":[{"n":1,"t":"","isbn":"9782371881303","y":2022,"c":"20210730","ark":"ark:/12148/cb468454077","seen":"2026-12-26"}]},
@@ -125,6 +127,7 @@
 "une-histoire-populaire-de-l-empire-americain":{"pub":"Vertige graphic","vols":[{"n":1,"t":"","isbn":"9782849990766","y":2009,"c":"20090813","ark":"ark:/12148/cb420365513","seen":"2026-12-26"}]},
 "visa-pour-new-york":{"pub":"Michel Di Gallo","vols":[{"n":1,"t":"","isbn":"9782956672524","y":2021,"c":"20211110","ark":"ark:/12148/cb469095530","seen":"2026-12-26"}]},
 "wilderness":{"pub":"Éditions Soleil","vols":[{"n":1,"t":"","isbn":"9782302072640","y":2020,"c":"20200701","ark":"ark:/12148/cb46564601c","seen":"2026-12-26"}]},
+"wolverines-deadpools-griffus-et-mercenaires":{"pub":"Panini France","vols":[{"n":1,"t":"","isbn":"9791039144902","y":2026,"c":"20260618","ark":"ark:/12148/cb487945062"}]},
 "wondercity":{"pub":"Soleil","vols":[{"n":1,"t":"Le talent de Roary","isbn":"9782845659773","y":2006,"c":"20050602","ark":"ark:/12148/cb399810273","seen":"2026-12-26"},{"n":2,"t":"Une ombre sur le collège","isbn":"9782849465035","y":2006,"c":"20060728","ark":"ark:/12148/cb40204580n","seen":"2026-12-26"},{"n":3,"t":"Le feu du dragon","isbn":"9782849466100","y":2007,"c":"20070330","ark":"ark:/12148/cb41006372r","seen":"2026-12-26"},{"n":4,"t":"De la Terre à la Terre","isbn":"9782849462065","y":2007,"c":"20070605","ark":"ark:/12148/cb41042780b","seen":"2026-12-26"}]},
 "x-cellent":{"pub":"Panini comics","vols":[{"n":1,"t":"Nouveau sang, nouveau monde","isbn":"9791039112284","y":2023,"c":"20230316","ark":"ark:/12148/cb472089811","seen":"2026-12-26"}]}
 }
