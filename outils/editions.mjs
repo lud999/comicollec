@@ -52,6 +52,8 @@ export function ranger(notices, series, editions) {
   for (const [id, s] of Object.entries(series)) {
     for (const k of new Set([s.name, ...(s.alias || [])].map(key))) mettre(parNom, k, id)
     for (const v of s.vols || []) { if (v.isbn) parIsbn.set(v.isbn, [id, v.n]); if (v.t) mettre(parTitre, key(v.t), [id, v.n]) }
+    // Un titre propre à une édition compte aussi, s'il ne désigne qu'un tome.
+    for (const [n, l] of Object.entries(editions[id]?.ed || {})) for (const e of l) if (e.t && !parTitre.get(key(e.t))?.some(x => x[0] === id)) mettre(parTitre, key(e.t), [id, +n])
   }
   const auteurs = r => new Set(r.names.flatMap(n => [...mots(n)]))
   const proche = (id, r) => {
@@ -139,4 +141,43 @@ export function alleger(editions, series) {
     if (Object.keys(ed).length || e.lie) out[id] = { ...(Object.keys(ed).length ? { ed } : {}), ...(e.lie ? { lie: e.lie } : {}) }
   }
   return out
+}
+
+const COMICS = /urban comics|panini|marvel france|hi comics|bliss|semic|komics initiative|delirium|404 comics|vestron|huginn|black river|\blug\b/
+const MANGA = /\bmangas?\b|shonen|shojo|seinen|panini kids/
+const AUTRE = /art ?book|calendrier|agenda|coloriage|catalogue|cahier d|ex libris|poster|\bguide\b|encyclopedie|\bromans?\b|\bjeux?\b|stickers|autocollant|activites|magazine|\bcoffret\b|tomes? \d+ (a|et) \d/
+
+/** Ajoute les comics que le rangement par séries laisse de côté : intégrales (« Iron Man, l'intégrale 1982-1983 »)
+    et histoires dont le titre reprend le nom d'une série (« X-Men, Inferno »). Chacun devient une histoire complète.
+    connus : ISBN dont on sait déjà que ce sont des comics. Rend les identifiants ajoutés. */
+export function completer(notices, series, editions, connus = new Set()) {
+  const pris = new Set(), noms = new Set(), ajoutes = [], titres = new Set()
+  for (const [id, s] of Object.entries(series)) {
+    if (s.one) noms.add(key(s.name))
+    for (const v of s.vols) { if (v.isbn) pris.add(v.isbn); if (v.t && s.kind === 'comics') titres.add(key(s.name) + '|' + key(v.t)) }
+    for (const l of Object.values(editions[id]?.ed || {})) for (const e of l) { e.i.forEach(i => pris.add(i)); if (e.t) titres.add(key(s.name) + '|' + key(e.t)) }
+  }
+  for (const r of [...notices].sort((a, b) => a.created < b.created ? -1 : 1)) {
+    const isbn = r.isbn.find(x => x.length === 13) || r.isbn[0]
+    if (!isbn || r.isbn.some(i => pris.has(i)) || !r.lang.includes('fre') || r.type[1] !== 'a' || !r.a[0] || !COMICS.test(norm(r.pub.join(' ')))) continue
+    const tout = norm([...r.a, ...r.h, ...r.i, ...r.e, ...r.colv, ...r.col, ...r.genre, ...r.pub].join(' '))
+    if (AUTRE.test(tout) || MANGA.test(tout) || r.orig.some(l => /jpn|kor|chi/.test(l))) continue
+    const bd = r.rang.some(x => /^805$|^741\.5/.test(x)) || r.genre.some(g => /comics|bandes? dessin/i.test(g)) || /scenari|dessin/.test(norm(r.resp.join(' ')))
+    if (!bd && !r.isbn.some(i => connus.has(i))) continue
+    const nom = net(r.a[0]), integrale = /integrale/.test(tout), num = r.h.map(net).filter(h => h && !/integrale/i.test(norm(h))).join(' ')
+    const suite = [...r.i, ...r.e].map(net).filter(x => x && !/^l?\W*int[ée]grale$/i.test(x) && key(x) !== key(nom))
+    // Un album numéroté d'une série ordinaire est l'affaire de series.mjs.
+    if (num && !integrale) continue
+    if (!suite.length && !integrale && noms.has(key(nom))) continue
+    const details = suite.map(x => x.replace(/^l['’]int[ée]grale[ ,:]*/i, '')).filter(Boolean), titre = [nom, integrale && !/int[ée]grale/i.test(nom) ? "l'intégrale" + (num ? ' ' + num.replace(/tome ?(?=\d)/i, 'tome ') : '') : '', ...details.slice(0, 1).map(majuscule)].filter(Boolean).join(', ')
+    if (noms.has(key(titre)) || details.some(d => titres.has(key(nom) + '|' + key(d)))) continue
+    const slug = s => norm(s).replace(/ /g, '-').slice(0, 60).replace(/-$/, '')
+    let id = slug(titre)
+    if (series[id]) id = slug(titre.slice(0, 45) + ' ' + (r.year || r.names[0] || ''))
+    if (!id || series[id]) continue
+    const compte = [...new Set(r.names.map(net))].slice(0, 2).join(', ')
+    series[id] = { name: titre, hint: compte, pub: net(r.pub[0]), kind: 'comics', one: true, vols: [{ n: 1, t: '', isbn, y: r.year, c: r.created, ark: r.ark }] }
+    noms.add(key(titre)); r.isbn.forEach(i => pris.add(i)); ajoutes.push(id)
+  }
+  return ajoutes
 }
