@@ -3,6 +3,7 @@ import { readPart, valid } from './collection.js'
 import { $, fr, norm, say, today, warn } from './base.js'
 import { D, S, catalogue as lireCatalogue, change, followed, has, load, lookup, openStore, put, ready, replaceAll, toggle, vols } from './etat.js'
 import { ECRANS, catalogue, draw } from './vues.js'
+import { chapitres, choisies, editions, nomEdition } from './editions.js'
 import { bientot, brancher, synchro } from './synchro.js'
 
 const VIDE = () => ({ has: [], read: [], extra: [] }), croissant = (a, b) => a - b
@@ -10,6 +11,19 @@ let editing = null
 
 /* Une action par valeur de data-a. i : série (ou sortie), n : tome, o : ce qu'on possède de la série. */
 const ACTIONS = {
+  /* Déplie les éditions ou les chapitres d'un tome. */
+  ouvrir(quoi, n, o, k) { S.ouvert = S.ouvert === k ? '' : k; draw(); document.querySelector('#one form input')?.focus() },
+  /* Coche une édition possédée ; le tome suit. */
+  ed(i, n, o, k) {
+    const e = editions(i, n)[+k.split('|')[2]]
+    if (!e) return
+    const mine = has(i, n) ? choisies(i, n) : [], on = !mine.some(x => x.k === e.k)
+    const l = (on ? [...mine, e] : mine.filter(x => x.k !== e.k)).map(x => ({ k: x.k, l: nomEdition(x) })), ed = { ...o?.ed }
+    if (l.length) ed[n] = l; else delete ed[n]
+    const w = o || VIDE(), nums = new Set(w.has)
+    if (l.length) nums.add(n); else nums.delete(n)
+    change('own/' + i, { ...w, has: [...nums].sort(croissant), ed }, `${nomEdition(e)} : ${on ? 'ajoutée' : 'retirée'}`)
+  },
   has: (i, n) => toggle(i, n, 'has'),
   read: (i, n) => toggle(i, n, 'read'),
   more() { S.shown += 60; catalogue() },
@@ -49,7 +63,26 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-a]')
   if (!b) return
   const [i, n] = b.dataset.k.split('|')
-  ACTIONS[b.dataset.a]?.(i, +n, D.own[i])
+  ACTIONS[b.dataset.a]?.(i, +n, D.own[i], b.dataset.k)
+})
+
+/* L'édition suivie pour toute une série. */
+document.addEventListener('change', e => {
+  const c = e.target.closest('[data-c=suit]')
+  if (!c) return
+  const i = c.dataset.k, { suit, ...o } = D.own[i] || VIDE(), nom = c.value
+  change('own/' + i, nom ? { ...o, suit: nom } : o, nom ? `Tu suis l'édition ${nom}` : 'Toutes les éditions sont affichées')
+})
+
+/* Les chapitres notés à la main. */
+document.addEventListener('submit', e => {
+  const f = e.target.closest('[data-f=ch]')
+  if (!f) return
+  e.preventDefault()
+  const [i, n] = f.dataset.k.split('|'), t = f.elements.ch.value.trim(), o = D.own[i] || VIDE(), ch = { ...o.ch }, m = chapitres(t).length
+  if (t) ch[n] = t; else delete ch[n]
+  S.ouvert = ''
+  change('own/' + i, { ...o, ch }, t ? `${m} ${m > 1 ? 'chapitres notés' : 'chapitre noté'}` : 'Chapitres effacés')
 })
 
 const formulaire = (id, f) => { $(id).onsubmit = e => { e.preventDefault(); if (!ready()) return say('Ta collection se charge encore.'); f(e.target) } }
@@ -116,6 +149,7 @@ function go() {
   const h = location.hash.slice(1), v = h.startsWith('s-') ? 'serie' : ECRANS.includes(h) ? h : 'etagere'
   S.cur = v === 'serie' ? h.slice(2) : ''
   S.view = v
+  S.ouvert = ''
   if (v !== 'catalogue') S.shown = 60
   for (const x of [...ECRANS, 'serie']) $('v-' + x).hidden = x !== v
   for (const a of document.querySelectorAll('nav a')) if (a.hash === '#' + v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current')

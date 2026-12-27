@@ -32,7 +32,7 @@ globalThis.BNF = (() => {
       return {
         ark: part.match(/<mxc:record[^>]* id="([^"]+)"/)?.[1] || '',
         type: part.match(/<mxc:leader>\s*(\w+)/)?.[1] || '',
-        lang: get(['101'], 'a'), a: get(['200'], 'a'), h: get(['200'], 'h'), i: get(['200'], 'i'), e: get(['200'], 'e'),
+        lang: get(['101'], 'a'), a: get(['200'], 'a'), h: get(['200'], 'h'), i: get(['200'], 'i'), e: get(['200'], 'e'), ed: get(['205'], 'a'),
         col: get(['225'], 'a'), colv: get(['225'], 'v'), st: get(['461'], 't'), sv: get(['461'], 'v'),
         isbn, year: year ? +year : null,
         orig: get(['101'], 'c'), genre: get(['608'], 'a'), rang: [...get(['686'], 'a'), ...get(['676'], 'a')],

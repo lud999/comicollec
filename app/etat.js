@@ -2,23 +2,27 @@
 import * as COLLECTION from './collection.js'
 import { fr, plural, say, today, warn } from './base.js'
 import { draw } from './vues.js'
+import { CONTENUS, EDITIONS, choisies, filtrer, nomEdition } from './editions.js'
 
 /* series : le catalogue et les séries ajoutées à la main ; own : tomes possédés et lus ; out : sorties notées. */
 export const D = { series: {}, own: {}, out: {} }
-/* db : null tant que rien n'est chargé ; cur : série ouverte ; view : écran affiché ; shown : résultats affichés. */
-export const S = { db: null, cur: '', view: '', shown: 60, busy: new Set(), alerte: '', apres: () => {} }
+/* db : null tant que rien n'est chargé ; cur : série ouverte ; view : écran affiché ; shown : résultats affichés ;
+   ouvert : ligne dépliée dans la fiche d'une série. */
+export const S = { db: null, cur: '', view: '', shown: 60, ouvert: '', busy: new Set(), alerte: '', apres: () => {} }
 
 export const ready = () => !!S.db
 export const followed = () => Object.keys(D.own).filter(i => D.series[i]).sort((a, b) => D.series[a].name.localeCompare(D.series[b].name, 'fr'))
 export const has = (i, n, f = 'has') => (D.own[i]?.[f] || []).includes(n)
 
 /* Les tomes d'une série : ceux du catalogue, complétés par ceux ajoutés à la main. */
-export function vols(i) {
+export function tous(i) {
   const m = new Map()
   for (const v of D.own[i]?.extra || []) m.set(v.n, { ...v, extra: 1 })
   for (const v of D.series[i]?.vols || []) m.set(v.n, { ...m.get(v.n), ...v, t: v.t || m.get(v.n)?.t, extra: 0 })
   return [...m.values()].sort((a, b) => a.n - b.n)
 }
+/* Les mêmes, réduits à l'édition que l'on suit. */
+export const vols = i => filtrer(i, tous(i))
 
 async function getJson(url) {
   const r = await fetch(url, { cache: 'no-cache' })
@@ -53,7 +57,13 @@ export async function openStore(base, date) {
   for (const [i, x] of Object.entries(mine.series)) if (!base[i]) D.series[i] = { ...x, vols: x.vols || [] }
   D.own = mine.own
   D.out = mine.out
-  await Promise.all(followed().map(load))
+  await Promise.all([...followed().map(load), lireContenus()])
+}
+
+/* Les chapitres des albums de comics, par fiche BnF. L'appli marche sans ce fichier. */
+async function lireContenus() {
+  if (Object.keys(CONTENUS).length) return
+  try { Object.assign(CONTENUS, (await getJson('data/chapitres.json')).albums) } catch { /* nouvel essai à la prochaine ouverture */ }
 }
 
 export function replaceAll(d) {
@@ -67,7 +77,8 @@ export async function load(i) {
   if (!s || s.vols || !S.db.base[i]) return
   const k = BNF.pack(i)
   try {
-    const all = await (packs[k] ||= getJson('data/tomes/' + k + '.json'))
+    const [all, ed] = await Promise.all([packs[k] ||= getJson('data/tomes/' + k + '.json'), packs['ed' + k] ||= getJson('data/editions/' + k + '.json').catch(() => { delete packs['ed' + k]; return {} })])
+    if (ed[i]) EDITIONS[i] = ed[i]
     if (D.series[i]) D.series[i].vols = BNF.merge(S.db.mine.series[i]?.vols, all[i]?.vols || [], today())
   } catch {
     delete packs[k]
@@ -111,6 +122,13 @@ export function toggle(i, n, f) {
   if (on) set.add(n); else set.delete(n)
   if (s.one && !on && f === 'has' && S.view === 'catalogue') return change('own/' + i, null, s.name + ' : retiré')
   const what = f === 'has' ? (on ? 'ajouté' : 'retiré') : (on ? 'lu' : 'non lu')
-  change('own/' + i, { ...o, [f]: [...set].sort((a, b) => a - b) }, `${s.name}${s.one ? '' : ' ' + n} : ${what}`)
+  const next = { ...o, [f]: [...set].sort((a, b) => a - b) }
+  // L'édition cochée est retenue avec le tome : elle ne changera pas si on suit ensuite une autre édition.
+  if (f === 'has') {
+    const ed = { ...o.ed }, e = on && !ed[n] && o.suit ? choisies(i, n) : []
+    if (e.length) ed[n] = e.map(x => ({ k: x.k, l: nomEdition(x) })); else if (!on) delete ed[n]
+    if (o.ed || e.length) next.ed = ed
+  }
+  change('own/' + i, next, `${s.name}${s.one ? '' : ' ' + n} : ${what}`)
   if (!s.vols) load(i).then(draw)
 }

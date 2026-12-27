@@ -1,0 +1,15 @@
+{
+"batgirl":{"ed":{"1":[{"k":"ark:/12148/cb44454919m","l":"DC renaissance","p":"Urban comics","y":[2015],"i":["9782365776929"]}],"2":[{"k":"ark:/12148/cb450276138","l":"DC renaissance","p":"Urban comics","y":[2016],"i":["9782365778732"]}],"3":[{"k":"ark:/12148/cb453376010","l":"DC renaissance","p":"Urban comics","y":[2017],"i":["9791026810902"]}]}},
+"daytripper":{"ed":{"1":[{"k":"ark:/12148/cb42651639r","l":"Vertigo deluxe","p":"Urban comics","y":[2012],"i":["9782365770132"]},{"k":"ark:/12148/cb45399712n","l":"Urban 5 ans, Tirage limité","p":"Urban comics","y":[2017],"i":["9791026813057"]},{"k":"ark:/12148/cb47567046j","l":"Urban comics nomad","p":"Urban comics","y":[2024],"i":["9791026829300"]}]}},
+"futures-end":{"ed":{"1":[{"k":"ark:/12148/cb443843914","l":"DC renaissance","p":"Urban comics","y":[2015],"i":["9782365776455"]}],"2":[{"k":"ark:/12148/cb44454854v","l":"DC renaissance","p":"Urban comics","y":[2015],"i":["9782365776776"]}],"3":[{"k":"ark:/12148/cb445200934","l":"DC renaissance","p":"Urban comics","y":[2016],"i":["9782365776912"]}],"4":[{"k":"ark:/12148/cb451112428","l":"DC renaissance","p":"Urban comics","y":[2016],"i":["9782365779746"]}]}},
+"hector-et-omer":{"ed":{"1":[{"k":"ark:/12148/cb35516481h","l":"Génération Dargaud","p":"Dargaud","y":[1992],"i":["9782205041194"]}],"2":[{"k":"ark:/12148/cb355895709","l":"Génération Dargaud","p":"Dargaud","y":[1993],"i":["9782205041330"]}]}},
+"l-ombre-des-lumieres":{"ed":{"1":[{"k":"ark:/12148/cb47326937n","l":"","p":"Delcourt","y":[2023],"i":["9782413081449","9782413078548"]}]}},
+"le-lievre-de-mars":{"ed":{"1":[{"k":"ark:/12148/cb343426817","l":"Grafica","p":"Glénat","y":[1993],"i":[]}]}},
+"star-wars-thrawn-zahn":{"lie":{"1":[["star-wars-thrawn",1]]}},
+"the-clone-wars-coup-de-main-sur-maarka":{"ed":{"1":[{"k":"ark:/12148/cb42783575m","l":"Star wars","p":"Delcourt","y":[2012],"i":["9782756035239"]}]}},
+"the-defenders":{"ed":{"2":[{"k":"ark:/12148/cb455810180","l":"","p":"Panini comics","y":[2018],"i":["9782809470543"],"t":"1973"},{"k":"ark:/12148/cb46853900x","l":"","p":"Panini comics","y":[2021],"i":["9782809496383"]}]}},
+"tous-des-idiots-sauf-moi":{"ed":{"1":[{"k":"ark:/12148/cb42273164s","l":"Outsider","p":"Delcourt","y":[2010],"i":["9782756020709"]}]}},
+"une-aventure-de-john-difool":{"lie":{"1":[["l-incal",1]],"2":[["l-incal",2]],"3":[["l-incal",3]],"4":[["l-incal",4]],"5":[["l-incal",5],["l-incal",6]],"6":[["l-incal",5],["l-incal",6]]}},
+"une-aventure-de-philibert-dans-l-cochon-tout-est-bon":{"ed":{"1":[{"k":"ark:/12148/cb370935814","l":"Conquistador","p":"Delcourt","y":[1999],"i":["284055416X"]}]}},
+"une-aventure-des-petits-hommes":{"lie":{"1":[["les-petits-hommes",13]],"13":[["les-petits-hommes",13]],"14":[["les-petits-hommes",14]]}}
+}

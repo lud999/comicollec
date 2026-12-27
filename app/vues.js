@@ -1,6 +1,7 @@
 /* Ce que montre chaque écran. Seul l'écran affiché est dessiné, et seules les parties qui changent sont remplacées. */
 import { $, color, day, esc, fr, iso, norm, plural, today } from './base.js'
 import { D, S, followed, has, ready, vols } from './etat.js'
+import { annees, chapitres, choisies, contenu, deja, editions, groupes, nomEdition, possedes, resume, suivie } from './editions.js'
 
 const btn = (a, k, t, x = '') => `<button data-a="${a}" data-k="${esc(k)}" ${x}>${t}</button>`
 const link = i => `<h3><a href="#s-${esc(i)}">${esc(D.series[i].name)}</a></h3>`
@@ -79,17 +80,34 @@ function etagere(ids) {
   })
 }
 
+/* ---------- Déjà dans la collection ---------- */
+
+function album(id) {
+  const [i, n] = id.split('|'), s = D.series[i]
+  return `<a href="#s-${esc(i)}">${esc(s.name)}${s.one ? '' : ' ' + n}</a>`
+}
+/* L'avertissement d'un album dont on a déjà des chapitres, ou la même histoire dans une autre édition. */
+function doublon(i, n, index) {
+  const d = deja(i, n, index), out = []
+  if (d.vus) {
+    const tout = d.vus === d.total ? (d.total > 1 ? `Les ${d.total} chapitres sont` : 'Ce chapitre est') : `${plural(d.vus, 'chapitre')} sur ${d.total} ${d.vus > 1 ? 'sont' : 'est'}`
+    out.push(`${tout} ${d.sur < d.vus ? 'peut-être ' : ''}déjà dans ta collection : ${d.albums.slice(0, 4).map(a => `${album(a.id)} (${esc(resume(a.liste))})`).join(', ')}${d.albums.length > 4 ? '…' : ''}`)
+  }
+  if (d.histoires.length) out.push(`Même titre et même auteur que ${d.histoires.map(album).join(', ')}, que tu as déjà.`)
+  return out.map(t => `<p class="double">${t}</p>`).join('')
+}
+
 /* ---------- À acheter ---------- */
 
 function acheter(ids) {
-  const parts = new Map()
+  const parts = new Map(), index = possedes()
   for (const i of ids.filter(i => !D.series[i].one)) {
     const v = vols(i).filter(x => !has(i, x.n)), s = D.series[i]
     if (v.length) parts.set(i, board(s.kind === 'comics' ? 'comics' : '', `${esc(s.name)} <small>${plural(v.length, 'tome')}</small>`, 'ul',
-      v.map(x => `<li class="row"><div><span class="num">${x.n}</span> ${esc(x.t || '')} ${x.y ? `<small>${esc(x.y)}</small>` : ''}</div><div class="acts">${btn('has', i + '|' + x.n, "Je l'ai")}</div></li>`).join('')))
+      v.map(x => `<li class="row"><div><span class="num">${x.n}</span> ${esc(x.t || '')} ${x.y ? `<small>${esc(x.y)}</small>` : ''}${doublon(i, x.n, index)}</div><div class="acts">${btn('has', i + '|' + x.n, "Je l'ai")}</div></li>`).join('')))
   }
   const wish = ids.filter(i => D.series[i].one && !has(i, 1))
-  if (wish.length) parts.set('*', board('one', 'Histoires complètes', 'ul', wish.map(i => `<li class="row"><div>${link(i)}<small>${esc(D.series[i].hint)}</small></div><div class="acts">${btn('has', i + '|1', "Je l'ai")}</div></li>`).join('')))
+  if (wish.length) parts.set('*', board('one', 'Histoires complètes', 'ul', wish.map(i => `<li class="row"><div>${link(i)}<small>${esc(D.series[i].hint)}</small>${doublon(i, 1, index)}</div><div class="acts">${btn('has', i + '|1', "Je l'ai")}</div></li>`).join('')))
   const vide = ids.length ? '<p>Tu as tous les tomes parus de tes séries.</p>' : '<p class="soft">Suis une série pour voir ici les tomes qui te manquent.</p>'
   rendreListe('buy', parts, place => [...parts.keys()].map(place).join('') || vide)
 }
@@ -150,17 +168,40 @@ export function catalogue() {
 
 /* ---------- Fiche d'une série ---------- */
 
+/* Le choix de l'édition suivie, s'il y en a plusieurs. */
+function choixEdition(i) {
+  const g = groupes(i), s = suivie(i)
+  if (g.length < 2) return ''
+  return `<label class="find">Mon édition<select data-c="suit" data-k="${esc(i)}"><option value="">Toutes les éditions</option>${g.map(x => `<option value="${esc(x.nom)}"${x.nom === s ? ' selected' : ''}>${esc(x.nom)} (${plural(x.nums.length, 'tome')})</option>`).join('')}</select></label>`
+}
+
+/* Ce qui distingue un album : ses éditions et, pour un comics, ses chapitres. */
+function details(i, x, index) {
+  const s = D.series[i], k = i + '|' + x.n, eds = editions(i, x.n), mes = choisies(i, x.n), c = contenu(i, x.n)
+  const out = []
+  if (has(i, x.n) && mes.length) out.push(`<small>${mes.length > 1 ? 'Tes éditions' : 'Ton édition'} : ${mes.map(e => esc(nomEdition(e))).join(' ; ')}</small>`)
+  if (c.texte) out.push(`<small>Contient ${esc(resume(chapitres(c.texte)))}</small>`)
+  out.push(doublon(i, x.n, index))
+  const boutons = []
+  if (eds.length > 1) boutons.push(btn('ouvrir', 'ed|' + k, plural(eds.length, 'édition'), `class="plain" aria-expanded="${S.ouvert === 'ed|' + k}"`))
+  if (s.kind === 'comics') boutons.push(btn('ouvrir', 'ch|' + k, c.texte ? 'Corriger les chapitres' : 'Noter les chapitres', `class="plain" aria-expanded="${S.ouvert === 'ch|' + k}"`))
+  if (boutons.length) out.push(`<div class="acts plus">${boutons.join('')}</div>`)
+  if (S.ouvert === 'ed|' + k) out.push(`<p class="soft">Touche celles que tu as.</p><ul class="eds">${eds.map((e, m) => `<li><button data-a="ed" data-k="${esc(k)}|${m}" aria-pressed="${has(i, x.n) && mes.some(y => y.k === e.k)}">${esc(nomEdition(e))}${e.t ? `, « ${esc(e.t)} »` : ''} <small>${esc([e.l && e.p, annees(e)].filter(Boolean).join(', '))}</small></button></li>`).join('')}</ul>`)
+  if (S.ouvert === 'ch|' + k) out.push(`<form data-f="ch" data-k="${esc(k)}"><label>Chapitres, comme écrits dans l'album<input name="ch" maxlength="600" value="${esc(c.texte)}" placeholder="Batman (2011) #1-7, Annual #1"></label><button class="go">Enregistrer</button></form>`)
+  return out.join('')
+}
+
 function ficheSerie(i) {
-  const s = D.series[i], v = vols(i), mine = !!D.own[i]
+  const s = D.series[i], v = vols(i), mine = !!D.own[i], index = possedes()
   const about = !s.vols ? 'Chargement des tomes…' : !s.synced ? attente(i)
     : `${s.hint ? esc(s.hint) + ', ' : ''}${s.one ? 'histoire complète' : plural(v.length, 'tome paru', 'tomes parus')}, catalogue du ${esc(fr(s.synced, { day: 'numeric', month: 'long' }))}`
   const act = mine
     ? btn('all', i, v.length && v.every(x => has(i, x.n)) ? 'Tout décocher' : s.one ? "Je l'ai" : "J'ai tous les tomes")
     : btn('follow', i, s.one ? 'Ajouter à mes envies' : 'Suivre cette série', 'class="go"')
   const row = x => `<li class="row"><div><span class="num">${x.n}</span> ${esc(x.t || '')}
-    <small>${esc(x.y || '')}${/^ark:[\w/:.-]+$/.test(x.ark || '') ? ` <a href="https://catalogue.bnf.fr/${x.ark}">fiche BnF</a>` : ''}${x.extra ? ' ajouté à la main' : ''}</small></div>
+    <small>${esc(x.y || '')}${/^ark:[\w/:.-]+$/.test(x.ark || '') ? ` <a href="https://catalogue.bnf.fr/${x.ark}">fiche BnF</a>` : ''}${x.extra ? ' ajouté à la main' : ''}</small>${details(i, x, index)}</div>
     <div class="acts">${x.extra ? btn('rmvol', i + '|' + x.n, 'Supprimer', 'class="plain"') : ''}${btn('has', i + '|' + x.n, "Je l'ai", `aria-pressed="${has(i, x.n)}"`)}${btn('read', i + '|' + x.n, 'Lu', `aria-pressed="${has(i, x.n, 'read')}"`)}</div></li>`
-  return `<h2>${esc(s.name)}</h2><p class="soft">${about}</p><p class="acts">${act}</p>${board(s.kind === 'comics' ? 'comics' : '', '', 'ul', v.map(row).join(''))}<h2>Un tome manque dans la liste ?</h2>`
+  return `<h2>${esc(s.name)}</h2><p class="soft">${about}</p><p class="acts">${act}</p>${choixEdition(i)}${board(s.kind === 'comics' ? 'comics' : '', '', 'ul', v.map(row).join(''))}<h2>Un tome manque dans la liste ?</h2>`
 }
 
 function serie() {
