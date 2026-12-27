@@ -8,6 +8,7 @@ Une appli pour suivre sa collection de BD franco-belges et de comics en version 
 
 - `index.html` est la page, et `app/` son code : `vues.js` dessine les écrans, `etat.js` tient les données, `main.js` les boutons et formulaires, `style.css` l'apparence.
 - `app/collection.js` lit et protège la collection, enregistrée dans le navigateur de chaque appareil. Il en garde trois copies de secours, une par jour d'utilisation. Le bouton « Sauvegarder ma collection » en donne une copie dans un fichier.
+- `app/lecture.js` tient ce qui est lu : un tome entier, ou certains de ses chapitres, qu'on possède le tome ou non.
 - `app/compte.js` et `app/synchro.js` relient la collection à un compte en ligne, si `app/config.js` est rempli.
 - `app/couvertures.js` affiche les couvertures visibles : celles de la BnF, gardées sur l'appareil avec leur date, puis celles d'Open Library. Sans image, un dos dessiné porte le titre et le numéro.
 - `sw.js` garde l'appli et les tomes déjà vus sur l'appareil, pour l'ouvrir sans réseau.

@@ -70,6 +70,15 @@ function mergeField(base, a, b) {
   }
   return out
 }
+/* Les chapitres lus : cochés sur deux appareils, ils s'ajoutent, même dans un même tome. */
+function mergeLus(base, a, b) {
+  const out = {}
+  for (const n of new Set([...Object.keys(a || {}), ...Object.keys(b || {})])) {
+    const l = mergeList(base?.[n], a?.[n], b?.[n])
+    if (l.length) out[n] = l
+  }
+  return Object.keys(out).length ? out : undefined
+}
 function mergeDoc(part, base, a, b) {
   if (same(a, b) || same(b, base)) return a
   if (same(a, base)) return b
@@ -77,7 +86,9 @@ function mergeDoc(part, base, a, b) {
   if (!a || !b) return a || b
   if (part !== 'own') return a
   const other = {}
-  for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) if (!['has', 'read', 'extra'].includes(k)) { const v = mergeField(base?.[k], a[k], b[k]); if (v !== undefined) other[k] = v }
+  for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) if (!['has', 'read', 'extra'].includes(k)) { const v = (k === 'lus' ? mergeLus : mergeField)(base?.[k], a[k], b[k]); if (v !== undefined) other[k] = v }
+  // Suivie sur un appareil, seulement lue sur l'autre : elle est suivie.
+  if (!a.hors || !b.hors) delete other.hors
   return { ...other, has: mergeList(base?.has, a.has, b.has), read: mergeList(base?.read, a.read, b.read), extra: mergeList(base?.extra, a.extra, b.extra, x => x.n) }
 }
 function merge(base, a, b) {
@@ -98,11 +109,12 @@ function regroup(d, moved, known) {
     const o = Object.hasOwn(d.own, old) && d.own[old], first = Object.values(to)[0]?.[0]
     if (!o || known[old] || !first) continue
     hit = true
-    const goal = n => to[n] || [first, +n], into = id => d.own[id] ||= { has: [], read: [], extra: [] }
+    const goal = n => to[n] || [first, +n], into = id => d.own[id] ||= { has: [], read: [], extra: [], ...o.hors && { hors: true } }
     into(first)
     for (const k of ['has', 'read']) for (const n of o[k] || []) { const [id, m] = goal(n), x = into(id); if (!(x[k] ||= []).includes(m)) x[k] = [...x[k], m].sort((a, b) => a - b) }
     for (const v of o.extra || []) { const [id, m] = goal(v.n), x = into(id); if (!(x.extra ||= []).some(y => y.n === m)) x.extra = [...x.extra, { ...v, n: m }] }
-    for (const k of Object.keys(o)) if (!['has', 'read', 'extra'].includes(k) && isObj(o[k])) for (const n in o[k]) { const [id, m] = goal(n), x = into(id); x[k] = { [m]: o[k][n], ...x[k] } }
+    for (const k of Object.keys(o)) if (!['has', 'read', 'extra'].includes(k) && isObj(o[k])) for (const n in o[k]) { const [id, m] = goal(n), x = into(id), v = k === 'lus' && x.lus?.[m] ? [...new Set([...x.lus[m], ...o.lus[n]])] : x[k]?.[m] ?? o[k][n]; x[k] = { ...x[k], [m]: v } }
+    if (!o.hors) for (const id of new Set([first, ...Object.values(to).map(x => x[0])])) if (d.own[id]) delete d.own[id].hors
     for (const s of Object.values(d.out)) if (s.s === old) [s.s, s.n] = goal(s.n)
     delete d.own[old]
   }
