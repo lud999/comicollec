@@ -56,7 +56,10 @@ ul{list-style:none;margin:0;padding:0}.row{padding:12px 14px;border-top:1px soli
 <main>
 <p id="warn" role="alert" hidden></p>
 <section id="v-etagere"><label class="find">Chercher une série suivie<input id="qshelf" type="search"></label><div id="shelf"></div>
-<details id="save" hidden><summary>Sauvegarder ma collection</summary><p class="soft">Ta collection est enregistrée sur cet appareil. Garde une copie, ou copie-la sur un autre appareil avec ce fichier.</p><div class="acts"><button id="exp">Télécharger ma collection</button><button id="imp">Reprendre un fichier</button><input id="file" type="file" accept=".json,application/json" hidden></div></details></section>
+<details id="save" hidden><summary>Sauvegarder ma collection</summary><div id="compte" hidden><h2>Mon compte</h2><p id="etat" class="soft" role="status"></p>
+<form id="fcon"><label>Adresse e-mail<input id="cm" type="email" autocomplete="username" required></label><label>Mot de passe<input id="cp" type="password" autocomplete="current-password" required></label><button class="go" id="cb">Se connecter</button></form>
+<p class="acts" id="con" hidden><button id="syn">Synchroniser maintenant</button><button id="dec" class="plain">Se déconnecter</button></p><h2>Mes copies</h2></div>
+<p class="soft">Ta collection est enregistrée sur cet appareil. Garde une copie, ou copie-la sur un autre appareil avec ce fichier.</p><div class="acts"><button id="exp">Télécharger ma collection</button><button id="imp">Reprendre un fichier</button><input id="file" type="file" accept=".json,application/json" hidden></div></details></section>
 <section id="v-acheter" hidden><h2>Tomes parus qu'il te manque</h2><div id="buy"></div></section>
 <section id="v-sorties" hidden><h2>Prochaines sorties</h2>
 <details id="dout"><summary>Noter une sortie</summary><form id="fout"><label>Série<select id="os" required></select></label><label>Tome<input id="on" type="number" min="1" max="999" required></label><label>Date de sortie<input id="od" type="date" required></label><label>Titre (facultatif)<input id="ot" maxlength="120"></label><label>ISBN (facultatif)<input id="oi" inputmode="numeric" maxlength="20"></label><button class="go" id="ob">Ajouter la sortie</button></form></details>
@@ -70,6 +73,9 @@ ul{list-style:none;margin:0;padding:0}.row{padding:12px 14px;border-top:1px soli
 </main>
 <div id="toast" role="status" hidden><span></span><button>Annuler</button></div>
 <script src="bnf.js"></script>
+<script src="collection.js"></script>
+<script src="config.js"></script>
+<script src="compte.js"></script>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
@@ -87,18 +93,25 @@ const has=(i,n,f='has')=>(D.own[i]?.[f]||[]).includes(n)
 function vols(i){const m=new Map();for(const v of D.own[i]?.extra||[])m.set(v.n,{...v,extra:1});for(const v of D.series[i]?.vols||[])m.set(v.n,{...m.get(v.n),...v,t:v.t||m.get(v.n)?.t,extra:0});return[...m.values()].sort((a,b)=>a.n-b.n)}
 
 /* La collection vit dans le navigateur. Le catalogue commun vient du site : un index, puis les tomes par paquets, à la demande. */
-const read=c=>{try{return JSON.parse(localStorage.getItem('mesbd.'+c))||{}}catch{return{}}},getJson=async u=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw Error(u);return r.json()}
-/* Reporte sur la bonne série les tomes cochés dans une fiche qui a été regroupée depuis. */
-function regroup(mine,moved,base){let hit=false;for(const[old,to]of Object.entries(moved)){const o=mine.own[old];if(!o||base[old])continue;hit=true
-  for(const n in to){const[id,m]=to[n],x=mine.own[id]||={has:[],read:[],extra:[]};for(const k of['has','read'])if((o[k]||[]).includes(+n)&&!(x[k]||=[]).includes(m))x[k].push(m)}
-  const first=Object.values(to)[0][0];for(const x of Object.values(mine.out))if(x.s==old)x.s=first;delete mine.own[old]}return hit}
-async function openStore(base,date){const mine={series:read('series'),own:read('own'),out:read('out')},keep=c=>localStorage.setItem('mesbd.'+c,JSON.stringify(mine[c]))
- if(regroup(mine,moved,base)){keep('own');keep('out')}
+const getJson=async u=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw Error(u);return r.json()}
+async function openStore(base,date){const{data:mine,repaired}=COLLECTION.open(localStorage,today()),keep=c=>localStorage.setItem('mesbd.'+c,JSON.stringify(mine[c]))
+ if(COLLECTION.regroup(mine,moved,base)){keep('own');keep('out')}
+ if(repaired!==null)abime=repaired?`L'enregistrement de ta collection était abîmé. L'appli a repris la copie du ${fr(repaired,{day:'numeric',month:'long'})} : vérifie tes derniers ajouts.`:"L'enregistrement de ta collection est abîmé et cet appareil n'en a pas de copie. Reprends un fichier de sauvegarde, ou connecte-toi à ton compte."
  D.series={};for(const i in base)D.series[i]={...base[i],synced:date};for(const[i,x]of Object.entries(mine.series))if(!base[i])D.series[i]={...x,vols:x.vols||[]}
  D.own=mine.own;D.out=mine.out
  db={mine,base,date,doc:p=>{const[c,i]=p.split('/');return{set:async d=>{mine[c][i]=d;keep(c)},delete:async()=>{delete mine[c][i];keep(c)}}},replace:d=>{for(const c of['series','own','out']){mine[c]=d[c]||{};keep(c)}}}
  await Promise.all(followed().map(load))}
-const packs={};let moved={}
+const packs={};let moved={},abime=''
+/* Synchronisation : à l'ouverture, après chaque changement, au retour sur l'appli et au retour du réseau. */
+const compte=COMPTE.creer({...COMPTE_CONFIG,store:localStorage,lock:f=>navigator.locks?navigator.locks.request('mesbd',f):f()})
+let attente,encours=null,encore=false
+const etat=(t)=>{const s=compte.session();$('fcon').hidden=!!s;$('con').hidden=!s;$('etat').textContent=t||(s?'Connecté avec '+s.email+'.':'Connecte-toi pour retrouver la même collection sur tous tes appareils.')}
+const bientot=()=>{if(!compte.actif||!compte.session())return;clearTimeout(attente);attente=setTimeout(synchro,1500)}
+function synchro(){if(!compte.actif||!db||!compte.session())return;if(encours){encore=true;return encours}clearTimeout(attente);etat('Synchronisation…')
+ return encours=(async()=>{try{await Promise.all(Object.values(queue));const r=await compte.synchroniser();if(r.changed){await openStore(db.base,db.date);if(cur)await load(cur);draw()}if(r.again)encore=true
+   etat('Collection synchronisée à '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+'.')}
+  catch(e){etat(e instanceof COMPTE.Refus?e.message:'Pas encore synchronisée : '+(e instanceof TypeError||e.name=='TimeoutError'?'pas de connexion.':e.message)+' Tes changements restent sur cet appareil.');if(e instanceof COMPTE.Refus)say(e.message)}
+  encours=null;if(encore){encore=false;bientot()}})()}
 async function load(i){const s=D.series[i];if(!s||s.vols||!db.base[i])return;const k=BNF.pack(i)
  try{const all=await(packs[k]||=getJson('data/tomes/'+k+'.json'));if(D.series[i])D.series[i].vols=BNF.merge(db.mine.series[i]?.vols,all[i]?.vols||[],today())}
  catch{delete packs[k];warn("Des tomes n'ont pas pu être chargés. Vérifie ta connexion, puis recharge la page.")}}
@@ -110,7 +123,7 @@ async function lookup(i){if(!db||busy.has(i)||db.base[i])return;busy.add(i);draw
 /* Une écriture à la fois par document. */
 const queue={}
 function put(path,data){const[c,i]=path.split('/');if(data)D[c][i]=data;else delete D[c][i];draw()
- return queue[path]=(queue[path]||Promise.resolve()).then(()=>data?db.doc(path).set(data):db.doc(path).delete()).catch(()=>warn("Le dernier changement n'a pas pu être enregistré. Recharge la page et recommence."))}
+ return queue[path]=(queue[path]||Promise.resolve()).then(()=>data?db.doc(path).set(data):db.doc(path).delete()).then(bientot).catch(()=>warn("Le dernier changement n'a pas pu être enregistré. Recharge la page et recommence."))}
 function change(path,data,msg){if(!ready())return say('Ta collection se charge encore.');const[c,i]=path.split('/'),old=D[c][i];put(path,data);if(msg)say(msg,()=>put(path,old))}
 function warn(t){$('warn').textContent=t;$('warn').hidden=!t}
 let timer;function say(t,undo){const b=$('toast');b.hidden=false;b.firstChild.textContent=t;b.lastChild.hidden=!undo;b.lastChild.onclick=()=>{b.hidden=true;undo()};clearTimeout(timer);timer=setTimeout(()=>b.hidden=true,6000)}
@@ -187,8 +200,13 @@ $('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjec
 $('imp').onclick=()=>$('file').click()
 $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return
  try{const d=JSON.parse(await f.text()),obj=x=>x&&typeof x=='object'&&!Array.isArray(x);if(d.appli!='mes-bd'||![d.series,d.own,d.out].every(obj)||!Object.values(d.own).every(o=>Array.isArray(o.has))||!Object.values(d.series).every(x=>typeof x.name=='string'))throw 0
-  const old={series:db.mine.series,own:D.own,out:D.out},use=async x=>{db.replace(x);await openStore(db.base,db.date);draw()};await use(d);say('Collection du '+(/^\d{4}-\d\d-\d\d$/.test(d.date)?fr(d.date,{day:'numeric',month:'long'}):'fichier')+' reprise',()=>use(old))}
+  const old={series:db.mine.series,own:D.own,out:D.out},use=async x=>{db.replace(x);await openStore(db.base,db.date);draw()};await use(d);bientot();say('Collection du '+(/^\d{4}-\d\d-\d\d$/.test(d.date)?fr(d.date,{day:'numeric',month:'long'}):'fichier')+' reprise',()=>use(old).then(bientot))}
  catch{say("Ce fichier n'est pas une sauvegarde de l'appli.")}}
+$('compte').hidden=!compte.actif;etat()
+$('fcon').onsubmit=async e=>{e.preventDefault();$('cb').disabled=true;etat('Connexion…');try{await compte.connecter($('cm').value.trim(),$('cp').value);e.target.reset();etat();synchro()}catch(x){etat(x instanceof TypeError?'Pas de connexion. Réessaie plus tard.':x.message)}$('cb').disabled=false}
+$('syn').onclick=synchro
+$('dec').onclick=()=>{compte.deconnecter();etat();say('Déconnecté. Ta collection reste sur cet appareil.')}
+addEventListener('online',synchro);document.addEventListener('visibilitychange',synchro)
 $('qshelf').oninput=draw
 let typing;$('qcat').oninput=()=>{clearTimeout(typing);typing=setTimeout(()=>{shown=60;if(ready())drawCat()},120)}
 for(const x of['fk','fo','fs'])$(x).onchange=()=>{shown=60;if(ready())drawCat()}
@@ -200,8 +218,8 @@ addEventListener('hashchange',go);go()
 ;(async()=>{const slow=setTimeout(()=>warn('Le catalogue met du temps à arriver. Vérifie ta connexion.'),10000);let base={},date=today()
  try{const x=await getJson('data/catalogue.json');date=x.date;moved=x.moved||{};for(const[i,name,hint,t,n,c]of x.series)base[i]={name,hint,kind:t&1?'comics':'bd',one:!!(t&2),n,c};warn('')}
  catch{warn("Le catalogue n'a pas pu être chargé. Vérifie ta connexion, puis recharge la page.")}
- clearTimeout(slow);await openStore(base,date);$('save').hidden=false;navigator.storage?.persist?.().catch(()=>{})
- addEventListener('storage',e=>{const c=e.key?.slice(6);if(e.key?.startsWith('mesbd.')&&(c=='own'||c=='out')){D[c]=db.mine[c]=read(c);Promise.all(followed().map(load)).then(draw)}})
+ clearTimeout(slow);await openStore(base,date);if(abime)warn(abime);synchro();$('save').hidden=false;navigator.storage?.persist?.().catch(()=>{})
+ addEventListener('storage',e=>{const c=e.key?.slice(6);const d=e.key?.startsWith('mesbd.')&&(c=='own'||c=='out')&&COLLECTION.readPart(localStorage,c);if(d){D[c]=db.mine[c]=d;Promise.all(followed().map(load)).then(draw)}})
  if(cur)await load(cur);draw()
  if(Object.keys(base).length)for(const i of Object.keys(D.own))if(D.series[i]&&!base[i]&&D.series[i].synced!=today())await lookup(i)})()
 }</script>
