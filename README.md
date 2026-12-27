@@ -9,6 +9,7 @@ Une appli pour suivre sa collection de BD franco-belges et de comics en version 
 - `index.html` est la page, et `app/` son code : `vues.js` dessine les écrans, `etat.js` tient les données, `main.js` les boutons et formulaires, `style.css` l'apparence.
 - `app/collection.js` lit et protège la collection, enregistrée dans le navigateur de chaque appareil. Il en garde trois copies de secours, une par jour d'utilisation. Le bouton « Sauvegarder ma collection » en donne une copie dans un fichier.
 - `app/compte.js` et `app/synchro.js` relient la collection à un compte en ligne, si `app/config.js` est rempli.
+- `app/couvertures.js` affiche les couvertures visibles : celles de la BnF, gardées sur l'appareil avec leur date, puis celles d'Open Library. Sans image, un dos dessiné porte le titre et le numéro.
 - `sw.js` garde l'appli et les tomes déjà vus sur l'appareil, pour l'ouvrir sans réseau.
 - `bnf.js` cherche les tomes parus dans le catalogue de la BnF.
 - `data/catalogue.json` est la liste des séries et des histoires complètes. Les tomes sont dans `data/tomes/`, en 256 paquets que l'appli charge au besoin.
@@ -47,5 +48,7 @@ Les chapitres des comics ne sont pas mis à jour la nuit. `node outils/chapitres
 ## Données
 
 Tomes parus : catalogue général de la Bibliothèque nationale de France, sous Licence Ouverte.
+
+Couvertures : [service Couvertures de la BnF](https://api.bnf.fr/fr/api-service-couvertures-du-catalogue-general), qui demande d'indiquer la source et la date de récupération, et [Open Library](https://openlibrary.org/dev/docs/api/covers), limité à 100 demandes par ISBN toutes les 5 minutes.
 
 Chapitres des comics : [Grand Comics Database™](https://www.comics.org) et [Wikipédia en français](https://fr.wikipedia.org), sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).

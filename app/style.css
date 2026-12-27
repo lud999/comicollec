@@ -67,16 +67,10 @@ summary::-webkit-details-marker{display:none}
 @media(max-width:999px){.next:empty{display:none}
 .next{text-align:center}}
 .books{display:flex;gap:4px;overflow-x:auto;padding:12px 14px 12px 3px}
-.books button{flex:none;width:44px;min-height:104px;padding:9px 0 7px;border:0;border-radius:4px;font-size:17px;font-weight:800;display:flex;flex-direction:column;justify-content:space-between;align-items:center;background:linear-gradient(90deg,#0003,#0000 16% 86%,#0002) var(--c);color:#fff}
-.books button i{font:600 11px/1 Figtree,sans-serif;writing-mode:vertical-rl;max-height:62px;overflow:hidden;white-space:nowrap}
-.books button .solo{max-height:92px}
-.books button[aria-pressed=false] .solo{visibility:visible!important}
-.books button[aria-pressed=false]{background:var(--field);color:var(--soft);border:1.5px dashed light-dark(#a9acc2,#5d6189)}
-.books button[aria-pressed=false] i{visibility:hidden}
 ul{list-style:none;margin:0;padding:0}
 .row{padding:12px 14px;border-top:1px solid var(--line);display:flex;gap:10px 14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .row:first-child{border:0}
-.row>div:first-child{flex:1 1 200px}
+.row>div:first-child,.row>.couv+div{flex:1 1 200px}
 .row.out>div:nth-child(2){flex:1 1 150px}
 .acts{display:flex;gap:8px;flex-wrap:wrap}
 .num{display:inline-block;min-width:32px;font-weight:800;font-size:18px}
@@ -101,3 +95,18 @@ ul{list-style:none;margin:0;padding:0}
 .eds button[aria-pressed=true] small{color:inherit}
 .row form{margin:8px 0 0;padding:12px;grid-template-columns:1fr auto}
 @media(max-width:560px){.row form{grid-template-columns:1fr}}
+/* Couvertures : un dos dessiné, recouvert par l'image quand elle existe. */
+.couv{position:relative;flex:none;display:flex;flex-direction:column;justify-content:space-between;width:56px;height:78px;padding:6px 5px 4px;overflow:hidden;border-radius:4px;background:linear-gradient(90deg,#0004,#0000 9% 90%,#0002) var(--c);color:#fff;text-align:left}
+.couv i{font:700 9.5px/1.15 Figtree,sans-serif;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4}
+.couv b{font-size:17px;line-height:1;font-weight:800;text-align:right}
+.couv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--field)}
+.books button{flex:none;padding:0;border:0;background:none;border-radius:4px}
+.books .couv{width:78px;height:106px;padding:8px 7px 6px}
+.books .couv i{font-size:11px;-webkit-line-clamp:5}
+.books .couv b{font-size:22px}
+.books .couv.vue b{position:absolute;z-index:1;right:0;bottom:0;padding:4px 7px;font-size:15px;border-radius:6px 0 4px 0;background:#15162ae6;color:#fff}
+.books button[aria-pressed=false] .couv{background:var(--field);color:var(--soft);outline:1.5px dashed light-dark(#8f93ad,#6d719c);outline-offset:-1.5px}
+.books button[aria-pressed=false] .couv img{opacity:.5;filter:grayscale(1)}
+.books button[aria-pressed=false] .couv.vue i{visibility:hidden}
+.row>.couv{align-self:flex-start}
+.row>.couv+div{flex-basis:150px}

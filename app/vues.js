@@ -1,11 +1,15 @@
 /* Ce que montre chaque écran. Seul l'écran affiché est dessiné, et seules les parties qui changent sont remplacées. */
 import { $, color, day, esc, fr, iso, norm, plural, today } from './base.js'
+import { poser } from './couvertures.js'
 import { D, S, followed, has, ready, vols } from './etat.js'
 import { annees, chapitres, choisies, contenu, deja, editions, groupes, nomEdition, possedes, resume, suivie } from './editions.js'
 
 const btn = (a, k, t, x = '') => `<button data-a="${a}" data-k="${esc(k)}" ${x}>${t}</button>`
 const link = i => `<h3><a href="#s-${esc(i)}">${esc(D.series[i].name)}</a></h3>`
 const board = (kind, title, tag, inside) => `<div class="board ${kind}">${title ? `<h2>${title}</h2>` : ''}<${tag}>${inside}</${tag}></div>`
+
+/* La place d'une couverture : un dos dessiné, que couvertures.js recouvre s'il trouve l'image. n vide : le premier tome. */
+const couv = (i, n, texte = D.series[i].name) => `<span class="couv" data-v="${esc(i)}|${n || ''}" style="--c:${color(i)}" aria-hidden="true"><i>${esc(texte)}</i>${n && !D.series[i].one ? `<b>${n}</b>` : ''}</span>`
 
 /* Remplace le contenu d'un élément s'il a changé. */
 const dernier = new Map()
@@ -51,7 +55,7 @@ const prochaine = i => Object.values(D.out).filter(o => o.s === i && !has(i, o.n
 function ligneSerie(i) {
   const v = vols(i), got = v.filter(x => has(i, x.n)).length, missing = v.length - got, o = prochaine(i)
   const state = !v.length ? (S.busy.has(i) ? 'Recherche…' : 'En attente') : missing ? plural(missing, 'manquant') : 'À jour'
-  const books = v.map(x => btn('has', i + '|' + x.n, `<i>${esc(x.t || D.series[i].name)}</i>${x.n}`, `aria-pressed="${has(i, x.n)}" aria-label="Tome ${x.n}${x.t ? ', ' + esc(x.t) : ''}"`)).join('')
+  const books = v.map(x => btn('has', i + '|' + x.n, couv(i, x.n, x.t || D.series[i].name), `aria-pressed="${has(i, x.n)}" aria-label="Tome ${x.n}${x.t ? ', ' + esc(x.t) : ''}"`)).join('')
   return `<article class="serie" style="--c:${color(i)}"><div class="line">${link(i)}
     <span class="pill ${!v.length ? '' : missing ? 'mid' : 'ok'}">${state}</span>
     <div class="prog"><span class="bar"><b style="width:${v.length ? got / v.length * 100 : 0}%"></b></span>${got} sur ${v.length}</div>
@@ -59,7 +63,7 @@ function ligneSerie(i) {
     <div class="books">${books}</div></article>`
 }
 
-const dos = i => `<button data-a="has" data-k="${esc(i)}|1" style="--c:${color(i)}" aria-pressed="${has(i, 1)}" aria-label="${esc(D.series[i].name)}"><i class="solo">${esc(D.series[i].name)}</i></button>`
+const dos = i => `<button data-a="has" data-k="${esc(i)}|1" aria-pressed="${has(i, 1)}" aria-label="${esc(D.series[i].name)}">${couv(i, 1)}</button>`
 
 function etagere(ids) {
   const q = norm($('qshelf').value)
@@ -104,10 +108,10 @@ function acheter(ids) {
   for (const i of ids.filter(i => !D.series[i].one)) {
     const v = vols(i).filter(x => !has(i, x.n)), s = D.series[i]
     if (v.length) parts.set(i, board(s.kind === 'comics' ? 'comics' : '', `${esc(s.name)} <small>${plural(v.length, 'tome')}</small>`, 'ul',
-      v.map(x => `<li class="row"><div><span class="num">${x.n}</span> ${esc(x.t || '')} ${x.y ? `<small>${esc(x.y)}</small>` : ''}${doublon(i, x.n, index)}</div><div class="acts">${btn('has', i + '|' + x.n, "Je l'ai")}</div></li>`).join('')))
+      v.map(x => `<li class="row">${couv(i, x.n, x.t || s.name)}<div><span class="num">${x.n}</span> ${esc(x.t || '')} ${x.y ? `<small>${esc(x.y)}</small>` : ''}${doublon(i, x.n, index)}</div><div class="acts">${btn('has', i + '|' + x.n, "Je l'ai")}</div></li>`).join('')))
   }
   const wish = ids.filter(i => D.series[i].one && !has(i, 1))
-  if (wish.length) parts.set('*', board('one', 'Histoires complètes', 'ul', wish.map(i => `<li class="row"><div>${link(i)}<small>${esc(D.series[i].hint)}</small>${doublon(i, 1, index)}</div><div class="acts">${btn('has', i + '|1', "Je l'ai")}</div></li>`).join('')))
+  if (wish.length) parts.set('*', board('one', 'Histoires complètes', 'ul', wish.map(i => `<li class="row">${couv(i, 1)}<div>${link(i)}<small>${esc(D.series[i].hint)}</small>${doublon(i, 1, index)}</div><div class="acts">${btn('has', i + '|1', "Je l'ai")}</div></li>`).join('')))
   const vide = ids.length ? '<p>Tu as tous les tomes parus de tes séries.</p>' : '<p class="soft">Suis une série pour voir ici les tomes qui te manquent.</p>'
   rendreListe('buy', parts, place => [...parts.keys()].map(place).join('') || vide)
 }
@@ -126,7 +130,7 @@ function sorties(ids) {
 
   const since = iso(new Date(Date.now() - 120 * 864e5))
   const news = ids.flatMap(i => (D.series[i].vols || []).filter(v => recent(v) >= since).map(v => [i, v])).sort((a, b) => recent(b[1]).localeCompare(recent(a[1])))
-  rendre('news', news.length ? board('comics', '', 'ul', news.map(([i, v]) => `<li class="row"><div>${link(i)}Tome ${v.n}${v.t ? ', ' + esc(v.t) : ''}<br><small>Fiche du ${esc(fr(recent(v), { day: 'numeric', month: 'long', year: 'numeric' }))}</small></div><div class="acts">${btn('has', i + '|' + v.n, has(i, v.n) ? 'Dans ma collection' : "Je l'ai", `aria-pressed="${has(i, v.n)}"`)}</div></li>`).join(''))
+  rendre('news', news.length ? board('comics', '', 'ul', news.map(([i, v]) => `<li class="row">${couv(i, v.n, v.t || D.series[i].name)}<div>${link(i)}Tome ${v.n}${v.t ? ', ' + esc(v.t) : ''}<br><small>Fiche du ${esc(fr(recent(v), { day: 'numeric', month: 'long', year: 'numeric' }))}</small></div><div class="acts">${btn('has', i + '|' + v.n, has(i, v.n) ? 'Dans ma collection' : "Je l'ai", `aria-pressed="${has(i, v.n)}"`)}</div></li>`).join(''))
     : '<p class="soft">Rien de nouveau dans tes séries depuis quatre mois.</p>')
 
   const sel = $('os'), was = sel.value
@@ -161,9 +165,10 @@ export function catalogue() {
     const s = all[i], n = num(i)
     const about = [s.one ? 'Histoire complète' : S.busy.has(i) ? attente(i) : n ? plural(n, 'tome paru', 'tomes parus') : attente(i), s.kind === 'comics' ? 'comics' : 'BD', s.hint && esc(s.hint)].filter(Boolean).join(', ')
     const act = s.one ? btn('has', i + '|1', "Je l'ai", `aria-pressed="${has(i, 1)}"`) : D.own[i] ? btn('unfollow', i, 'Suivie', 'aria-pressed="true"') : btn('follow', i, 'Suivre')
-    return `<li class="row"><div>${link(i)}<small>${about}</small></div><div class="acts">${act}</div></li>`
+    return `<li class="row">${couv(i, '')}<div>${link(i)}<small>${about}</small></div><div class="acts">${act}</div></li>`
   }
   rendre('cat', (l.length ? board('', '', 'ul', l.slice(0, S.shown).map(row).join('')) : '') + (l.length > S.shown ? btn('more', '', 'Afficher plus', 'class="more"') : ''))
+  poser()
 }
 
 /* ---------- Fiche d'une série ---------- */
@@ -199,7 +204,7 @@ function ficheSerie(i) {
   const act = mine
     ? btn('all', i, v.length && v.every(x => has(i, x.n)) ? 'Tout décocher' : s.one ? "Je l'ai" : "J'ai tous les tomes")
     : btn('follow', i, s.one ? 'Ajouter à mes envies' : 'Suivre cette série', 'class="go"')
-  const row = x => `<li class="row"><div><span class="num">${x.n}</span> ${esc(x.t || '')}
+  const row = x => `<li class="row">${couv(i, x.n, x.t || s.name)}<div><span class="num">${x.n}</span> ${esc(x.t || '')}
     <small>${esc(x.y || '')}${/^ark:[\w/:.-]+$/.test(x.ark || '') ? ` <a href="https://catalogue.bnf.fr/${x.ark}">fiche BnF</a>` : ''}${x.extra ? ' ajouté à la main' : ''}</small>${details(i, x, index)}</div>
     <div class="acts">${x.extra ? btn('rmvol', i + '|' + x.n, 'Supprimer', 'class="plain"') : ''}${btn('has', i + '|' + x.n, "Je l'ai", `aria-pressed="${has(i, x.n)}"`)}${btn('read', i + '|' + x.n, 'Lu', `aria-pressed="${has(i, x.n, 'read')}"`)}</div></li>`
   return `<h2>${esc(s.name)}</h2><p class="soft">${about}</p><p class="acts">${act}</p>${choixEdition(i)}${board(s.kind === 'comics' ? 'comics' : '', '', 'ul', v.map(row).join(''))}<h2>Un tome manque dans la liste ?</h2>`
@@ -223,6 +228,7 @@ export function draw() {
     $('sum').textContent = ids.length ? `${plural(own, 'tome')} sur ${all} dans ${plural(ids.length, 'série suivie', 'séries suivies')}` : 'Aucune série suivie pour le moment'
   }
   VUES[S.view]?.(ids)
+  poser()
   // Un bouton remplacé garde le focus du clavier.
   if (a && !f.isConnected) [...document.querySelectorAll(`[data-a="${a}"]`)].find(e => e.dataset.k === k && e.offsetParent)?.focus({ preventScroll: true })
 }
