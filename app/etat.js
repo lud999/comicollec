@@ -7,8 +7,8 @@ import { CONTENUS, EDITIONS, choisies, filtrer, nomEdition } from './editions.js
 /* series : le catalogue et les séries ajoutées à la main ; own : tomes possédés et lus ; out : sorties notées. */
 export const D = { series: {}, own: {}, out: {} }
 /* db : null tant que rien n'est chargé ; cur : série ouverte ; view : écran affiché ; shown : résultats affichés ;
-   ouvert : ligne dépliée dans la fiche d'une série. */
-export const S = { db: null, cur: '', view: '', shown: 60, ouvert: '', busy: new Set(), alerte: '', apres: () => {} }
+   tome : tome ouvert dans la fiche d'une série ; ouvert : ce qui y est déplié ; seg : l'onglet choisi en haut de chaque écran. */
+export const S = { db: null, cur: '', view: '', shown: 60, tome: 0, ouvert: '', seg: {}, busy: new Set(), alerte: '', apres: () => {} }
 
 export const ready = () => !!S.db
 export const followed = () => Object.keys(D.own).filter(i => D.series[i]).sort((a, b) => D.series[a].name.localeCompare(D.series[b].name, 'fr'))

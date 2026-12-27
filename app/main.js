@@ -26,6 +26,7 @@ const ACTIONS = {
   },
   has: (i, n) => toggle(i, n, 'has'),
   read: (i, n) => toggle(i, n, 'read'),
+  seg(v) { S.seg[S.view] = v; S.shown = 60; draw(); scrollTo(0, 0) },
   more() { S.shown += 60; catalogue() },
   follow(i) { change('own/' + i, VIDE(), D.series[i].name + ' est sur ton étagère'); load(i).then(draw) },
   unfollow: i => change('own/' + i, null, D.series[i].name + " n'est plus suivie"),
@@ -143,20 +144,27 @@ let typing
 const plusTard = f => { clearTimeout(typing); typing = setTimeout(f, 120) }
 $('qshelf').oninput = () => plusTard(draw)
 $('qcat').oninput = () => plusTard(() => { S.shown = 60; catalogue() })
-for (const id of ['fk', 'fo', 'fs']) $(id).onchange = () => { S.shown = 60; catalogue() }
+for (const id of ['fo', 'fs']) $(id).onchange = () => { S.shown = 60; catalogue() }
 
+/* « #s-asterix » ouvre une série, « #s-asterix:4 » y ouvre aussi le tome 4. */
 function go() {
   const h = location.hash.slice(1), v = h.startsWith('s-') ? 'serie' : ECRANS.includes(h) ? h : 'etagere'
-  S.cur = v === 'serie' ? h.slice(2) : ''
+  const [cur, tome] = v === 'serie' ? h.slice(2).split(':') : ['', ''], reste = v === 'serie' && cur === S.cur
+  S.cur = cur
+  S.tome = +tome || 0
   S.view = v
   S.ouvert = ''
-  if (v !== 'catalogue') S.shown = 60
+  if (v !== 'catalogue' && v !== 'serie') S.shown = 60
+  if (v !== 'serie') $('retour').hash = v
+  $('retour').hidden = v !== 'serie'
   for (const x of [...ECRANS, 'serie']) $('v-' + x).hidden = x !== v
-  for (const a of document.querySelectorAll('nav a')) if (a.hash === '#' + v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current')
+  for (const a of document.querySelectorAll('nav a:not(.marque)')) if (a.hash === '#' + v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current')
   draw()
-  scrollTo(0, 0)
-  if (S.cur && S.db) load(S.cur).then(draw)
+  if (!reste) scrollTo(0, 0)
+  if (S.cur && S.db) load(S.cur).then(draw).then(voirTome); else voirTome()
 }
+/* Amène à l'écran le tome que l'on vient d'ouvrir. */
+function voirTome() { if (S.tome) document.querySelector('.panneau')?.scrollIntoView({ block: 'nearest' }) }
 addEventListener('hashchange', go)
 
 /* Un autre onglet a modifié la collection. */
@@ -184,5 +192,6 @@ $('save').hidden = false
 navigator.storage?.persist?.().catch(() => {})
 if (S.cur) await load(S.cur)
 draw()
+voirTome()
 synchro()
 if (Object.keys(base).length) for (const i of Object.keys(D.own)) if (D.series[i] && !base[i] && D.series[i].synced !== today()) await lookup(i)
