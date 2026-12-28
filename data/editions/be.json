@@ -5,12 +5,15 @@
 "batman-spawn":{"ed":{"1":[{"k":"ark:/12148/cb473645147","l":"DC deluxe","p":"Urban comics","y":[2023],"i":["9791026826071"]}]}},
 "catwoman-under-the-moon":{"ed":{"1":[{"k":"ark:/12148/cb465544902","l":"Urban link","p":"Urban comics","y":[2020],"i":["9782381330037"]}]}},
 "deadpool-on-n-est-pas-des-betes":{"ed":{"1":[{"k":"ark:/12148/cb452953728","l":"Marvel now !","p":"Panini comics","y":[2017],"i":["9782809460100"]}]}},
+"el-paso":{"ed":{"1":[{"k":"ark:/12148/cb427425986","l":"Dirigée par Frédéric Lavabre","p":"Sarbacane","y":[2012],"i":["9782848655567"]}]}},
 "escape-this":{"ed":{"1":[{"k":"ark:/12148/cb454812605","l":"Flesh & bones","p":"Glénat","y":[2018],"i":["9782344016596"]}]}},
 "fantastic-four-la-chose":{"ed":{"1":[{"k":"ark:/12148/cb48579742x","l":"Édition spéciale exclusivité FNAC","p":"Panini comics","y":[2025],"i":["9791039140652"]}]}},
 "francoise-manuela-les-autres":{"ed":{"1":[{"k":"ark:/12148/cb45214601p","l":"Les strips de la Matinale du \"Monde\"","p":"Glénat","y":[2017],"i":["9782344020968"]}]}},
+"gousse-et-gigot":{"ed":{"2":[{"k":"ark:/12148/cb41210864m","l":"","p":"","y":[2008],"i":["9782916254111"]},{"k":"ark:/12148/cb466625531","l":"","p":"Misma","y":[2020],"i":["9782916254753"]}]}},
 "harley-quinn-birds-of-prey":{"ed":{"1":[{"k":"ark:/12148/cb46839028v","l":"DC black label","p":"Urban comics","y":[2020],"i":["9791026820758"]}]}},
 "hercule-par-kalan":{"ed":{"1":[{"k":"ark:/12148/cb488316710","l":"Disney","p":"Panini France","y":[2026],"i":["9791039147743"]}]}},
 "hussards-de-bercheny":{"ed":{"1":[{"k":"ark:/12148/cb46668142q","l":"Le vent de l'histoire","p":"Du Triomphe","y":[2020],"i":["9782843786341"]}],"2":[{"k":"ark:/12148/cb46819885g","l":"Le vent de l'histoire","p":"Du Triomphe","y":[2021],"i":["9782843786730"]}]}},
+"iba":{"ed":{"1":[{"k":"ark:/12148/cb43848702n","l":"Professeur Cyclope","p":"Casterman","y":[2014],"i":["9782203088047"]}]}},
 "intisar-en-exil":{"ed":{"1":[{"k":"ark:/12148/cb45579962p","l":"Encrages","p":"Delcourt","y":[2018],"i":["9782413001812"]}]}},
 "jonathan-cartland":{"ed":{"1":[{"k":"ark:/12148/cb34607033m","l":"16-22","p":"Dargaud","y":[1978],"i":["2205011766"]},{"k":"ark:/12148/cb347585563","l":"Dargaud 16-22","p":"Dargaud","y":[1984],"i":["9782205024524"]},{"k":"ark:/12148/cb34840467h","l":"","p":"Dargaud","y":[1985],"i":["9782205023848"]},{"k":"ark:/12148/cb349256133","l":"Omnibus","p":"Dargaud","y":[1987],"i":["9782205035209"]}],"2":[{"k":"ark:/12148/cb346279476","l":"16-22","p":"Dargaud","y":[1979],"i":["2205013394"]},{"k":"ark:/12148/cb34840468v","l":"","p":"Dargaud","y":[1985],"i":["9782205031522"],"t":"La Rivière du vent"}]},"lie":{"1":[["cartland",3]],"2":[["cartland",2]]}},
 "la-belle-et-la-bete-trif":{"ed":{"1":[{"k":"ark:/12148/cb454038970","l":"Une collection dirigée par Thierry Play","p":"Tabou BD","y":[2017],"i":["9782359541168"]}],"2":[{"k":"ark:/12148/cb45625878z","l":"Une collection dirigée par Thierry Play","p":"Tabou BD","y":[2018],"i":["9782359541359"]}]}},
@@ -43,5 +46,6 @@
 "stormwatch-team-achilles":{"ed":{"1":[{"k":"ark:/12148/cb39261173x","l":"Semic books","p":"Semic","y":[2004],"i":["284857089X"]}]}},
 "tokyo-ghost-l-integrale":{"ed":{"1":[{"k":"ark:/12148/cb46717867w","l":"","p":"","y":[2020],"i":["9791026816577"]},{"k":"ark:/12148/cb46733787p","l":"Urban indies","p":"Urban comics","y":[2020],"i":["9791026815525"]}]}},
 "un-grand-bourgogne-oublie":{"ed":{"1":[{"k":"ark:/12148/cb43497319c","l":"Grand angle","p":"Bamboo éd","y":[2014,2018,2023],"i":["9782818931646","9782818965733","9782818996737"]}]}},
+"vero":{"ed":{"1":[{"k":"ark:/12148/cb37167407z","l":"Histoires graphiques","p":"Autrement","y":[1998],"i":["2862608696"]},{"k":"ark:/12148/cb40143317r","l":"","p":"","y":[2005],"i":["9782922827194"]}]}},
 "we-are-the-night":{"ed":{"1":[{"k":"ark:/12148/cb42165529g","l":"Hostile holster","p":"Ankama éd","y":[2010],"i":["9782359100433"]}],"2":[{"k":"ark:/12148/cb42441036h","l":"Hostile holster","p":"Ankama éd","y":[2011],"i":["9782359101591"]}]}}
 }

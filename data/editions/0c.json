@@ -15,6 +15,7 @@
 "fathom-origines":{"ed":{"1":[{"k":"ark:/12148/cb41390368f","l":"Contre bande","p":"Delcourt","y":[2008],"i":["9782756013404"]}],"2":[{"k":"ark:/12148/cb41484387n","l":"Contre bande","p":"Delcourt","y":[2009],"i":["9782756009575"]}]}},
 "harold-le-viking":{"ed":{"1":[{"k":"ark:/12148/cb34840447w","l":"Bédingue","p":"Du Lombard","y":[1983],"i":["9782803604173"]}]}},
 "kelly-green":{"ed":{"1":[{"k":"ark:/12148/cb34764572k","l":"Aventures","p":"Dargaud","y":[1982],"i":["2205019201"]},{"k":"ark:/12148/cb347518358","l":"Aventures","p":"Dargaud","y":[1983],"i":["2205023055"],"t":"1, 2, 3, Un, deux, trois mourez"}]}},
+"l-incroyable-histoire-de-la-litterature-francaise":{"ed":{"1":[{"k":"ark:/12148/cb458429350","l":"","p":"","y":[2019],"i":["9791037500052"]},{"k":"ark:/12148/cb47080294t","l":"Les Arènes BD","p":"Les Arènes","y":[2023],"i":["9791037506146"]}]}},
 "la-fille-de-la-nuit":{"ed":{"1":[{"k":"ark:/12148/cb390861318","l":"BD haute tension","p":"A. Michel","y":[2003],"i":["2226138862"]}],"2":[{"k":"ark:/12148/cb39944574w","l":"BD haute tension","p":"A. Michel","y":[2005],"i":["9782226155351"]}],"3":[{"k":"ark:/12148/cb400945491","l":"BD haute tension","p":"A. Michel","y":[2005],"i":["9782226166821"]}]}},
 "le-casque-d-agris":{"ed":{"1":[{"k":"ark:/12148/cb39979397t","l":"Grise","p":"ASSOR BD","y":[2005],"i":["9782951666054"]}],"2":[{"k":"ark:/12148/cb421918069","l":"Grise","p":"ASSOR BD","y":[2008],"i":["9782951666092"]}]}},
 "le-dernier-des-schoenfeld":{"ed":{"1":[{"k":"ark:/12148/cb42033690j","l":"Grafica, Édition 40 ans découvertes","p":"Glénat","y":[2009],"i":["9782723461344"]}],"2":[{"k":"ark:/12148/cb42785502w","l":"Grafica","p":"Glénat","y":[2012],"i":["9782723469432"]}]}},
@@ -37,6 +38,8 @@
 "nuits-indiennes":{"ed":{"1":[{"k":"ark:/12148/cb44295563q","l":"","p":"Clair de lune","y":[2015],"i":["9782353255085","9782353256181"]}]}},
 "onulf-le-marin":{"ed":{"1":[{"k":"ark:/12148/cb34876419q","l":"X","p":"Futuropolis","y":[1986],"i":["9782737655067"]}]}},
 "pathetik":{"ed":{"1":[{"k":"ark:/12148/cb425026400","l":"Monotrème mini","p":"6 pieds sous terre","y":[2010],"i":["9782352120582"]}],"2":[{"k":"ark:/12148/cb42612043r","l":"Monotrème mini","p":"6 pieds sous terre","y":[2011],"i":["9782352120810"]}]}},
+"pauvres-zheros":{"ed":{"1":[{"k":"ark:/12148/cb412890254","l":"Rivages-Casterman-noir","p":"Casterman","y":[2008],"i":["9782203010246"]}]}},
+"pet-spoulitch":{"ed":{"1":[{"k":"ark:/12148/cb44519082f","l":"BN2","p":"Jarjille éditions","y":[2015],"i":["9782918658436"]}]}},
 "sanctuaire-reminded":{"ed":{"1":[{"k":"ark:/12148/cb40988144h","l":"Shogun","p":"Les Humanoïdes associés","y":[2007],"i":["9782731619270"]}],"2":[{"k":"ark:/12148/cb41113142x","l":"Shogun","p":"Les Humanoïdes associés","y":[2007],"i":["9782731620207"]}],"3":[{"k":"ark:/12148/cb43399647r","l":"Shogun","p":"Humanoïdes associés","y":[2007],"i":["9782731621204"]}]},"lie":{"2":[["sanctuaire-redux",2]]}},
 "sarkozy-kadhafi":{"ed":{"1":[{"k":"ark:/12148/cb456618137","l":"","p":"\"La Revue dessinée\"","y":[2019],"i":["9782413015611"]},{"k":"ark:/12148/cb47626626p","l":"Nouvelle éd. mise à jour et augmentée","p":"\"La Revue dessinée\"","y":[2025],"i":["9782413085577"]}]}},
 "snoopy-feu-d-artifice":{"ed":{"1":[{"k":"ark:/12148/cb35009062s","l":"Peanuts","p":"Dargaud","y":[1989],"i":["2205037498"]}]}},
@@ -44,5 +47,6 @@
 "superman-beatty":{"ed":{"1":[{"k":"ark:/12148/cb391743679","l":"","p":"","y":[2003],"i":["9782914082945"]},{"k":"ark:/12148/cb485483528","l":"DC deluxe","p":"Urban comics","y":[2025],"i":["9791026824640"]}]}},
 "the-riddler":{"ed":{"1":[{"k":"ark:/12148/cb47412390f","l":"DC black label","p":"Urban comics","y":[2024],"i":["9791026827832"]}]}},
 "une-aventure-de-law-breaker":{"ed":{"1":[{"k":"ark:/12148/cb34590225j","l":"Pilote","p":"Dargaud","y":[1977],"i":["2205011316"]}]}},
-"voyage-au-centre-de-la-terre-de-jules-verne":{"ed":{"1":[{"k":"ark:/12148/cb47250793k","l":"Ex-libris","p":"Delcourt","y":[2023],"i":["9782413046738"]}],"2":[{"k":"ark:/12148/cb474819622","l":"Ex-libris","p":"Delcourt","y":[2024],"i":["9782413046745"]}]}}
+"voyage-au-centre-de-la-terre-de-jules-verne":{"ed":{"1":[{"k":"ark:/12148/cb47250793k","l":"Ex-libris","p":"Delcourt","y":[2023],"i":["9782413046738"]}],"2":[{"k":"ark:/12148/cb474819622","l":"Ex-libris","p":"Delcourt","y":[2024],"i":["9782413046745"]}]}},
+"warschau":{"lie":{"1":[["ardeur",2]]}}
 }

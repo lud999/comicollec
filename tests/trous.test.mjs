@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { absorber, combler, court, proche } from '../outils/trous.mjs'
-import { croiser, numero } from '../outils/gcd-tomes.mjs'
+import { ajouter, croiser, inconnus, numero, sansMangas } from '../outils/gcd-tomes.mjs'
 
 const fiche = (serie, n, titre, plus = {}) => ({ ark: 'ark:/12148/cb' + n + titre.length, type: 'nam', lang: ['fre'], a: [titre], h: [], i: [], e: [], ed: [], col: [serie], colv: [String(n)], st: [serie], sv: [String(n)],
   isbn: ['978280010' + String(1000 + n)], year: 1980, orig: [], genre: [], rang: ['805'], pub: ['Dupuis'], resp: [], names: ['Leloup'], who: ['Dupuis', 'Leloup'], created: '19900101', ...plus })
@@ -36,6 +36,13 @@ test('une série en double rejoint la bonne, et les anciens reports suivent', ()
   assert.deepEqual(series.yoko.alias, ['Yoko Tsuno électronicienne'])
 })
 
+test('deux séries du même nom ne partagent pas leurs tomes', () => {
+  const s = () => ({ name: 'Ultimate X-Men', hint: 'Kirkman', pub: 'Panini comics', kind: 'comics', vols: [{ ...vol(3, ''), y: 2026 }] })
+  const f = [fiche('Ultimate X-Men', 1, 'Demain', { year: 2007, pub: ['Panini comics'], who: ['Kirkman'] }), fiche('Ultimate X-Men', 2, 'Hier', { year: 2025, pub: ['Panini comics'], who: ['Kirkman'] })]
+  assert.deepEqual(combler(s(), f, 'x', true), [2])
+  assert.deepEqual(combler(s(), f, 'x'), [1, 2])
+})
+
 test('noms et titres écrits autrement', () => {
   assert.equal(court('Les aventures de Buck Danny'), court('Buck Danny'))
   assert.ok(proche('Bwouf allo Bill', 'Bwoufallo Bill ?'))
@@ -51,4 +58,14 @@ test('Grand Comics Database comble les trous, sans les numéros doubles ni les h
   assert.deepEqual(croiser(series, g('Inconnu'), 'x'), {})
   assert.deepEqual(croiser(series, g('Dupuis'), 'x'), { yoko: [3] })
   assert.equal(series.yoko.vols.find(v => v.n === 3).gcd, 2)
+  assert.deepEqual(inconnus(series, {}, [{ isbns: ["9782800103358", "9782800199999"] }]), ["9782800199999"])
+})
+
+test('un ISBN venu de GCD ajoute un tome sans toucher aux autres, et les mangas restent dehors', () => {
+  const series = { 'yoko-tsuno': yoko() }, avant = JSON.stringify(series['yoko-tsuno'].vols[0])
+  ajouter(series, [fiche('Yoko Tsuno', 1, 'Autre titre', { created: '19700101' }), fiche('Yoko Tsuno', 3, 'La forge de Vulcain')], 'x')
+  assert.equal(JSON.stringify(series['yoko-tsuno'].vols[0]), avant)
+  assert.deepEqual(series['yoko-tsuno'].vols.map(v => v.n), [1, 2, 3, 5])
+  const m = [fiche('Doraemon', 1, 'Un', { orig: ['jpn'] }), fiche('Doraemon', 2, 'Deux'), fiche('Autre', 1, 'Trois', { pub: ['Kana'] }), fiche('Alix', 1, 'Quatre')]
+  assert.deepEqual(sansMangas(m).map(r => r.a[0]), ['Quatre'])
 })

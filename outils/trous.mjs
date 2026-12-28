@@ -49,8 +49,15 @@ export function proche(a, b) {
   return p.size > 3 && q.size > 3 && 2 * n / (p.size + q.size) > 0.7
 }
 
-/** Ajoute à une série les tomes trouvés dans ces fiches. Ne remplace et n'efface jamais rien. Rend les numéros ajoutés. */
-export function combler(serie, recs, today) {
+/** Les séries qui partagent leur nom avec une autre du catalogue. */
+export function homonymes(series) {
+  const m = new Map()
+  for (const [id, s] of Object.entries(series)) if (!s.one) { const k = court(s.name); m.has(k) ? m.get(k).push(id) : m.set(k, [id]) }
+  return new Set([...m.values()].filter(l => l.length > 1).flat())
+}
+
+/** Ajoute à une série les tomes trouvés dans ces fiches. homonyme : une autre série porte le même nom. Ne remplace et n'efface jamais rien. Rend les numéros ajoutés. */
+export function combler(serie, recs, today, homonyme = false) {
   const noms = new Set([serie.name, ...(serie.alias || [])].map(court).filter(Boolean)), groupes = new Map()
   const mots = new Set(norm(serie.hint).split(' ').filter(w => w.length > 2)), chez = maison(serie.pub || '')
   for (const r of recs) {
@@ -60,7 +67,10 @@ export function combler(serie, recs, today) {
     const auteur = r.who.some(w => norm(w).split(' ').some(x => mots.has(x)))
     if (!auteur && maison(r.pub[0] || '') !== chez) continue
     // Sans auteur commun, seul le comics garde son nom de série ; ailleurs, c'est souvent une collection d'éditeur.
-    v.auteur = auteur || (serie.kind === 'comics' && v.bd)
+    const epoque = v.y && serie.vols.some(x => x.y && Math.abs(x.y - v.y) <= (serie.kind === 'comics' ? 4 : 15))
+    v.auteur = auteur ? !homonyme || epoque : !homonyme && serie.kind === 'comics' && v.bd && epoque
+    // « Ultimate X-Men » de 2002 et de 2026 : deux séries du même nom ne partagent pas leurs tomes.
+    if (homonyme && !v.auteur) continue
     groupes.has(v.groupe) ? groupes.get(v.groupe).push(v) : groupes.set(v.groupe, [v])
   }
   return poser(serie, [...groupes.values()], today)
@@ -151,8 +161,9 @@ export async function terminer(series, date, moved) {
 
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const { date, series, moved } = await lire(), today = new Date().toISOString().slice(0, 10)
+  const doubles = homonymes(series)
   let tomes = 0, touchees = 0
-  const noter = (id, recs) => { const plus = combler(series[id], recs, today); if (plus.length) { tomes += plus.length; touchees++; console.log(`${series[id].name} : ${plus.join(', ')}`) } }
+  const noter = (id, recs) => { const plus = combler(series[id], recs, today, doubles.has(id)); if (plus.length) { tomes += plus.length; touchees++; console.log(`${series[id].name} : ${plus.join(', ')}`) } }
   if (process.argv[2]) for await (const l of createInterface({ input: createReadStream(process.argv[2]) })) { const { id, recs } = JSON.parse(l); if (series[id]) noter(id, recs) }
   else {
     const jobs = troues(series)

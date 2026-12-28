@@ -3,7 +3,7 @@
 import { appendFile } from 'node:fs/promises'
 import { lire, ecrire } from './fichiers.mjs'
 import { upsert } from './series.mjs'
-import { absorber, combler, fiches, troues } from './trous.mjs'
+import { absorber, combler, fiches, homonymes, troues } from './trous.mjs'
 import { alleger, completer, ecrireEditions, harmoniser, lireEditions, ranger, relier } from './editions.mjs'
 
 const EDITEURS = ['dargaud', 'dupuis', 'lombard', 'glénat', 'delcourt', 'soleil', 'casterman', 'bamboo', "vents d'ouest", 'humanoïdes associés',
@@ -42,11 +42,11 @@ const changed = upsert(series, [...notices.values()].sort((a, b) => a.created < 
 const editions = await lireEditions(), nouvelles = ranger(notices.values(), series, editions)
 for (const id of completer([...notices.values()], series, editions)) changed.add(id)
 // Quelques séries à trous sont cherchées par leur nom : une fiche peut avoir été corrigée, ou nous avoir échappé.
-const trous = troues(series).sort(), tour = Math.floor(Date.now() / 864e5) * TROUS % (trous.length || 1), ce_soir = trous.slice(tour, tour + TROUS), bouches = []
+const trous = troues(series).sort(), tour = Math.floor(Date.now() / 864e5) * TROUS % (trous.length || 1), ce_soir = trous.slice(tour, tour + TROUS), bouches = [], doubles = homonymes(series)
 await Promise.all([0, 1, 2].map(async () => {
   while (ce_soir.length) {
     const id = ce_soir.shift()
-    try { const plus = combler(series[id], await fiches(series[id]), today); if (plus.length) { changed.add(id); bouches.push(id) } } catch (e) { console.log(`${e.message} : ${id}`) }
+    try { const plus = combler(series[id], await fiches(series[id]), today, doubles.has(id)); if (plus.length) { changed.add(id); bouches.push(id) } } catch (e) { console.log(`${e.message} : ${id}`) }
   }
 }))
 absorber(series, moved)
