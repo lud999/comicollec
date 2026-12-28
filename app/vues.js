@@ -180,6 +180,8 @@ function sorties(ids) {
 
 /* Au premier import, la date utile est celle de la fiche ; ensuite, celle où l'appli a vu le tome. */
 function recent(v) {
+  // Un tome repris de Grand Comics Database n'a que son année : il comble un trou, ce n'est pas une nouveauté.
+  if (v.gcd) return v.y ? v.y + '-01-01' : ''
   const c = String(v.c || '')
   return /^\d{8}$/.test(c) ? c.slice(0, 4) + '-' + c.slice(4, 6) + '-' + c.slice(6) : String(v.seen || '')
 }
