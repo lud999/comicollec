@@ -1,5 +1,6 @@
 {
 "anca-pepik-anca-pepik-menent-l-enquete":{"ed":{"1":[{"k":"ark:/12148/cb47133428f","l":"Les ondines","p":"Dupuis","y":[2022],"i":["9791034762705"]}]}},
+"berlin-strasse":{"lie":{"1":[["ardeur",4]]}},
 "captain-america-nos-guerres-secretes":{"ed":{"1":[{"k":"ark:/12148/cb487523275","l":"Captain America","p":"Panini France","y":[2026],"i":["9791039143684"]}]}},
 "carbon-grey":{"ed":{"1":[{"k":"ark:/12148/cb43675438c","l":"100 % fusion comics","p":"Panini comics","y":[2013],"i":["9782809432756"]}],"2":[{"k":"ark:/12148/cb438032921","l":"100 % fusion comics","p":"Panini comics","y":[2014],"i":["9782809438642"]}]}},
 "chaboom-et-l-ile-au-tresor":{"lie":{"1":[["chaboom",1]]}},
@@ -29,6 +30,7 @@
 "les-pompiers-au-feminin":{"ed":{"1":[{"k":"ark:/12148/cb42691754r","l":"Les best or","p":"Bamboo éd","y":[2012],"i":["9782818909690"]}]}},
 "les-sentiers-d-anahuac":{"ed":{"1":[{"k":"ark:/12148/cb486119476","l":"La Découverte-Delcourt","p":"La Découverte","y":[2025],"i":["9782413082583"]}]}},
 "mako-gerard":{"ed":{"1":[{"k":"ark:/12148/cb471537307","l":"Petit Pierre & Ieiazel","p":"Clair de lune","y":[2022],"i":["9782353259298"]}]}},
+"monstrueuse-cathy":{"ed":{"1":[{"k":"ark:/12148/cb42802719z","l":"BN2","p":"Jarjille éd","y":[2012],"i":["9782918658283"]}]}},
 "niala":{"ed":{"1":[{"k":"ark:/12148/cb46720549n","l":"1000 feuilles","p":"Glénat","y":[2021],"i":["9782344034040"]},{"k":"ark:/12148/cb467399672","l":"1000 feuilles, Édition en noir et blanc","p":"Glénat","y":[2021],"i":["9782344046425"]}]}},
 "ouf-le-prof":{"ed":{"1":[{"k":"ark:/12148/cb40972123w","l":"Kids","p":"Jungle-Casterman","y":[2007],"i":["9782874423833"]}]}},
 "punisher-sale-boulot":{"ed":{"1":[{"k":"ark:/12148/cb45307578p","l":"20 ans","p":"Panini comics","y":[2017],"i":["9782809463866"]}]}},
@@ -42,6 +44,6 @@
 "soldats-de-lumiere":{"ed":{"1":[{"k":"ark:/12148/cb34870736p","l":"Ballades d'antan","p":"Lavauzelle","y":[1985],"i":["9782702501290"]}]}},
 "spider-man-la-derniere-chasse-de-kraven":{"ed":{"1":[{"k":"ark:/12148/cb42680394f","l":"Marvel gold","p":"Panini France","y":[2012],"i":["9782809424508"]},{"k":"ark:/12148/cb45215853q","l":"Marvel events","p":"Panini comics","y":[2017],"i":["9782809460131"]},{"k":"ark:/12148/cb46806865x","l":"","p":"Panini comics","y":[2021],"i":["9782809496673"]},{"k":"ark:/12148/cb47373441t","l":"Édition limitée","p":"Panini France","y":[2023],"i":["9791039112406"]},{"k":"ark:/12148/cb48824678x","l":"Marvel Poche","p":"Panini France","y":[2026],"i":["9791039147125"]}]}},
 "super-paradise":{"ed":{"1":[{"k":"ark:/12148/cb38846022f","l":"","p":"Glénat","y":[2000],"i":["2723432750"]},{"k":"ark:/12148/cb43474957f","l":"Les intégrales","p":"Glénat","y":[2009],"i":["9782723469685"]}]}},
-"une-aventure-de-cleopatre":{"ed":{"2":[{"k":"ark:/12148/cb34953440k","l":"Artefact","p":"Artefact","y":[1985],"i":["2866970985"]}]}},
+"une-aventure-de-cleopatre":{"ed":{"1":[{"k":"ark:/12148/cb34779111p","l":"La Graphe","p":"Artefact","y":[1985],"i":["9782866970840"]}],"2":[{"k":"ark:/12148/cb34953440k","l":"Artefact","p":"Artefact","y":[1985],"i":["2866970985"]}]}},
 "une-aventure-de-jeanne-picquigny-l-ivresse-du-poulpe":{"ed":{"1":[{"k":"ark:/12148/cb39253887t","l":"","p":"","y":[2004],"i":["9782020608107"]},{"k":"ark:/12148/cb450203968","l":"","p":"Casterman","y":[2016],"i":["9782203102873"]}]}}
 }

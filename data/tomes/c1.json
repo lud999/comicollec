@@ -93,6 +93,7 @@
 "les-simpson-les-simpsons-comics-a-go-go":{"pub":"Panini France","vols":[{"n":1,"t":"","isbn":"9782845386891","y":2006,"c":"20060630","ark":"ark:/12148/cb40190448m","seen":"2026-12-26"}]},
 "les-soeurs-zabime":{"pub":"Ego comme x","vols":[{"n":1,"t":"","isbn":"9782910946715","y":2010,"c":"20110202","ark":"ark:/12148/cb42362126z","seen":"2026-12-26"}]},
 "les-vacances-du-major":{"pub":"les Humanoïdes associés","vols":[{"n":1,"t":"","isbn":"9782731623772","y":2006,"c":"20061003","ark":"ark:/12148/cb402389496","seen":"2026-12-26"}]},
+"les-voyages-de-jhen-carcassonne":{"pub":"Casterman","vols":[{"n":1,"t":"","isbn":"9782203322202","y":2006,"c":"20060406","ark":"ark:/12148/cb40139448j","seen":"2026-12-28"}]},
 "little-nemo-retour-a-slumberland":{"pub":"Urban comics","vols":[{"n":1,"t":"","isbn":"9782365777964","y":2015,"c":"20151119","ark":"ark:/12148/cb44454511r"}]},
 "lola-chez-les-pirates":{"pub":"Éd. Mic-mac","vols":[{"n":1,"t":"","isbn":"9782917460283","y":2009,"c":"20091001","ark":"ark:/12148/cb420653617","seen":"2026-12-26"}]},
 "ma-premiere-bd-le-loup-et-les-7-chevreaux":{"pub":"Bamboo édition","vols":[{"n":1,"t":"","isbn":"9782818944288","y":2018,"c":"20180112","ark":"ark:/12148/cb45425139s","seen":"2026-12-26"}]},
@@ -145,5 +146,6 @@
 "victorine":{"pub":"Éditions du CVRH","vols":[{"n":1,"t":"","isbn":"9782911253669","y":2015,"c":"20150205","ark":"ark:/12148/cb44270968x","seen":"2026-12-26"}]},
 "vingt-mille-yeux-sous-les-mers":{"pub":"Delachaux et Niestlé","vols":[{"n":1,"t":"","isbn":"9782603030356","y":2023,"c":"20231004","ark":"ark:/12148/cb47338530t","seen":"2026-12-26"}]},
 "waldor":{"pub":"Glénat","vols":[{"n":1,"t":"Le dragon multiple","isbn":"9782344039427","y":2021,"c":"20210111","ark":"ark:/12148/cb466810576","seen":"2026-12-26"},{"n":2,"t":"La chute d'Hélégard","isbn":"9782344044025","y":2022,"c":"20220107","ark":"ark:/12148/cb46943103q","seen":"2026-12-26"}]},
-"wolverine-la-longue-nuit":{"pub":"Panini comics","vols":[{"n":1,"t":"","isbn":"9782809495577","y":2021,"c":"20210922","ark":"ark:/12148/cb46874690j"}]}
+"wolverine-la-longue-nuit":{"pub":"Panini comics","vols":[{"n":1,"t":"","isbn":"9782809495577","y":2021,"c":"20210922","ark":"ark:/12148/cb46874690j"}]},
+"zia-flora":{"pub":"Sarbacane","vols":[{"n":1,"t":"","isbn":"9782848657370","y":2014,"c":"20140820","ark":"ark:/12148/cb43497927n","seen":"2026-12-28"}]}
 }

@@ -18,9 +18,10 @@ Une appli pour suivre sa collection de BD franco-belges et de comics en version 
 - `outils/series.mjs` range les fiches de la BnF en séries. Il écarte les mangas, les intégrales et les coffrets.
 - `outils/grandes-series.mjs` donne l'ordre des albums d'Astérix et de Tintin, souvent sans numéro à la BnF.
 - `outils/editions.mjs` range les éditions de chaque tome dans `data/editions/`, et relie les albums qui racontent la même histoire. `app/editions.js` s'en sert dans la fiche d'une série.
+- `outils/trous.mjs` cherche par leur nom, à la BnF, les séries où il manque des tomes, et réunit les séries en double. `outils/gcd-tomes.mjs` prend dans Grand Comics Database les tomes que la BnF n'a pas.
 - `outils/notices.mjs` remet d’aplomb les fiches récentes de Panini (omnibus, numéro dans le titre) et reconnaît les comics que la BnF ne classe pas.
 - `outils/chapitres.mjs` et `outils/gcd.mjs` lisent sur Wikipédia et dans Grand Comics Database les chapitres américains contenus dans les comics, et les rangent dans `data/chapitres.json`. `app/doublons.js` compare ces listes pour signaler les chapitres déjà possédés.
-- Chaque nuit, `.github/workflows/maj.yml` lit les nouvelles fiches des éditeurs de BD et de comics, complète le catalogue et remet l'appli en ligne.
+- Chaque nuit, `.github/workflows/maj.yml` lit les nouvelles fiches des éditeurs de BD et de comics, complète le catalogue, relit 60 séries à trous à tour de rôle et remet l'appli en ligne.
 - Une série absente du catalogue peut être ajoutée dans l'appli. Elle est cherchée aussitôt, depuis le navigateur.
 
 Les prochaines sorties se notent à la main : la BnF ne connaît la plupart des tomes qu'autour de leur parution.
@@ -45,11 +46,13 @@ La synchronisation utilise un projet Supabase gratuit.
 
 Avec Node 22, `node outils/maj.mjs 30` relit les fiches des 30 derniers jours. La liste des éditeurs suivis est au début de ce fichier. Les identifiants des séries ne doivent pas changer : les collections enregistrées dans les navigateurs s'en servent.
 
+`node outils/trous.mjs` relit d'un coup toutes les séries à trous (environ une demi-heure), et `node outils/gcd-tomes.mjs dossier` complète avec les séries françaises de Grand Comics Database.
+
 Les chapitres des comics ne sont pas mis à jour la nuit. `node outils/chapitres.mjs` relit les pages de Wikipédia. `node outils/gcd.mjs fichier.db` lit l'export SQLite de Grand Comics Database, à télécharger avec un compte gratuit sur comics.org.
 
 ## Données
 
-Tomes parus : catalogue général de la Bibliothèque nationale de France, sous Licence Ouverte.
+Tomes parus : catalogue général de la Bibliothèque nationale de France, sous Licence Ouverte. Les tomes marqués `gcd` dans `data/tomes/` viennent de [Grand Comics Database™](https://www.comics.org), sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).
 
 Couvertures : [service Couvertures de la BnF](https://api.bnf.fr/fr/api-service-couvertures-du-catalogue-general), qui demande d'indiquer la source et la date de récupération, et [Open Library](https://openlibrary.org/dev/docs/api/covers), limité à 100 demandes par ISBN toutes les 5 minutes.
 

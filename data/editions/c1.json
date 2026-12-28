@@ -27,10 +27,12 @@
 "le-commis-voyageur":{"ed":{"1":[{"k":"ark:/12148/cb39066011z","l":"Écritures","p":"Casterman","y":[2003],"i":["2203396024"]}]}},
 "le-crepuscule-des-elfes":{"ed":{"1":[{"k":"ark:/12148/cb349565726","l":"Aire libre","p":"Dupuis","y":[1988],"i":["2800115963"]}]}},
 "le-marathon-de-new-york-a-la-petite-semelle":{"ed":{"1":[{"k":"ark:/12148/cb451164274","l":"Contre-coeur","p":"La Boîte à bulles","y":[2016,2020],"i":["9782849532669","9782849533642"]}]}},
-"les-ethiopiques":{"ed":{"1":[{"k":"ark:/12148/cb34605675q","l":"Les Grand romans de la bande dessinée","p":"Casterman","y":[1978],"i":["2203332050"]},{"k":"ark:/12148/cb34640060n","l":"","p":"Casterman","y":[1980],"i":["2203336013"]}]}},
+"les-ethiopiques":{"ed":{"1":[{"k":"ark:/12148/cb34605675q","l":"Les Grand romans de la bande dessinée","p":"Casterman","y":[1978],"i":["2203332050"]},{"k":"ark:/12148/cb34640060n","l":"","p":"Casterman","y":[1980],"i":["2203336013"]}]},"lie":{"1":[["corto-maltese-en-noir-et-blanc",6]]}},
 "les-recettes-inavouables-illustrees":{"ed":{"1":[{"k":"ark:/12148/cb453888710","l":"Tapas :-*","p":"Delcourt","y":[2017],"i":["9782756091761"]}]}},
 "les-rousses":{"ed":{"1":[{"k":"ark:/12148/cb41386669v","l":"In extenso","p":"Clair de lune","y":[2008],"i":["9782353250707"]}]}},
+"les-soeurs-zabime":{"ed":{"1":[{"k":"ark:/12148/cb35853964x","l":"","p":"Ego comme X","y":[1996],"i":["2910946037"]},{"k":"ark:/12148/cb42362126z","l":"","p":"","y":[2010],"i":["9782910946715"]}]}},
 "les-vacances-du-major":{"ed":{"1":[{"k":"ark:/12148/cb402389496","l":"","p":"Les Humanoïdes associés","y":[2006,2012,2018,2020],"i":["9782731623772","9782731645422","9782731664980","9782731634426"]}]}},
+"les-voyages-de-jhen-carcassonne":{"ed":{"1":[{"k":"ark:/12148/cb40139448j","l":"","p":"Casterman","y":[2006,2018],"i":["9782203322202","9782203165793"]}]}},
 "little-nemo-retour-a-slumberland":{"ed":{"1":[{"k":"ark:/12148/cb44454511r","l":"Urban kids","p":"Urban comics","y":[2015],"i":["9782365777964"]}]}},
 "ma-premiere-bd-le-loup-et-les-7-chevreaux":{"ed":{"1":[{"k":"ark:/12148/cb45425139s","l":"Pouss' de Bamboo","p":"Bamboo édition","y":[2018],"i":["9782818944288"]}]}},
 "machins-trucs":{"ed":{"1":[{"k":"ark:/12148/cb39045343r","l":"Glénat humour","p":"Glénat","y":[2002],"i":["2723439151"]}]}},
@@ -40,6 +42,7 @@
 "monica":{"ed":{"1":[{"k":"ark:/12148/cb473657997","l":"Outsider","p":"Delcourt","y":[2023],"i":["9782413081876"]}]}},
 "petites-lecons-de-permaculture":{"ed":{"1":[{"k":"ark:/12148/cb47227318s","l":"Mâtin !","p":"Dargaud","y":[2023],"i":["9782205203332"]}]}},
 "pop-porn":{"ed":{"1":[{"k":"ark:/12148/cb47530008p","l":"Mâtin !","p":"Dargaud","y":[2024],"i":["9782205211610"]}]}},
+"priape":{"ed":{"1":[{"k":"ark:/12148/cb40935219t","l":"","p":"","y":[2006],"i":["9782940329274"]},{"k":"ark:/12148/cb465477478","l":"","p":"Atrabile","y":[2018],"i":["9782889230679"]}]}},
 "quentin-gentil":{"ed":{"1":[{"k":"ark:/12148/cb34670824m","l":"16-22","p":"Dargaud","y":[1980],"i":["2205016288"]}]}},
 "rudolf-hess":{"ed":{"1":[{"k":"ark:/12148/cb48523611w","l":"<Envergure>","p":"Clair de lune","y":[2025],"i":["9782487892101"]}]}},
 "safari-plage":{"ed":{"1":[{"k":"ark:/12148/cb409248280","l":"Monotrème mini","p":"6 pieds sous terre","y":[2006],"i":["9782910431747"]}]}},
@@ -50,5 +53,6 @@
 "the-weatherman":{"ed":{"1":[{"k":"ark:/12148/cb46539179h","l":"Urban indies","p":"Urban comics","y":[2020],"i":["9791026818960"]}],"2":[{"k":"ark:/12148/cb46627839p","l":"Urban indies","p":"Urban comics","y":[2020],"i":["9791026819233"]}],"3":[{"k":"ark:/12148/cb48679489x","l":"Urban indies","p":"Urban comics","y":[2025],"i":["9791026820475"]}]}},
 "tom-et-l-oiseau":{"ed":{"1":[{"k":"ark:/12148/cb41237720t","l":"","p":"Sarbacane","y":[2008],"i":["9782848652252"]},{"k":"ark:/12148/cb43802156n","l":"","p":"","y":[2014],"i":["9782211216050"]}]}},
 "une-aventure-de-christian-d":{"ed":{"1":[{"k":"ark:/12148/cb347262325","l":"B.D. Cygne","p":"Du Cygne","y":[1982],"i":["2902748019"]}]}},
-"waldor":{"ed":{"1":[{"k":"ark:/12148/cb466810576","l":"Tchô !","p":"Glénat","y":[2021],"i":["9782344039427"]}],"2":[{"k":"ark:/12148/cb46943103q","l":"Tchô !","p":"Glénat","y":[2022],"i":["9782344044025"]}]}}
+"waldor":{"ed":{"1":[{"k":"ark:/12148/cb466810576","l":"Tchô !","p":"Glénat","y":[2021],"i":["9782344039427"]}],"2":[{"k":"ark:/12148/cb46943103q","l":"Tchô !","p":"Glénat","y":[2022],"i":["9782344044025"]}]}},
+"zia-flora":{"ed":{"1":[{"k":"ark:/12148/cb43497927n","l":"Dirigée par Frédéric Lavabre","p":"Sarbacane","y":[2014],"i":["9782848657370"]}]}}
 }

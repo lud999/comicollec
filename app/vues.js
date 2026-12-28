@@ -180,6 +180,8 @@ function sorties(ids) {
 
 /* Au premier import, la date utile est celle de la fiche ; ensuite, celle où l'appli a vu le tome. */
 function recent(v) {
+  // Un tome repris de Grand Comics Database n'a que son année : il comble un trou, ce n'est pas une nouveauté.
+  if (v.gcd) return v.y ? v.y + '-01-01' : ''
   const c = String(v.c || '')
   return /^\d{8}$/.test(c) ? c.slice(0, 4) + '-' + c.slice(4, 6) + '-' + c.slice(6) : String(v.seen || '')
 }
@@ -265,7 +267,7 @@ function ficheSerie(i) {
   const compte = s.one ? 'Histoire complète' : `${plural(v.length, 'tome')}${mine ? ` <small>dont ${got} dans ta collection</small>` : ''}`
 
   const panneau = x => `<li class="panneau"><div class="haut"><h3>${s.one ? esc(x.t || s.name) : `Tome ${x.n}${x.t ? ` <span>${esc(x.t)}</span>` : ''}`}</h3>${s.one ? '' : `<a class="fermer" href="${lien(i)}" aria-label="Fermer">${icone(CROIX)}</a>`}</div>
-    <small>${[esc(x.y || ''), /^ark:[\w/:.-]+$/.test(x.ark || '') ? `<a href="https://catalogue.bnf.fr/${x.ark}">fiche BnF</a>` : '', x.extra ? 'ajouté à la main' : ''].filter(Boolean).join(', ')}</small>
+    <small>${[esc(x.y || ''), /^ark:[\w/:.-]+$/.test(x.ark || '') ? `<a href="https://catalogue.bnf.fr/${x.ark}">fiche BnF</a>` : +x.gcd ? `<a href="https://www.comics.org/issue/${+x.gcd}/">fiche Grand Comics Database</a>` : '', x.extra ? 'ajouté à la main' : ''].filter(Boolean).join(', ')}</small>
     <div class="acts">${btn('has', i + '|' + x.n, "Je l'ai", `aria-pressed="${has(i, x.n)}"`)}${btn('read', i + '|' + x.n, 'Lu', `aria-pressed="${has(i, x.n, 'read')}"`)}${x.extra ? btn('rmvol', i + '|' + x.n, 'Supprimer', 'class="plain"') : ''}</div>
     ${details(i, x, index)}</li>`
   const tome = x => {
