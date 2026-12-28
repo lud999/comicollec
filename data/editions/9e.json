@@ -1,6 +1,7 @@
 {
 "american-vampire-legacy":{"ed":{"1":[{"k":"ark:/12148/cb426545841","l":"Vertigo classiques","p":"Urban comics","y":[2012],"i":["9782365770231"]}],"2":[{"k":"ark:/12148/cb435886856","l":"Vertigo classiques","p":"Urban comics","y":[2013],"i":["9782365772167"]}]}},
 "au-fil-du-zinc":{"ed":{"1":[{"k":"ark:/12148/cb391180378","l":"Petits délires","p":"Le Lombard","y":[2003],"i":["9782803618378"]}]}},
+"carnets-d-orient":{"lie":{"2":[["l-annee-de-feu",1]]}},
 "codex-sinaiticus":{"ed":{"1":[{"k":"ark:/12148/cb41418403k","l":"La loge noire","p":"Glénat","y":[2008],"i":["9782723458993"]}],"2":[{"k":"ark:/12148/cb42330489k","l":"La loge noire","p":"Glénat","y":[2010],"i":["9782723466868"]}],"3":[{"k":"ark:/12148/cb42639325r","l":"La loge noire","p":"Glénat","y":[2012],"i":["9782723474023"]}]}},
 "crevecoeur":{"ed":{"1":[{"k":"ark:/12148/cb410031269","l":"Ligne rouge","p":"Casterman","y":[2007],"i":["9782203392540"]}],"2":[{"k":"ark:/12148/cb41277730z","l":"Ligne rouge","p":"Casterman","y":[2008],"i":["9782203006522"]}],"3":[{"k":"ark:/12148/cb42007559g","l":"Ligne rouge","p":"Casterman","y":[2009],"i":["9782203018501"]}]}},
 "deadpool-bonnes-evolutions":{"ed":{"1":[{"k":"ark:/12148/cb43869306k","l":"Marvel select","p":"Panini comics","y":[2014],"i":["9782809440010"]}]}},
@@ -14,6 +15,7 @@
 "klezmer":{"ed":{"1":[{"k":"ark:/12148/cb40103045b","l":"Bayou","p":"Gallimard","y":[2005],"i":["9782070573097"]}],"2":[{"k":"ark:/12148/cb40169775w","l":"Bayou","p":"Gallimard","y":[2006],"i":["9782070575527"]}],"3":[{"k":"ark:/12148/cb41110137m","l":"Bayou","p":"Gallimard","y":[2007],"i":["9782070578689"]}],"4":[{"k":"ark:/12148/cb42724112m","l":"Bayou","p":"Gallimard","y":[2012],"i":["9782070643158"]}],"5":[{"k":"ark:/12148/cb43485103r","l":"Bayou","p":"Gallimard","y":[2014],"i":["9782070649228"]}]}},
 "korsis":{"ed":{"1":[{"k":"ark:/12148/cb44418167d","l":"Orizon grafic","p":"Corsica comix","y":[2015],"i":["9791092481068"]}]}},
 "l-ile-aux-30-cercueils":{"ed":{"1":[{"k":"ark:/12148/cb425707182","l":"Noctambule","p":"Soleil","y":[2011],"i":["9782302018549"]}]}},
+"la-marque-du-chat":{"lie":{"1":[["collection-le-chat",14]]}},
 "le-bleu-du-ciel":{"ed":{"1":[{"k":"ark:/12148/cb410797485","l":"Soleil levant","p":"Soleil","y":[2007],"i":["9782849468715"]}],"2":[{"k":"ark:/12148/cb41475109b","l":"Soleil levant","p":"Soleil","y":[2009],"i":["9782302005389"]}],"3":[{"k":"ark:/12148/cb423969451","l":"Soleil levant","p":"Soleil","y":[2011],"i":["9782302013001"]}]}},
 "le-gant-de-l-infini":{"ed":{"1":[{"k":"ark:/12148/cb39980559v","l":"Best of Marvel","p":"Marvel France-Panini France","y":[2005],"i":["9782845384767"]},{"k":"ark:/12148/cb42582680w","l":"Marvel gold","p":"Panini France","y":[2012],"i":["9782809422283"]},{"k":"ark:/12148/cb48569655s","l":"Marvel omnibus","p":"Panini comics","y":[2025],"i":["9791039134880"]}]}},
 "le-grand-siecle":{"ed":{"1":[{"k":"ark:/12148/cb40921551z","l":"Conquistador","p":"Delcourt","y":[2006],"i":["9782847897630"]}],"2":[{"k":"ark:/12148/cb413120077","l":"Conquistador","p":"Delcourt","y":[2008],"i":["9782756005782"]}]}},

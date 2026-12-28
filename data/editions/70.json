@@ -34,7 +34,7 @@
 "les-gueules-rouges":{"ed":{"1":[{"k":"ark:/12148/cb45232315g","l":"1000 feuilles","p":"Glénat","y":[2017],"i":["9782344011836"]}]}},
 "loulou-et-momo":{"ed":{"1":[{"k":"ark:/12148/cb455781805","l":"Globulle","p":"Tourbillon","y":[2018],"i":["9791027603947"]},{"k":"ark:/12148/cb470418372","l":"","p":"BD kids","y":[2021],"i":["9791036343124"]}],"2":[{"k":"ark:/12148/cb456958532","l":"Globulle","p":"Tourbillon","y":[2019],"i":["9791027606337"]}],"3":[{"k":"ark:/12148/cb458397457","l":"Globulle","p":"Bayard éditions","y":[2019],"i":["9791027607785"]}]}},
 "marvel-1602-2007":{"ed":{"1":[{"k":"ark:/12148/cb41117553n","l":"Marvel deluxe","p":"Panini France","y":[2007],"i":["9782809400700"]}]}},
-"michel-vaillant-saison-2":{"ed":{"1":[{"k":"ark:/12148/cb47422269j","l":"Michel Vaillant, nouvelle saison","p":"Graton","y":[2024],"i":["9782390601845"]}]}},
+"michel-vaillant-saison-2":{"ed":{"1":[{"k":"ark:/12148/cb47422269j","l":"Michel Vaillant, nouvelle saison","p":"Graton","y":[2024],"i":["9782390601845"]}]},"lie":{"1":[["michel-vaillant-nouvelle-saison",1]]}},
 "moderne-olympia":{"ed":{"1":[{"k":"ark:/12148/cb43770478k","l":"","p":"Futuropolis","y":[2014,2020],"i":["9782754809764","9782754831055"]}]}},
 "mon-parrain-la-bonne-fee":{"ed":{"1":[{"k":"ark:/12148/cb47437679c","l":"Ki-graphik","p":"Komics initiative","y":[2023],"i":["9782491374839"]}]}},
 "paris-saint-germain-academy":{"ed":{"1":[{"k":"ark:/12148/cb43668803b","l":"","p":"Soleil","y":[2013,2015],"i":["9782302031418","9782302045293"]}],"2":[{"k":"ark:/12148/cb437318919","l":"","p":"Soleil","y":[2013,2017],"i":["9782302036307","9782302057883"]}]}},

@@ -62,7 +62,7 @@
 "la-meuse-c-est-vachement-beau":{"pub":"C. Lacour","vols":[{"n":1,"t":"","isbn":"2841493180","y":2002,"c":"20030325","ark":"ark:/12148/cb38975298s","seen":"2026-12-26"}]},
 "la-tour-blanche":{"pub":"Actes Sud","vols":[{"n":1,"t":"","isbn":"9782742792603","y":2010,"c":"20101110","ark":"ark:/12148/cb42314623r","seen":"2026-12-26"}]},
 "la-vie-de-wolfgang-amadeus-mozart":{"pub":"D. Briand","vols":[{"n":1,"t":"","isbn":"2903716145","y":1986,"c":"19881216","ark":"ark:/12148/cb34979226b","seen":"2026-12-26"}]},
-"la-voie-de-laura":{"pub":"Dynamite","vols":[{"n":2,"t":"","isbn":"9782362341878","y":2019,"c":"20190920","ark":"ark:/12148/cb458046810","seen":"2026-12-26"}]},
+"la-voie-de-laura":{"pub":"Dynamite","vols":[{"n":1,"t":"","isbn":"","y":2023,"c":"20230215","ark":"ark:/12148/cb47188172b","seen":"2026-12-28"},{"n":2,"t":"","isbn":"9782362341878","y":2019,"c":"20190920","ark":"ark:/12148/cb458046810","seen":"2026-12-26"}]},
 "larzac":{"pub":"Dargaud","vols":[{"n":1,"t":"","isbn":"9782205089936","y":2024,"c":"20240327","ark":"ark:/12148/cb47444771c","seen":"2026-12-26"}]},
 "le-cineaste":{"pub":"Clair de lune","vols":[{"n":1,"t":"","isbn":"9782353257997","y":2019,"c":"20191125","ark":"ark:/12148/cb458471470","seen":"2026-12-26"}]},
 "le-dieu-des-cendres":{"pub":"Soleil","vols":[{"n":1,"t":"Luchtigern","isbn":"9782302002357","y":2008,"c":"20080908","ark":"ark:/12148/cb413288251","seen":"2026-12-26"},{"n":2,"t":"Eineachlan","isbn":"9782302007246","y":2010,"c":"20100208","ark":"ark:/12148/cb42140159p","seen":"2026-12-26"}]},
